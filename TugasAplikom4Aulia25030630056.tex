@@ -1,0 +1,496 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{PENYELESAIAN MASALAH-MASALAH ALJABAR (PERSAMAAN DAN PERTIDAKSAMAAN)}
+\begin{eulercomment}
+DENGAN EMT
+
+ama: Aulia Rahma Dewi Kusuma Wardani \textbar{} NIM: 25030630056
+
+\end{eulercomment}
+\eulersubheading{Pendahuluan}
+\begin{eulercomment}
+Dalam aljabar, persamaan adalah pernyataan kesamaan antara dua
+ekspresi matematika yang dihubungkan tanda sama dengan (=), sedangkan
+pertidaksamaan adalah pernyataan hubungan ketidaksamaan yang
+menggunakan tanda \textless{}, \textgreater{}, \textless{}= , atau \textgreater{}=. Menyelesaikan persamaan atau
+pertidaksamaan berarti menentukan seluruh nilai (atau interval nilai)
+variabel yang membuat pernyataan tersebut bernilai benar.\\
+Dalam Euler Math Toolbox (EMT), penyelesaian persamaan dan
+pertidaksamaan dapat dilakukan melalui dua pendekatan utama:\\
+1. Komputasi Simbolik (Maxima) menggunakan awalan :: atau \& (seperti
+solve, algsys, fourier\_elim) untuk memperoleh solusi eksak atau
+interval penyelesaian aljabar.\\
+2. Komputasi Numerik (Euler) menggunakan perintah seperti
+solve("ekspresi", tebakan\_awal) untuk mencari pendekatan nilai akar
+persamaan non-linear maupun fungsi yang sulit diselesaikan secara
+analitik.\\
+Selain menemukan jawaban, ketelitian sangat diperlukan untuk memeriksa
+syarat domain (misalnya penyebut tidak boleh nol atau isi akar genap
+tidak negatif), mendeteksi akar asing (extraneous roots), serta
+menafsirkan solusi sesuai konteks masalah.
+
+\end{eulercomment}
+\eulersubheading{1. Persamaan Linear Satu Variabel dan Persamaan Linear Berpecahan}
+\begin{eulercomment}
+Persamaan linear satu variabel memiliki bentuk umum\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+ax + b = 0 dengan
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+a \neq 0,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sehingga pangkat tertingginya adalah 1 dan umumnya memiliki tepat satu
+penyelesaian tunggal. Jika persamaan memuat pecahan dengan variabel di
+penyebut, kita wajib mencatat syarat domain agar penyebut tidak
+bernilai nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(5*x-13=2*x+11,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 8]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(4*(2*x-3)-3*(x+5)=6,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      33
+                                 [x = --]
+                                      5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve((2*x-1)/4+(x+3)/6=3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      33
+                                 [x = --]
+                                      8
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(6/(x-2)=3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\eulersubheading{2. Persamaan Kuadrat dan Analisis Diskriminan}
+\begin{eulercomment}
+Persamaan kuadrat memiliki bentuk umum\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+ax^2 + bx + c = 0 dengan
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+a \neq 0.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Akar-akarnya dapat ditentukan dengan pemfaktoran, melengkapkan kuadrat
+sempurna, atau rumus kuadrat:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai diskriminan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+D = b^2 - 4ac
+\]
+\end{eulerformula}
+\begin{eulerttcomment}
+ menentukan jenis akar persamaan kuadrat pada bilangan real:
+\end{eulerttcomment}
+\begin{eulercomment}
+1. D \textgreater{} 0: dua akar real yang berbeda.\\
+2. D = 0: satu akar real kembar (akar berulang).\\
+3. D \textless{} 0: tidak memiliki akar real (akarnya berupa bilangan kompleks
+konjugat).
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x^2-9*x+20=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 4, x = 5]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(4*x^2-12*x+9=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      3
+                                 [x = -]
+                                      2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(3*x^2-8*x-3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    1
+                             [x = - -, x = 3]
+                                    3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2+6*x+13=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [x = - 2 I - 3, x = 2 I - 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst([a=4,b=-12,c=9],b^2-4*a*c)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    0
+  
+\end{euleroutput}
+\eulersubheading{3. Persamaan asional dan persamaan Irasional ( Bentuk Akar)}
+\begin{eulercomment}
+Pada persamaan rasional (memuat variabel di penyebut) dan persamaan
+irasional (memuat variabel di dalam tanda akar), langkah pengalian
+silang atau pengkuadratan kedua ruas berpotensi memunculkan akar
+asing. Oleh karena itu, setiap kandidat solusi harus dicek kembali ke
+persamaan awal dan syarat domain.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve((x+1)/(x-3)=5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve((2*x)/(x+1)-(3)/(x-2)=1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                   [x = 3 - sqrt(10), x = sqrt(10) + 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(sqrt(3*x+1)=7,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 16]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(sqrt(x+5)=x-1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          [x = sqrt(x + 5) + 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve((sqrt(x+5))^2=(x-1)^2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 4, x = - 1]
+  
+\end{euleroutput}
+\eulersubheading{4. Sistem Persamaan Linear Dua Variabel(SPLDV) dan Tiga Variabel}
+\begin{eulercomment}
+(SPLTV)\\
+Sistem persamaan linear terdiri atas dua atau lebih persamaan linear
+yang harus dipenuhi secara serentak oleh nilai-nilai variabelnya. Di
+Maxima, solve([pers1, pers2, ...], [var1, var2, ...]) menyelesaikan
+sistem secara eksak.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([3*x+2*y=19, 2*x-y=1],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 3, y = 5]]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([4*x+3*y=26, 2*x+5*y=24],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  29      22
+                            [[x = --, y = --]]
+                                  7       7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([x+y+z=12, 2*x+y-z=7, x-2*y+z=2],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              37      10      41
+                        [[x = --, y = --, z = --]]
+                              9       3       9
+  
+\end{euleroutput}
+\eulersubheading{5. Pertidaksamaan Linear dan Pertidaksamaan Kuadrat}
+\begin{eulercomment}
+Berbeda dari persamaan yang menghasilkan titik-titik solusi tunggal,
+pertidaksamaan umumnya menghasilkan interval nilai variabel. Saat
+kedua ruas pertidaksamaan dikalikan atau dibagi dengan bilangan
+negatif, arah tanda ketidaksamaan harus dibalik.\\
+Di Maxima, paket fourier\_elim sangat berguna untuk menuliskan interval
+penyelesaian pertidaksamaan linear maupun kuadrat secara jelas.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: load(fourier_elim)$
+>:: fourier_elim([4*x-9>7],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [4 < x]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: fourier_elim([5-3*x>=14],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          [x = - 3] or [x < - 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: fourier_elim([x^2-7*x+10<0],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [2 < x, x < 5]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: fourier_elim([x^2-16>=0],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+               [x = - 4] or [x = 4] or [4 < x] or [x < - 4]
+  
+\end{euleroutput}
+\eulersubheading{6. Pertidaksamaan Rasional(Pecahan) dan Penetuan Interval}
+\begin{eulercomment}
+Pada pertidaksamaan rasional seperti
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+P(x)/Q(x)>0 atau
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+<=0,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+kita tidak boleh langsung mengalikan kedua ruas dengan\\
+Q(x) tanpa mengetahui tandanya. Langkah sistematisnya adalah
+menentukan pembuat nol pembilang dan penyebut, memperhatikan syarat
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+Q(x)\neq 0,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+lalu menguji tanda pada tiap interval
+\end{eulercomment}
+\begin{eulerprompt}
+>:: fourier_elim([(x-2)/(x+3)>0],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           [2 < x] or [x < - 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: fourier_elim([(x+1)/(x-4)<=0],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                      [x = - 1] or [- 1 < x, x < 4]
+  
+\end{euleroutput}
+\eulersubheading{7. Penyelesaian Numerik dan Visualisasi Grafik}
+\begin{eulercomment}
+Tidak semua persamaan mudah diselesaikan secara simbolik tertutup
+(misalnya persamaan transenden seperti \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+e^x - 4x = 0
+\]
+\end{eulerformula}
+\begin{eulerttcomment}
+ atau 
+\end{eulerttcomment}
+\begin{eulerformula}
+\[
+\cos(x) - 2x + 1 = 0. 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada kasus tersebut, EMT menyediakan penyelesaian numerik melalui
+perintah solve("ekspresi", tebakan\_awal) serta visualisasi grafik 2D
+melalui plot2d untuk melihat letak akar (titik potong kurva dengan
+sumbu-x atau perpotongan dua kurva).
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("x^3 - 2*x - 5", 2)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.09455148154
+\end{euleroutput}
+\begin{eulerprompt}
+>solve("exp(x) - 4*x", 0.5)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.357402956181
+\end{euleroutput}
+\begin{eulerprompt}
+>solve("exp(x) - 4*x", 2)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.15329236411
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("x^2 - 7*x + 10", 0, 7)
+>plot2d("exp(x) - 4*x", 0, 3)
+\end{eulerprompt}
+\begin{eulercomment}
+Perintah solve("exp(x) - 4*x", 0.5) dan solve("exp(x) - 4*x", 2)
+memberikan dua akar pendekatan berbeda bergantung pada nilai tebakan
+awal yang diberikan di sekitar masing-masing akar.
+
+\end{eulercomment}
+\eulersubheading{8. Latihan Soal}
+\begin{eulercomment}
+1. Selesaikan persamaan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3(2x - 4) = 4x + 6 serta persamaan kuadrat 
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+2x^2 - 5x - 12 = 0.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>:: solve(3*(2*x-4)=4*x+6,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 9]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(2*x^2-5*x-12=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3
+                             [x = - -, x = 4]
+                                    2
+  
+\end{euleroutput}
+\begin{eulercomment}
+2. Tentukan penyelesaian sistem \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+2x + 3y = 18
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x + 2y = 11
+\]
+\end{eulerformula}
+\begin{eulercomment}
+serta tentukan interval penyelesaian dari \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3x^2 - 12 > 0.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>:: solve([2*x+3*y=18, x+2*y=11],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 3, y = 4]]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: fourier_elim([3*x^2-12>0],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           [2 < x] or [x < - 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+3. Jumlah dua bilangan cacah adalah \textdollar{}38\textdollar{}, dan selisih bilangan yang
+lebih besar dengan bilangan yang lebih kecil adalah \textdollar{}10\textdollar{}. Tentukan
+kedua bilangan tersebut
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([x+y=38, x-y=10],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [[x = 24, y = 14]]
+  
+\end{euleroutput}
+\eulersubheading{9. Kesimpulan}
+\begin{eulercomment}
+Menyelesaikan persamaan dan pertidaksamaan di Euler Math Toolbox (EMT)
+dapat dilakukan secara simbolik melalui Maxima (solve, fourier\_elim)
+maupun secara numerik (solve pada ekspresi string) serta diperjelas
+melalui grafik (plot2d). Pemahaman jenis persamaan/pertidaksamaan,
+aturan pembalikan tanda ketidaksamaan saat dikalikan/dibagi bilangan
+negatif, pengecekan syarat domain dan akar asing, serta penafsiran
+hasil secara kritis tetap menjadi bagian penting dalam setiap
+penyelesaian masalah aljabar.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}

@@ -1,0 +1,206 @@
+﻿>
+% Aulia Rahma Dewi Kusuma Wardani
+%% 25030630056
+% 
+% ** 1. Pengertian dan fungsi utama
+%% software aplikasi matematika adalah perangkat lunak yang dirancang
+% khusus untuk menghitung, menganalisa, memodelkan, membuat grafik, dan
+% menyelesaikan persoalan matematika secara cepat dan akurat. jika
+% sebelumnya banyak perhitungan dilakukan secara manual, software
+% matematika membantu mengotomatisasikan perhitungan kompleks dan
+% memperluas ruang eksplorasi.
+% 
+% Fungsi Utama:
+% 
+% Komputasi Numerik: Mengolah perhitungan angka skala besar, matriks,
+% data statistik, dan simulasi sistem.
+% 
+% Manipulasi Simbolik: Menyelesaikan ekspresi aljabar, turunan,
+% integral, dan persamaan dalam bentuk simbolik/variabel.
+% 
+% Visualisasi Grafik: Menampilkan grafik fungsi 2D/3D, kurva, daerah,
+% dan objek geometri secara visual maupun interaktif.
+% 
+% 
+% ** 2. Garis Waktu Perkembangan Software Matematika
+% 
+% . Era Awal & Bahasa Pemrograman (1940-an - 1950-an)
+% 
+%  - Program awal pada komputer elektronik (seperti Manchester Baby pada
+% akhir 1940-an) mulai menjalankan rutinitas perhitungan matematis.
+% 
+%  - Lahirnya FORTRAN (1957) oleh John Backus di IBM mempermudah
+% penulisan rumus matematika dalam bahasa pemrograman tingkat tinggi.
+% 
+% . Era Kelahiran Computer Algebra Systems / CAS (1960-an - 1970-an)
+% 
+%   - Perkembangan bahasa pemrograman simbolik seperti LISP membuka
+% jalan bagi manipulasi ekspresi aljabar.
+% 
+%   - Muncul sistem simbolik awal seperti FORMAC, REDUCE, dan Macsyma
+% (dikembangkan di MIT mulai akhir 1960-an).
+% 
+% . Era Komputasi Desktop & Komersialisasi (1980-an - 1990-an)
+% 
+%   - Cleve Moler merintis MATLAB (Matrix Laboratory) untuk komputasi
+% matriks numerik, lalu berkembang secara komersial lewat MathWorks
+% (1984).
+% 
+%   - Maple dan Wolfram Mathematica (1988) memperluas komputasi simbolik
+% dan visualisasi grafik di komputer personal.
+% 
+%   - Rene Grothmann mulai mengembangkan Euler (1988), cikal bakal Euler
+% Math Toolbox.
+% 
+% . Era Open-Source, Web & Pembelajaran Interaktif (2000-an - Sekarang)
+% 
+%   - GeoGebra (2001) oleh Markus Hohenwarter populer untuk geometri
+% dinamis, aljabar, dan pembelajaran matematika.
+% 
+%   - Ekosistem open-source makin kuat dengan R, Maxima (GPL), GNU
+% Octave, SageMath, serta integrasi Maxima ke dalam EMT (2007).
+% 
+%   - Muncul platform berbasis web dan alat bantu AI untuk eksplorasi
+% serta penyelesaian langkah demi langkah.
+% 
+% 
+% ** 3. Kaitan Timbal Balik Matematika dan Komputer
+% 
+% Eksperimentasi & Hardware: Pengujian pola dan perhitungan numerik
+% mendorong kebutuhan prosesor, memori, dan komputasi yang lebih cepat.
+% 
+% Cabang Ilmu & Rekayasa Software: Matematika komputasi, kriptografi,
+% dan pemodelan tumbuh seiring kemajuan bahasa pemrograman dan
+% algoritma.
+% 
+% Pembuktian & Bahasa Presisi: Perhitungan berbantuan komputer membantu
+% verifikasi kasus kompleks (seperti Four Color Theorem) dan menuntut
+% ketepatan logika kode.
+% 
+% Pendidikan & Antarmuka: Fokus pembelajaran bergeser dari sekadar
+% hitung manual ke pemahaman konsep dan visualisasi, mendorong lahirnya
+% GUI dan plot interaktif.
+% 
+% 
+% ** 4. Klasifikasi & Perbandingan Software Matematika
+% 
+% lasifikasi Umum:
+% 
+% Berdasarkan Paradigma: Komputasi Numerik (MATLAB, GNU Octave, EMT),
+% CAS/Simbolik (Maxima, Mathematica, Maple, SymPy), Statistika & Data
+% (R, SPSS).
+% 
+% Berdasarkan Lisensi: Komersial (MATLAB, Mathematica, Maple), Open
+% Source (R, Maxima, GNU Octave, SageMath, EMT), Freeware/Gratis Edukasi
+% (GeoGebra).
+% 
+% Berdasarkan Target Pengguna: Sekolah/Pendidikan (GeoGebra, Desmos),
+% Riset & Sains (Mathematica, SageMath, Maxima), Teknik &
+% Komputasi(MATLAB, GNU Octave, EMT).
+% 
+% 
+% Perbandingan Singkat:
+% 
+% EMT: Numerik + simbolik (Maxima) + grafik 2D/3D/POV-Ray; open source;
+% ringan di notebook lokal.
+% 
+% GeoGebra: Geometri dinamis, aljabar, grafik, kalkulus; gratis/edukasi;
+% sangat visual dan interaktif.
+% 
+% R: Komputasi statistik, analisis data, grafik data; open source;
+% ekosistem paket statistik sangat luas.
+% 
+% Maxima: CAS / manipulasi simbolik eksak; open source (GPL);
+% terintegrasi di EMT maupun berdiri sendiri.
+% 
+% MATLAB: Komputasi numerik, matriks, simulasi teknik; komersial
+% (alternatif open source: GNU Octave).
+% 
+% 
+% ** 5. Profil Software
+% 
+% ** A. Euler Math Toolbox (EMT)
+% 
+% Nama Software: Euler Math Toolbox (EMT)
+%% Nama Pembuat: Rene Grothmann
+%% Alamat Software: https://euler.rene-grothmann.de /
+% https://eumat.sourceforge.net/
+%% Klasifikasi Lisensi: Open source (GNU GPL)
+%% Kegunaan Utama: Analisis numerik, komputasi simbolik (Maxima),
+% visualisasi grafik 2D/3D, dan pemrograman matriks
+%% Penjelasan Singkat: Menggabungkan perhitungan numerik cepat berbasis
+% matriks dengan komputasi simbolik Maxima serta pembuatan grafik dalam
+% satu notebook.
+%% Sejarah Singkat: Dimulai pada tahun 1988 oleh Rene Grothmann di Jerman
+% (awalnya untuk Atari ST, lalu Windows/Linux), dan diperkuat dengan
+% integrasi Maxima pada tahun 2007.
+%% Komentar: Praktis untuk menggabungkan teks, perhitungan numerik, dan
+% simbolik dalam satu lembar kerja, meski antarmukanya terasa klasik.
+% 
+% ** B. GeoGebra
+% 
+% Nama Software: GeoGebra
+%% Nama Pembuat: Markus Hohenwarter
+%% Alamat Software: https://www.geogebra.org
+%% Klasifikasi Lisensi: Gratis / edukasi (dengan komponen open source)
+%% Kegunaan Utama: Geometri dinamis, aljabar, grafik fungsi, dan
+% pembelajaran matematika
+%% Penjelasan Singkat: Menghubungkan tampilan geometri, aljabar, grafik
+% 2D/3D, dan tabel secara interaktif saat objek digeser atau diubah.
+%% Sejarah Singkat: Dikembangkan sejak tahun 2001 oleh Markus Hohenwarter
+% (berlanjut hingga disertasinya pada 2006) dan berkembang ke versi 5
+% serta 6 di berbagai perangkat
+%% Komentar: Sangat membantu untuk visualisasi cepat dan pembelajaran,
+% meskipun kurang cocok untuk pengolahan data industri skala besar.
+% 
+% ** C. R
+% 
+% Nama Software: R
+%% Nama Pembuat: Ross Ihaka dan Robert Gentleman (R Core Team)
+%% Alamat Software: https://www.r-project.org
+%% Klasifikasi Lisensi: Open source (GNU GPL)
+%% Kegunaan Utama: Statistika, analisis data, pemodelan, dan visualisasi
+% statistik
+%% Penjelasan Singkat: Bahasa dan lingkungan komputasi statistik dengan
+% beragam paket untuk uji statistik, regresi, manipulasi data, dan
+% grafik.
+%% Sejarah Singkat: Dikembangkan pada awal 1990-an di Universitas
+% Auckland (terinspirasi bahasa S), dirilis terbuka pada 1990-an, dan
+% didukung repositori CRAN.
+%% Komentar: Sangat kuat untuk analisis data dan statistika, meski
+% sintaks pemrogramannya perlu waktu adaptasi bagi pemula.
+% 
+% ** D. Maxima
+% 
+% Nama Software: Maxima
+%% Nama Pembuat: Berasal dari proyek Macsyma (MIT); dilanjutkan oleh
+% William Schelter dan komunitas Maxima
+%% Alamat Software: https://maxima.sourceforge.io
+%% Klasifikasi Lisensi: Open source (GNU GPL)
+%% Kegunaan Utama: Computer Algebra System (CAS) / matematika simbolik
+%% Penjelasan Singkat: Melakukan manipulasi ekspresi simbolik seperti
+% penyederhanaan aljabar, turunan, integral, persamaan diferensial, dan
+% deret.
+%% Sejarah Singkat: Berakar dari Macsyma di MIT (mulai akhir 1960-an),
+% dirawat oleh William Schelter dan dirilis di bawah lisensi GPL pada
+% 1998, lalu diteruskan komunitas global.
+%% Komentar: Andal untuk manipulasi simbolik tanpa biaya lisensi, tetapi
+% antarmuka dasarnya sederhana sehingga perlu penyesuaian di awal.
+% 
+% ** E. GNU Octave
+% 
+% Nama Software: GNU Octave
+%% Nama Pembuat: John W. Eaton (diawali bersama James B. Rawlings)
+%% Alamat Software: https://octave.org
+%% Klasifikasi Lisensi: Open source (GNU GPL)
+%% Kegunaan Utama: Komputasi numerik, matriks, aljabar linear, dan
+% pemrosesan sinyal
+%% Penjelasan Singkat: Lingkungan komputasi numerik berbasis matriks
+% dengan sintaks yang banyak selaras dengan MATLAB.
+%% Sejarah Singkat: Mulai dikembangkan sekitar 1988, dikembangkan lebih
+% lanjut oleh John W. Eaton sejak 1992, dirilis publik pada 1994, dan
+% menjadi bagian proyek GNU.
+%% Komentar: Menjadi alternatif terbuka yang dekat dengan sintaks MATLAB,
+% walau pada kasus tertentu kecepatannya bisa berbeda dari solusi
+% komersial.
+>

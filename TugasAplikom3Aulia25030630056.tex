@@ -1,0 +1,979 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{PENYELESAIAN MASALAH ALJABAR (OPERASI BENTUK ALJABAR) DENGAN EMT}
+\begin{eulercomment}
+Nama: Aulia Rahma Dewi Kusuma Wardani \textbar{} NIM: 25030630056\\
+\end{eulercomment}
+\eulersubheading{Pendahuluan }
+\begin{eulercomment}
+Aljabar merupakan salah satu cabang fundamental dalam ilmu matematika
+yang mempelajari simbol, variabel, bilangan, serta aturan-aturan untuk
+memanipulasi hubungan di antara ketiganya. Dalam aljabar, huruf-huruf
+seperti x, y, p, atau q digunakan untuk mewakili nilai yang belum
+diketahui maupun besaran yang dapat berubah. Penggunaan simbol ini
+memungkinkan suatu hubungan matematis dirumuskan secara umum sehingga
+berlaku untuk berbagai kasus.\\
+Operasi bentuk aljabar mencakup penjumlahan, pengurangan, perkalian,
+pembagian, perpangkatan, penyederhanaan pecahan rasional, pemfaktoran,
+substitusi nilai, hingga penyelesaian persamaan dan sistem persamaan.
+Ketelitian sangat diperlukan dalam setiap langkah perhitungan manual,
+sebab kekeliruan dalam mengelompokkan suku sejenis, menerapkan sifat
+distributif, mengubah tanda negatif di dalam kurung, atau mengabaikan
+syarat domain variabel dapat menghasilkan jawaban yang keliru.
+
+\end{eulercomment}
+\eulersubheading{1. Pengertian dan Unsur-Unsur Bentuk Aljabar}
+\begin{eulercomment}
+Bentuk aljabar adalah ekspresi matematika yang memuat kombinasi
+variabel, koefisien, konstanta, dan operasi hitung aljabar.
+Unsur-unsur penyusun bentuk aljabar terdiri atas empat bagian utama:\\
+- Variabel: simbol huruf yang mewakili suatu bilangan yang belum
+diketahui nilainya atau nilainya dapat berubah-ubah.\\
+- Koefisien: faktor bilangan tetap yang mengalikan suatu variabel pada
+sebuah suku.\\
+- Konstanta: suku berupa bilangan tetap yang tidak memuat variabel
+sama sekali.\\
+- Suku: bagian dari bentuk aljabar yang dipisahkan oleh operasi
+penjumlahan (+) atau pengurangan (-).
+
+Sebagai ilustrasi, perhatikan polinom berikut:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+P(x) = 7x^2 - 5x + 11
+\]
+\end{eulerformula}
+\begin{eulercomment}
+ada bentuk tersebut terdapat tiga suku, koefisien dari x kuadrat
+adalah 7, koefisien dari x adalah -5, dan konstantanya adalah 11, dan
+pangkat tertinggi variabelnya adalah 2 (polinom berderajat dua). Di
+EMT, ekspresi simbolik dikirim ke Maxima menggunakan awalan :: (atau
+\&), serta koefisien suku berderajat tertentu dapat diekstrak dengan
+fungsi coeff.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(6*x-11)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 6 x - 11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(6*x-11)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 6 x - 11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(7*x^2-5*x+11)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             7 x  - 5 x + 11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: coeff(7*x^2-5*x+11,x,2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: coeff(7*x^2-5*x+11,x,1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   - 5
+  
+\end{euleroutput}
+\eulersubheading{2. Suku Sejenis dan Suku Tidak Sejenis}
+\begin{eulercomment}
+Suku-suku aljabar disebut sejenis apabila memiliki variabel dan
+pangkat variabel yang persis sama, meskipun koefisiennya berbeda.
+Sebaliknya, jika variabelnya berbeda atau pangkat variabelnya tidak
+sama, maka suku-suku tersebut disebut tidak sejenis.
+
+Hanya suku-suku sejenis yang dapat digabungkan melalui penjumlahan
+maupun pengurangan dengan cara menjumlahkan atau mengurangkan
+koefisiennya, sedangkan bagian variabel dan pangkatnya dipertahankan
+tetap. Suku tidak sejenis tidak dapat dilebur menjadi satu suku
+tunggal.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(4*x+9*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   13 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(11*p^2-4*p^2+3*p^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      2
+                                  10 p
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(4*x+9*x^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                                9 x  + 4 x
+  
+\end{euleroutput}
+\eulersubheading{3. Penjumlahan Bentuk Aljabar}
+\begin{eulercomment}
+Penjumlahan bentuk aljabar dilakukan dengan menghilangkan tanda
+kurung, mengumpulkan suku-suku sejenis berdasarkan variabel dan
+pangkatnya, lalu menjumlahkan koefisien dari setiap kelompok suku
+sejenis tersebut.\\
+Sebagai contoh, pada \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) =(5x + 8) + (4x + 3) 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+suku sejenis dikelompokkan menjadi (5x + 4x) + (8 + 3) = 9x + 11.
+Dalam EMT, perintah expand otomatis menyusun hasil penjumlahan polinom
+secara terurut.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((5*x+8)+(4*x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 9 x + 11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((6*p^2+2*p-9)+(3*p^2-7*p+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              9 p  - 5 p - 5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((4*x^3-5*x+6)+(2*x^3+8*x-11))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3
+                              6 x  + 3 x - 5
+  
+\end{euleroutput}
+\eulersubheading{4. Pengurangan Bentuk Aljabar}
+\begin{eulercomment}
+Pengurangan bentuk aljabar dilakukan dengan mengalikan tanda negatif
+(-) ke seluruh suku yang berada di dalam tanda kurung pengurang
+(mengubah tanda setiap suku pada bentuk kedua menjadi lawannya), lalu
+menggabungkan suku-suku sejenis. Kesalahan yang paling sering dijumpai
+saat menghitung manual adalah hanya mengubah tanda suku pertama di
+dalam kurung pengurang dan melupakan suku-suku berikutnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((11*x+6)-(4*x+9))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 7 x - 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((9*p^2+4*p-7)-(5*p^2-3*p+2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              4 p  + 7 p - 9
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((8*x^3-3*x^2+5*x-4)-(3*x^3+2*x^2-6*x+7))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2
+                         5 x  - 5 x  + 11 x - 11
+  
+\end{euleroutput}
+\eulersubheading{5. Perkalian Bentuk Aljabar, Sifat Distributif, dan Perkalian}
+\begin{eulercomment}
+Perkalian bentuk aljabar berlandaskan pada sifat distribusi perkalian
+terhadap penjumlahan maupun pengurangan, yaitu\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a(b + c) = ab + ac, dan
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+ a(b - c) = ab - ac
+\]
+\end{eulerformula}
+\begin{eulercomment}
+selain itu, perkalian variabel dengan basis yang sama mengikuti aturan
+penjumlahan eksponen\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad x^m \cdot x^n = x^{m+n}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+selain perkalian binomial dan polinom, terdapat identitas perkalian
+khusus dan pemangkatan binomial:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(a \pm b)^2 = a^2 \pm 2ab + b^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(a + b)(a - b) = a^2 - b^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>:: expand(4*x*(3*x+7))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                               12 x  + 28 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(-5*(3*x-6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                30 - 15 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(3*p*(5*p^2-2*p+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               3      2
+                           15 p  - 6 p  + 12 p
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x+5)*(x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  + 9 x + 20
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((3*x+4)*(2*x-5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             6 x  - 7 x - 20
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((3*x^2-2*x+5)*(x^2+4*x-1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         4       3      2
+                      3 x  + 10 x  - 6 x  + 22 x - 5
+  
+\end{euleroutput}
+\eulersubheading{6. Perkalian Bentuk Khusus dan Pemangkatan Binomial}
+\begin{eulercomment}
+Beberapa perkalian dan perpangkatan aljabar memiliki pola identitas
+khusus yang sering digunakan dalam manipulasi aljabar:\\
+- Kuadrat jumlah dua suku:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(a + b)^2 = a^2 + 2ab + b^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+- Kuadrat selisih dua suku:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(a - b)^2 = a^2 - 2ab + b^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+- Selisih dua kuadrat:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(a + b)(a - b) = a^2 - b^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+- Perpangkatan binomial derajat lebih tinggi:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(a \pm b)^n
+\]
+\end{eulerformula}
+\begin{eulercomment}
+yang koefisiennya mengikuti segitiga Pascal / teorema binomial.\\
+Perlu diingat bahwa\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(x + 4)^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+tidak sama dengan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 + 16
+\]
+\end{eulerformula}
+\begin{eulercomment}
+melainkan memiliki suku tengah 8x sehingga hasilnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 + 8x + 16.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>:: expand((x+4)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  + 8 x + 16
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*p-5*q)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              2               2
+                          25 q  - 20 p q + 4 p
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x+8)*(x-8))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  2
+                                 x  - 64
+  
+\end{euleroutput}
+\eulersubheading{7. Pembagian Bentuk Aljabar dan Pembagian Polinom}
+\begin{eulercomment}
+pembagian suku tunggal aljabar dilakukan dengan membagi koefisien dan
+mengurangkan pangkat variabel yang memiliki basis sama, yaitu\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^m/x^n = x^(m-n)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+untuk x tidak sama dengan 0.\\
+Untuk pembagian dua polinom, proses pembagian bersusun menghasilkan
+pasangan hasil bagi dan sisa pembagian. Jika sisa pembagian bernilai
+0, polinom pembagi merupakan faktor dari polinom yang dibagi. Di EMT,
+fungsi Maxima divide(pembilang, penyebut, variabel) mengembalikan
+daftar [hasil\_bagi, sisa].
+\end{eulercomment}
+\begin{eulerprompt}
+>:: ratsimp((24*x^6)/(6*x^2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      4
+                                   4 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((36*p^5*q^4)/(9*p^2*q))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3  3
+                                 4 p  q
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: divide(x^2+9*x+20,x+4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x + 5, 0]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: divide(x^3+8,x+2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              2
+                            [x  - 2 x + 4, 0]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: divide(2*x^3+5*x^2-x+3,x+3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                           [2 x  - x + 2, - 3]
+  
+\end{euleroutput}
+\eulersubheading{8. Operasi dan Penyederhanaan Pecahan Aljabar}
+\begin{eulercomment}
+Pecahan aljabar adalah bentuk pecahan yang pembilang maupun
+penyebutnya memuat bentuk aljabar. Aturan operasinya meliputi:
+
+- Penyederhanaan: memfaktorkan pembilang dan penyebut, lalu mencoret
+faktor persekutuan yang sama dengan syarat faktor tersebut tidak
+bernilai nol.
+
+- Penjumlahan dan Pengurangan: menyamakan penyebut terlebih dahulu
+(menggunakan kelipatan persekutuan penyebut), kemudian menjumlahkan
+atau mengurangkan pembilangnya tanpa mengubah penyebut.\\
+- \\
+Perkalian dan Pembagian: perkalian dilakukan antar-pembilang dan
+antar-penyebut, sedangkan pembagian dilakukan dengan mengalikan
+pecahan pertama dengan kebalikan pecahan kedua.
+
+Perintah ratsimp di EMT digunakan untuk menyederhanakan dan
+menggabungkan operasi pecahan aljabar secara otomatis.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: ratsimp((x^2-25)/(x-5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2+9*x+20)/(x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(4/x+7/x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    11
+                                    --
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(3/(x+2)+4/(x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 7 x + 17
+                               ------------
+                                2
+                               x  + 5 x + 6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(5/(x+2)-2/(x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3 x + 11
+                               ------------
+                                2
+                               x  + 5 x + 6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((3*x/4)*(16/(9*x)))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    4
+                                    -
+                                    3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(((x^2-9)/(x+2))/((x-3)/(x+2)))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 3
+  
+\end{euleroutput}
+\eulersubheading{9. Pemfaktoran Bentuk Aljabar}
+\begin{eulercomment}
+Pemfaktoran adalah kebalikan dari penjabaran (expand), yaitu
+menguraikan bentuk penjumlahan/pengurangan menjadi hasil kali
+faktor-faktor aljabar menggunakan perintah factor. Terdapat lima
+teknik pemfaktoran utama yang sering digunakan:\\
+1. Faktor Persekutuan Terbesar (FPB): mengeluarkan faktor sekutu dari
+setiap suku.\\
+2. Selisih Dua Kuadrat:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a^2 - b^2 = (a - b)(a + b).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3. Trinomial Kuadrat: memfaktorkan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+ax^2 + bx + c
+\]
+\end{eulerformula}
+\begin{eulercomment}
+menjadi hasil kali dua faktor linear.\\
+4. Bentuk Kuadrat Sempurna:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a^2 \pm 2ab + b^2 = (a \pm b)^2.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+5. Polinom Derajat Tiga serta Jumlah/Selisih Dua Kubus:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a^3 + b^3 = (a + b)(a^2 - ab + b^2)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a^3 - b^3 = (a - b)(a^2 + ab + b^2).
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>:: factor(8*x^2+12*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              4 x (2 x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-49)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 7) (x + 7)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(16*p^2-9*q^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        - (3 q - 4 p) (3 q + 4 p)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2+9*x+20)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x + 4) (x + 5)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(18*p^3*q+24*p^2*q^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                            6 p  q (4 q + 3 p)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(16*p^2-9*q^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        - (3 q - 4 p) (3 q + 4 p)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^3-64)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                         (x - 4) (x  + 4 x + 16)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(9*x^2+24*x+16)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                         2
+                                (3 x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^3-4*x^2+x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 3) (x - 2) (x + 1)
+  
+\end{euleroutput}
+\eulersubheading{10. Substitusi Nilai ke Dalam Bentuk Aljabar}
+\begin{eulercomment}
+Substitusi adalah proses mengganti satu atau beberapa variabel pada
+ekspresi aljabar dengan bilangan tertentu (atau bentuk aljabar lain)
+untuk menghitung nilai ekspresi tersebut. Di Maxima, perintah
+subst(variabel=nilai, ekspresi) melakukan substitusi secara langsung.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: subst(x=3,3*x^2-4*x+2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    17
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst([x=4,y=1],2*x^2-3*x*y+5*y^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    25
+  
+\end{euleroutput}
+\eulersubheading{11. Penyelesaian Persamaan dan Sistem Persamaan Aljabar}
+\begin{eulercomment}
+Perintah solve pada Maxima digunakan untuk menentukan himpunan
+penyelesaian (akar-akar) dari persamaan aljabar secara eksak:\\
+- Persamaan Linear Satu Variabel\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(ax + b = 0),
+\]
+\end{eulerformula}
+\begin{eulercomment}
+termasuk persamaan linear yang memuat pecahan.\\
+- Persamaan Kuadrat\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(ax^2 + bx + c = 0),
+\]
+\end{eulerformula}
+\begin{eulercomment}
+baik yang memiliki akar rasional, akar kembar, maupun akar kompleks
+bergantung pada nilai diskriminan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+D = b^2 - 4ac.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+- Sistem Persamaan Linear Dua Variabel (SPLDV) dan Tiga Variabel
+(SPLTV) dengan memasukkan daftar persamaan dan daftar variabelnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(4*(x-3)=3*x+2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 14]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve((x-2)/3+(x+1)/4=3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      41
+                                 [x = --]
+                                      7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(3*x^2-11*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                          2
+                              [x = 3, x = -]
+                                          3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2+4*x+8=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [x = - 2 I - 2, x = 2 I - 2]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([2*x+y=11, x-y=1],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 4, y = 3]]
+  
+\end{euleroutput}
+\eulersubheading{12. Latihan Terpadu}
+\begin{eulercomment}
+1. Sederhanakan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+6x + 9x - 4x + 12 - 7.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+2. Sederhanakan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+5(3x - 2) - 4(2x - 3).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3. Kembangkan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(3x + 2)(2x - 5)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+4. Faktorkan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 - 3x - 28
+\]
+\end{eulerformula}
+\begin{eulercomment}
+5. Sederhanakan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{x^2 - 36}{x + 6} untuk
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+x \neq -6.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+6. Sederhanakan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{4}{x + 3} + \frac{5}{x + 3} untuk
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+x \neq -3.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+7. Tentukan nilai\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3x^2 - 5x + 4 untuk
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+x = -3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+8. Selesaikan persamaan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+7x - 11 = 3x + 13
+\]
+\end{eulerformula}
+\begin{eulercomment}
+9. Selesaikan persamaan kuadrat\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 - 9x + 18 = 0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+10. Selesaikan sistem persamaan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x + y = 45 dan 
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+3x + 5y = 175
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>:: ratsimp((x+4)*(x+5)-(x^2+9*x+20))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    0
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(6*x+9*x-4*x+12-7)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 11 x + 5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(5*(3*x-2)-4*(2*x-3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 7 x + 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((3*x+2)*(2*x-5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             6 x  - 11 x - 10
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-3*x-28)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 7) (x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2-36)/(x+6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x - 6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(4/(x+3)+5/(x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    9
+                                  -----
+                                  x + 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst(x=-3,3*x^2-5*x+4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    46
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(7*x-11=3*x+13,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 6]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-9*x+18=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 6, x = 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([x+y=45, 3*x+5*y=175],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [[x = 25, y = 20]]
+  
+\end{euleroutput}
+\eulersubheading{13. Kesimpulan }
+\begin{eulercomment}
+Operasi bentuk aljabar merupakan fondasi penting bagi cabang
+matematika lanjutan yang mencakup pengenalan unsur aljabar,
+penggabungan suku sejenis, penjumlahan, pengurangan, perkalian,
+perpangkatan, pembagian polinom, pecahan aljabar, pemfaktoran,
+substitusi, hingga penyelesaian persamaan dan sistem persamaan linear.
+
+Melalui komputasi simbolik Maxima yang terintegrasi dalam Euler Math
+Toolbox (EMT), berbagai perintah seperti expand, factor, ratsimp,
+divide, coeff, subst, dan solve memungkinkan pengerjaan serta
+verifikasi operasi aljabar secara cepat dan eksak. Meskipun demikian,
+ketelitian dalam memasukkan tanda operasi, tanda kurung, syarat domain
+penyebut tidak nol, serta pemahaman konsep matematis tetap menjadi
+kunci utama agar setiap hasil komputasi dapat ditafsirkan dengan
+tepat.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}

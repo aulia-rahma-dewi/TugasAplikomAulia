@@ -1,0 +1,624 @@
+﻿% * KOMPUTASI KALKULUS DENGAN MENGGUNAKAN SOFTWARE EMT
+% Nama: Aulia Rahma Dewi Kusuma Wardani | 
+%% NIM: 25030630056
+% 
+% ** Pendahuluan
+%% Dalam mempelajari kalkulus diferensial dan integral, perhitungan
+% aljabar simbolik maupun aproksimasi numerik sering kali melibatkan
+% ekspresi yang panjang dan rumit. Euler Math Toolbox (EMT) menyediakan
+% lingkungan terpadu untuk melakukan komputasi kalkulus secara simbolik
+% (melalui integrasi sistem aljabar komputer Maxima dengan awalan tanda
+% &) maupun secara numerik (melalui fungsi-fungsi inti Euler).
+% 
+% Dengan memadukan komputasi simbolik dan numerik, kita dapat melakukan
+% manipulasi aljabar pada fungsi, menghitung limit (dua arah maupun satu
+% arah), menurunkan turunan fungsi langsung dari definisi limitnya
+% maupun dengan aturan diferensiasi, menghitung integral tak tentu dan
+% integral tentu, hingga menyelesaikan aplikasi integral tentu seperti
+% menghitung luas daerah di bawah/antara kurva serta volume benda putar
+% beserta visualisasi grafiknya.
+% 
+% ** 1. Manipulasi Fungsi (Simbolik dan Numerik)
+%% Sebelum masuk ke operasi limit, turunan, dan integral, suatu fungsi
+% matematika perlu didefinisikan, disederhanakan, difaktorkan,
+% diuraikan, atau disubstitusikan nilainya dengan tepat. Di EMT,
+% manipulasi ekspresi simbolik dilakukan dengan awalan tanda &
+% (memanggil Maxima) atau mendefinisikan fungsi simbolik menggunakan
+% tanda &=.
+% 
+% Panduan Sintaks & Variasi:
+%% - mendefinisikan fungsi numerik biasa di EMT: gunakan function f(x) :=
+% ekspresi (pakai operator titik .^, .*, ./ bila akan dipakai pada
+% vektor/grafik).
+% 
+% - mendefinisikan fungsi simbolik Maxima: gunakan f(x) &= ekspresi
+% sehingga f(x) dapat dimanipulasi secara aljabar.
+% 
+% - menyederhanakan ekspresi aljabar / rasional: gunakan
+% &ratsimp(ekspresi) atau &fullratsimp(ekspresi).
+% 
+% - menjabarkan perkalian / perpangkatan polinomial: gunakan
+% &expand(ekspresi).
+% 
+% - memfaktorkan polinomial: gunakan &factor(ekspresi).
+% 
+% - menyederhanakan bentuk trigonometri: gunakan &trigsimp(ekspresi)
+% atau menjabarkan sudut majemuk dengan &trigexpand(ekspresi).
+% 
+% - mensubstitusikan nilai atau ekspresi tertentu: gunakan &subst(nilai,
+% variabel, ekspresi) atau mengevaluasi fungsi simbolik langsung
+% f(nilai).
+>function f1(x) &= (x^2 - 9)/(x^2 - 5*x + 6)
+
+                                 2
+                                x  - 9
+                             ------------
+                              2
+                             x  - 5 x + 6
+
+>&expand((x + 2)^3)
+
+                          3      2
+                         x  + 6 x  + 12 x + 8
+
+>&factor(x^3 - 8)
+
+                                  2
+                        (x - 2) (x  + 2 x + 4)
+
+>&ratsimp(f(x))
+
+                                 f(x)
+
+>&trigsimp(sin(x)^2 + cos(x)^2 + tan(x)^2)
+
+                                  1
+                               -------
+                                  2
+                               cos (x)
+
+>&subst(4, x, ratsimp(f(x)))
+
+                                 f(4)
+
+% - expand((x + 2)^3) menjabarkan kubik binomial menjadi
+%% latex: x^3 + 6x^2 + 12x + 8.
+% %image% TugasAplikom9Aulia25030630056-001.png
+% // latex: x^3 + 6x^2 + 12x + 8.
+%% - factor(x^3 - 8) memfaktorkan selisih dua kubik menjadi
+%% latex: (x - 2)(x^2 + 2x + 4).
+% %image% TugasAplikom9Aulia25030630056-002.png
+% // latex: (x - 2)(x^2 + 2x + 4).
+%% - ratsimp((x^2 - 9)/(x^2 - 5*x + 6)) menyederhanakan pecahan aljabar
+% dengan mencoret faktor persekutuan (x - 3) menjadi
+%% latex: \frac{x + 3}{x - 2}.
+% %image% TugasAplikom9Aulia25030630056-003.png
+% // latex: \frac{x + 3}{x - 2}.
+%% - trigsimp(sin(x)^2 + cos(x)^2 + tan(x)^2) menggunakan identitas
+% Pythagoras trigonometri untuk menyederhanakan ekspresi menjadi
+%% latex: \frac{1}{\cos^2 x} .
+% %image% TugasAplikom9Aulia25030630056-004.png
+% // latex: \frac{1}{\cos^2 x} .
+% 
+% ** 2. Jenis-Jenis Fungsi, Komposisi Fungsi, dan Grafiknya
+%% Selain definisi fungsi numerik (:=) dan simbolik (&=), di EMT juga
+% dikenal &&= (fungsi simbolik murni) serta evaluasi berbagai keluarga
+% fungsi seperti polinomial/aljabar, trigonometri (sin, cos, tan),
+% eksponensial (exp, konstanta E atau %e), logaritma natural (log),
+% serta komposisi fungsi f(g(x)) dan g(f(x)).
+%% Panduan Sintaks & Variasi:
+%% - 
+%% mengevaluasi fungsi pada beberapa nilai sekaligus: tulis f(a), f(b),
+% f(c) atau masukkan vektor nilai.
+% 
+% - menyusun komposisi fungsi: definisikan function p(x) := ... dan
+% function q(x) := ..., lalu panggil p(q(x)) dan q(p(x)) (atau
+% definisikan langsung pq(x) &= p(q(x))).
+% 
+% - menggambar grafik fungsi 2D: gunakan plot2d("ekspresi", batas_bawah,
+% batas_atas):.
+>function p(x) := x^2 - 2*x + 4
+>function q(x) := 2*x - 1
+>p(1), p(2), p(3)
+3
+4
+7
+>p(q(3)), q(p(3))
+19
+13
+>plot2d("sin(x) - cos(x)", -2*pi, 2*pi):
+ %image% TugasAplikom9Aulia25030630056-005.png
+>plot2d("exp(-0.5*x)", -2, 4):
+ %image% TugasAplikom9Aulia25030630056-006.png
+>log(1), log(E), log(E^3)
+0
+1
+3
+>plot2d("log(x)", 0.1, 6):
+ %image% TugasAplikom9Aulia25030630056-007.png
+% - Fungsi aljabar & komposisi: Untuk
+%% latex: p(x) = x^2 - 2x + 4
+% %image% TugasAplikom9Aulia25030630056-008.png
+% // latex: p(x) = x^2 - 2x + 4
+%% dan
+%% latex: q(x) = 2x - 1,
+% %image% TugasAplikom9Aulia25030630056-009.png
+% // latex: q(x) = 2x - 1,
+%% komposisi p(q(3)) mengevaluasi q(3) = 5 lalu menghitung p(5) = 19,
+% sedangkan q(p(3)) menghitung p(3) = 7 lalu q(7) = 13.
+%% - Fungsi trigonometri, eksponensial, dan logaritma: Grafik
+%% latex: \sin(x) - \cos(x)
+% %image% TugasAplikom9Aulia25030630056-010.png
+% // latex: \sin(x) - \cos(x)
+%% memperlihatkan gelombang periodik berosilasi;
+%% latex: \exp(-0.5x)
+% %image% TugasAplikom9Aulia25030630056-011.png
+% // latex: \exp(-0.5x)
+%% meluruh eksponensial saat x membesar; dan
+%% latex: \log(x)
+% %image% TugasAplikom9Aulia25030630056-012.png
+% // latex: \log(x)
+%% terdefinisi untuk x > 0 dengan nilai
+%% latex: \log(1) = 0
+% %image% TugasAplikom9Aulia25030630056-013.png
+% // latex: \log(1) = 0
+%% dan
+%% latex: \log(E) = 1.
+% %image% TugasAplikom9Aulia25030630056-014.png
+% // latex: \log(E) = 1.
+% 
+% ** 3. Limit Fungsi
+%% Perhitungan limit secara simbolik di EMT dilakukan menggunakan
+% perintah Maxima &limit(ekspresi, variabel, titik_tuju). EMT juga mampu
+% menghitung limit satu arah (limit kiri dan limit kanan) serta limit di
+% tak hingga (inf dan minf).
+%% Panduan Sintaks & Variasi:
+%% - menghitung limit dua arah
+%% latex: \lim_{x \to a} f(x)
+% %image% TugasAplikom9Aulia25030630056-015.png
+% // latex: \lim_{x \to a} f(x)
+%% : gunakan &limit(f(x), x, a).
+%% - menghitung limit kanan
+%% latex: \lim_{x \to a^+} f(x)
+% %image% TugasAplikom9Aulia25030630056-016.png
+% // latex: \lim_{x \to a^+} f(x)
+%% : tambahkan argumen keempat plus -> &limit(f(x), x, a, plus).
+%% - menghitung limit kiri
+%% latex: \lim_{x \to a^-} f(x)
+% %image% TugasAplikom9Aulia25030630056-017.png
+% // latex: \lim_{x \to a^-} f(x)
+%% : tambahkan argumen keempat minus -> &limit(f(x), x, a, minus).
+%% - menghitung limit menuju tak hingga
+%% latex: \lim_{x \to \infty} f(x)
+% %image% TugasAplikom9Aulia25030630056-018.png
+% // latex: \lim_{x \to \infty} f(x)
+%% atau
+%% latex: \lim_{x \to -\infty} f(x)
+% %image% TugasAplikom9Aulia25030630056-019.png
+% // latex: \lim_{x \to -\infty} f(x)
+%% : gunakan inf untuk
+%% latex: +\infty
+% %image% TugasAplikom9Aulia25030630056-020.png
+% // latex: +\infty
+%% dan minf untuk
+%% latex: -\infty,
+% %image% TugasAplikom9Aulia25030630056-021.png
+% // latex: -\infty,
+%% misalnya &limit(f(x), x, inf).
+>&limit((x^2 - 9)/(x - 3), x, 3)
+
+                                  6
+
+>&limit(sin(5*x)/(2*x), x, 0)
+
+                                  5
+                                  -
+                                  2
+
+>&limit((4*x^2 + 3*x - 1)/(2*x^2 - 5), x, inf)
+
+                                  2
+
+>&limit(1/(x - 2), x, 2, plus)
+
+                                 inf
+
+>&limit(1/(x - 2), x, 2, minus)
+
+                                 minf
+
+% - Limit bentuk tak tentu
+%% latex: \frac{0}{0}
+% %image% TugasAplikom9Aulia25030630056-022.png
+% // latex: \frac{0}{0}
+%% : Pada
+%% latex: \lim_{x \to 3} \frac{x^2 - 9}{x - 3},
+% %image% TugasAplikom9Aulia25030630056-023.png
+% // latex: \lim_{x \to 3} \frac{x^2 - 9}{x - 3},
+%% pemfaktoran menghilangkan pembuat nol sehingga menghasilkan nilai
+% eksak 6.
+%% - Limit trigonometri dasar: Pada
+%% latex: \lim_{x \to 0} \frac{\sin(5x)}{2x},
+% %image% TugasAplikom9Aulia25030630056-024.png
+% // latex: \lim_{x \to 0} \frac{\sin(5x)}{2x},
+%% hasilnya adalah
+%% latex: \frac{5}{2}.
+% %image% TugasAplikom9Aulia25030630056-025.png
+% // latex: \frac{5}{2}.
+%% - Limit tak hingga: Pada
+%% latex: \lim_{x \to \infty} \frac{4x^2 + 3x - 1}{2x^2 - 5},
+% %image% TugasAplikom9Aulia25030630056-026.png
+% // latex: \lim_{x \to \infty} \frac{4x^2 + 3x - 1}{2x^2 - 5},
+%% perbandingan koefisien pangkat tertinggi menghasilkan 2.
+%% - Limit satu arah pada fungsi rasional: Pada
+%% latex: g(x) = \frac{1}{x - 2},
+% %image% TugasAplikom9Aulia25030630056-027.png
+% // latex: g(x) = \frac{1}{x - 2},
+%% limit kanan
+%% latex: (x \to 2^+)
+% %image% TugasAplikom9Aulia25030630056-028.png
+% // latex: (x \to 2^+)
+%% menghasilkan
+%% latex: +\infty (inf),
+% %image% TugasAplikom9Aulia25030630056-029.png
+% // latex: +\infty (inf),
+%% sedangkan limit kiri
+%% latex: (x \to 2^-)
+% %image% TugasAplikom9Aulia25030630056-030.png
+% // latex: (x \to 2^-)
+%% menghasilkan
+%% latex: -\infty (minf),
+% %image% TugasAplikom9Aulia25030630056-031.png
+% // latex: -\infty (minf),
+%% menandakan adanya asimtot tegak di x = 2.
+% 
+% ** 4. Turunan Fungsi Menggunakan Definisi Limit dan Aturan
+% Diferensiasi
+%% Secara matematis, turunan pertama suatu fungsi f(x) didefinisikan
+% melalui limit hasil bagi beda (difference quotient):
+%% latex: f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+% %image% TugasAplikom9Aulia25030630056-032.png
+% // latex: f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+%% Di EMT, kita dapat membuktikan rumus turunan langsung dari definisi
+% limit tersebut menggunakan kombinasi fungsi simbolik dan &limit(...,
+% h, 0), lalu membandingkannya dengan perintah diferensiasi langsung
+% &diff
+%% (ekspresi, variabel).
+%% Panduan Sintaks & Variasi:
+%% - menghitung turunan langsung dari definisi limit: definisikan f(x) &=
+% ..., susun hasil bagi beda (f(x + h) - f(x))/h, lalu ambil &limit((f(x
+% + h) - f(x))/h, h, 0).
+%% - mengecek hasil turunan memakai aturan diferensiasi langsung: gunakan
+% &diff(f(x), x).
+%% - menghitung turunan tingkat tinggi (turunan ke-n): gunakan
+% &diff(f(x), x, n) (misalnya n = 2 untuk turunan kedua f''(x).
+%% - menghitung nilai turunan di titik tertentu x = a: gunakan &subst(a,
+% x, diff(f(x), x)) atau turunan numerik dif(f, a).
+>function f(x) &= x^3 - 4*x
+
+                                3
+                               x  - 4 x
+
+>dq &= ratsimp((f(x + h) - f(x))/h)
+
+                           2            2
+                        3 x  + 3 h x + h  - 4
+
+>&limit(dq, h, 0)
+
+                                  2
+                               3 x  - 4
+
+>&diff(f(x), x)
+
+                                  2
+                               3 x  - 4
+
+>&diff(f(x), x, 2)
+
+                                 6 x
+
+>function g(x) &= sqrt(2*x + 1)
+
+                            sqrt(2 x + 1)
+
+>&limit((g(x + h) - g(x))/h, h, 0)
+
+                                  1
+                            -------------
+                            sqrt(2 x + 1)
+
+>
+% - Untuk
+%% latex: f(x) = x^3 - 4x,
+% %image% TugasAplikom9Aulia25030630056-033.png
+% // latex: f(x) = x^3 - 4x,
+%% ekspresi hasil bagi beda
+%% latex: \frac{((x+h)^3 - 4(x+h)) - (x^3 - 4x)}{h}
+% %image% TugasAplikom9Aulia25030630056-034.png
+% // latex: \frac{((x+h)^3 - 4(x+h)) - (x^3 - 4x)}{h}
+%% setelah disederhanakan menjadi
+%% latex: 3x^2 + 3xh + h^2 - 4.
+% %image% TugasAplikom9Aulia25030630056-035.png
+% // latex: 3x^2 + 3xh + h^2 - 4.
+%% Saat h->0, limitnya tepat menghasilkan
+%% latex: 3x^2 - 4,
+% %image% TugasAplikom9Aulia25030630056-036.png
+% // latex: 3x^2 - 4,
+%% yang identik dengan keluaran &diff(f(x), x).
+%% - Untuk
+%% latex: g(x) = \sqrt{2x + 1},
+% %image% TugasAplikom9Aulia25030630056-037.png
+% // latex: g(x) = \sqrt{2x + 1},
+%% definisi limit
+%% latex: \lim_{h \to 0} \frac{\sqrt{2(x+h)+1} - \sqrt{2x+1}}{h}
+% %image% TugasAplikom9Aulia25030630056-038.png
+% // latex: \lim_{h \to 0} \frac{\sqrt{2(x+h)+1} - \sqrt{2x+1}}{h}
+%% merasionalkan pembilang secara otomatis dan menghasilkan
+%% latex: \frac{1}{\sqrt{2x + 1}}.
+% %image% TugasAplikom9Aulia25030630056-039.png
+% // latex: \frac{1}{\sqrt{2x + 1}}.
+%% - Turunan kedua f''(x) diperoleh melalui &diff(f(x), x, 2) yang
+% menghasilkan 6x.
+% 
+% ** 5. Integral Tak Tentu dan Integral Tentu
+%% EMT mendukung perhitungan integral tak tentu (antiturunan) maupun
+% integral tentu secara simbolik melalui Maxima menggunakan perintah
+% &integrate(...), serta integrasi numerik menggunakan fungsi
+% integrate(...) (tanpa awalan &).
+%% Panduan Sintaks & Variasi:
+%% - menghitung integral tak tentu 
+%% latex: \int f(x)\,dx
+% %image% TugasAplikom9Aulia25030630056-040.png
+% // latex: \int f(x)\,dx
+%% : gunakan &integrate(ekspresi, x) (catatan: Maxima tidak menuliskan
+% konstanta integrasi +C secara eksplisit, sehingga perlu ditambahkan
+% secara matematis saat menuliskan hasil akhir).
+%% - menghitung integral tentu 
+%% latex: \int_a^b f(x)\,dx 
+% %image% TugasAplikom9Aulia25030630056-041.png
+% // latex: \int_a^b f(x)\,dx 
+%% secara simbolik: gunakan &integrate(ekspresi, x, a, b).
+%% - menghitung integral tentu secara numerik (aproksimasi presisi
+% tinggi): gunakan integrate("ekspresi", a, b) atau
+% integrate("nama_fungsi", a, b) (tanpa tanda &).
+>&kill(x, df, f)
+
+                                 done
+
+>&integrate(3*x^2 - 4*x + 5, x)
+
+                            3      2
+                           x  - 2 x  + 5 x
+
+>&integrate(sin(2*x), x)
+
+                                cos(2 x)
+                              - --------
+                                   2
+
+>&integrate(x^2 + 1, x, 0, 2)
+
+                                  14
+                                  --
+                                  3
+
+>integrate("exp(-x^2)", 0, 1)
+0.746824132812
+% - Integral tak tentu polinomial: 
+%% latex: \int (3x^2 - 4x + 5)\,dx = x^3 - 2x^2 + 5x + C.
+% %image% TugasAplikom9Aulia25030630056-042.png
+% // latex: \int (3x^2 - 4x + 5)\,dx = x^3 - 2x^2 + 5x + C.
+%% - Integral tak tentu trigonometri: 
+%% latex: \int \sin(2x)\,dx = -\frac{1}{2}\cos(2x) + C.
+% %image% TugasAplikom9Aulia25030630056-043.png
+% // latex: \int \sin(2x)\,dx = -\frac{1}{2}\cos(2x) + C.
+%% - Integral tentu eksak: 
+%% latex: \int_0^2 (x^2 + 1)\,dx = \left[\frac{1}{3}x^3 + x\right]_0^2 = \frac{8}{3} + 2 = \frac{14}{3}.
+% %image% TugasAplikom9Aulia25030630056-044.png
+% // latex: \int_0^2 (x^2 + 1)\,dx = \left[\frac{1}{3}x^3 + x\right]_0^2 = \frac{8}{3} + 2 = \frac{14}{3}.
+%% - Integral tentu fungsi khusus / non-elementer: Untuk fungsi seperti 
+%% latex: e^{-x^2} 
+% %image% TugasAplikom9Aulia25030630056-045.png
+% // latex: e^{-x^2} 
+%% pada [0, 1] yang antiturunannya tidak berbentuk fungsi elementer
+% sederhana, perintah numerik integrate("exp(-x^2)", 0, 1) langsung
+% memberikan hampiran desimal = 0.746824$.
+% 
+% ** 6. Aplikasi Integral Tentu
+%% Integral tentu digunakan secara luas dalam geometri dan analisis untuk
+% menghitung luas daerah bidang datar maupun volume benda putar.
+% 
+% ** 6.1 Luas Daerah di Bawah Kurva dan di Antara Dua Kurva
+%% Jika 
+%% latex: f(x) \ge 0 
+% %image% TugasAplikom9Aulia25030630056-046.png
+% // latex: f(x) \ge 0 
+%% pada [a, b], luas daerah di bawah kurva 
+%% latex: y = f(x) dan di atas sumbu-x adalah:
+% %image% TugasAplikom9Aulia25030630056-047.png
+% // latex: y = f(x) dan di atas sumbu-x adalah:
+%% latex: L = \int_a^b f(x)\,dx
+% %image% TugasAplikom9Aulia25030630056-048.png
+% // latex: L = \int_a^b f(x)\,dx
+%% - Jika 
+%% latex: f(x) \ge g(x) 
+% %image% TugasAplikom9Aulia25030630056-049.png
+% // latex: f(x) \ge g(x) 
+%% pada [a, b], luas daerah yang dibatasi oleh kurva atas 
+%% latex: y = f(x) 
+% %image% TugasAplikom9Aulia25030630056-050.png
+% // latex: y = f(x) 
+%% dan kurva bawah 
+%% latex: y = g(x) 
+% %image% TugasAplikom9Aulia25030630056-051.png
+% // latex: y = g(x) 
+%% dari x = a sampai x = b adalah:
+%% latex: L = \int_a^b \big(f(x) - g(x)\big)\,dx
+% %image% TugasAplikom9Aulia25030630056-052.png
+% // latex: L = \int_a^b \big(f(x) - g(x)\big)\,dx
+%% Panduan Sintaks & Visualisasi di EMT:
+% 
+% - Cari titik potong kedua kurva menggunakan &solve(f(x) = g(x), x).
+% 
+%  Hitung luas eksaknya menggunakan &integrate(f(x) - g(x), x, a, b).
+% 
+%  Gambarkan kedua kurva beserta arsiran daerah di antaranya menggunakan
+% plot2d (opsi >add dan filled=1 atau grid=0)
+>function fluas(x) &= 4-x^2
+
+                                     2
+                                4 - x
+
+>function gluas(x) &= x+2
+
+                                x + 2
+
+>Luas &= integrate(f(x) - g(x), x, -2, 1)
+
+                     1
+                    /
+                    [
+                    I    (f(x) - sqrt(2 x + 1)) dx
+                    ]
+                    /
+                     - 2
+
+>plot2d("4 - x^2", -3, 2, color=blue):
+ %image% TugasAplikom9Aulia25030630056-053.png
+>plot2d("x + 2", -3, 2, color=red, >add):
+ %image% TugasAplikom9Aulia25030630056-054.png
+% - Misalkan daerah dibatasi oleh parabola
+%% latex:  y = 4 - x^2$ dan garis $y = x + 2
+%% Persamaan
+%% latex: 4 - x^2 = x + 2 \iff x^2 + x - 2 = 0 
+% %image% TugasAplikom9Aulia25030630056-055.png
+% // latex: 4 - x^2 = x + 2 \iff x^2 + x - 2 = 0 
+%% menghasilkan titik potong x = -2 dan x = 1.
+%% - Pada selang [-2, 1], parabola 
+%% latex: 4 - x^2 
+% %image% TugasAplikom9Aulia25030630056-056.png
+% // latex: 4 - x^2 
+%% berada di atas garis x + 2, sehingga luas daerahnya adalah 
+%% latex: \int_{-2}^1 \big((4 - x^2) - (x + 2)\big)\,dx = \frac{9}{2} = 4.5 
+% %image% TugasAplikom9Aulia25030630056-057.png
+% // latex: \int_{-2}^1 \big((4 - x^2) - (x + 2)\big)\,dx = \frac{9}{2} = 4.5 
+%% satuan luas.
+% 
+% ** 7.2 Volume Benda Putar
+%% Jika daerah di bawah kurva y = f(x) pada selang [a, b] diputar
+% mengelilingi sumbu-x sejauh 
+%% latex: 360^\circ(2\pi radian), 
+% %image% TugasAplikom9Aulia25030630056-058.png
+% // latex: 360^\circ(2\pi radian), 
+%% maka volume benda putar yang terbentuk adalah:
+%% latex: V = \pi \int_a^b \big[f(x)\big]^2 \,dx
+% %image% TugasAplikom9Aulia25030630056-059.png
+% // latex: V = \pi \int_a^b \big[f(x)\big]^2 \,dx
+%% Sedangkan jika daerah di antara kurva luar y = f(x) dan kurva dalam y
+% = g(x) (f(x) >= g(x) >= 0) diputar mengelilingi sumbu-x, volumenya
+% adalah:
+%% latex: V = \pi \int_a^b \Big(\big[f(x)\big]^2 - \big[g(x)\big]^2\Big) \,dx
+% %image% TugasAplikom9Aulia25030630056-060.png
+% // latex: V = \pi \int_a^b \Big(\big[f(x)\big]^2 - \big[g(x)\big]^2\Big) \,dx
+>Vol &= %pi * integrate((sqrt(x))^2, x, 0, 4)
+
+                                 8 pi
+
+>
+% Daerah di bawah kurva
+%% latex: y = \sqrt{x}
+% %image% TugasAplikom9Aulia25030630056-061.png
+% // latex: y = \sqrt{x}
+%% pada selang [0, 4] yang diputar mengelilingi sumbu-x membentuk
+% paraboloida putar dengan volume
+%% latex: V = \pi \int_0^4 (\sqrt{x})^2\,dx = \pi \int_0^4 x\,dx = 8\pi satuan volume.
+% %image% TugasAplikom9Aulia25030630056-062.png
+% // latex: V = \pi \int_0^4 (\sqrt{x})^2\,dx = \pi \int_0^4 x\,dx = 8\pi satuan volume.
+% 
+% ** 7.3 Visualisasi Integral Tentu, Benda Putar 3D, dan Panjang Kurva
+%% Untuk memperkaya aplikasi integral tentu, kita dapat menampilkan
+% arsiran luas/balok hampiran di plot2d (>bar, >filled, fillcolor=...),
+% menampilkan permukaan putar 3D di plot3d (>rotate), serta menghitung
+% panjang kurva y = f(x) pada selang [a, b] menggunakan rumus:
+%% latex: s = \int_a^b \sqrt{1 + \big[f'(x)\big]^2}\,dx
+% %image% TugasAplikom9Aulia25030630056-063.png
+% // latex: s = \int_a^b \sqrt{1 + \big[f'(x)\big]^2}\,dx
+%% Panduan Sintaks & Variasi:
+% 
+% - menampilkan arsiran / balok hampiran integral pada plot2d: gunakan
+% opsi >bar, >filled, fillcolor=..., dan gabungkan dengan kurva memakai
+% >add.
+% 
+% - menggambar permukaan benda putar 3D: gunakan plot3d("ekspresi", a,
+% b, -r, r, >rotate, ...).
+% 
+% - menghitung panjang kurva: turunkan dulu ds(x) &= diff(s_fun(x), x),
+% lalu hitung &integrate(sqrt(1 + (ds(x))^2), x, a, b)
+>function m(x) &= 0.5*x^2 + 1
+
+                                   2
+                              0.5 x  + 1
+
+>&integrate(%pi*(m(x))^2, x, 0, 3)
+
+                                483 pi
+                                ------
+                                  20
+
+>plot2d("m(x)", 0, 3, 0, 6, >filled, fillcolor=green):
+ %image% TugasAplikom9Aulia25030630056-064.png
+>plot3d("m(x)", 0, 3, -1, 1, >rotate, >hue, angle=0.5, height=0.2):
+ %image% TugasAplikom9Aulia25030630056-065.png
+% ** 8. Barisan dan Deret
+%% Barisan adalah urutan bilangan dengan pola tertentu, sedangkan deret
+% adalah penjumlahan dari suku-suku suatu barisan. Di EMT, barisan dapat
+% dibentuk menggunakan operator titik dua (awal:langkah:akhir),
+% sementara jumlah suku, jumlah kumulatif, selisih antar-suku, maupun
+% deret tak hingga dihitung menggunakan fungsi bawaan dan Maxima.
+% 
+% Panduan Sintaks & Variasi:
+% 
+% - membuat barisan bilangan: gunakan a:b (selangkah 1) atau a:s:b
+% (dengan langkah s).
+% 
+% - menghitung jumlah elemen, jumlah kumulatif, dan selisih
+% antar-elemen: gunakan sum(v), cumsum(v), dan differences(v).
+% 
+% - menghitung deret tak hingga simbolik: gunakan &sum(suku_ke_k, k,
+% batas_bawah, inf).
+>1:2:15
+[1,  3,  5,  7,  9,  11,  13,  15]
+>sum(1:2:15)
+64
+>v = 2:2:10;
+>sum(v)
+30
+>cumsum(v)
+[2,  6,  12,  20,  30]
+>differences(v)
+[2,  2,  2,  2]
+>&sum(3*(1/2)^k, k, 0, inf)
+
+                                inf
+                                ====
+                                \     1
+                              3  >    --
+                                /      k
+                                ====  2
+                                k = 0
+
+% - Barisan ganjil 1:2:15 menghasilkan [1, 3, 5, 7, 9, 11, 13, 15], dan
+% sum(1:2:15) menjumlahkan seluruh sukunya menjadi 64.
+%% - Untuk vektor v = 2:2:10 ([2, 4, 6, 8, 10]), cumsum(v) memberi jumlah
+% kumulatif [2, 6, 12, 20, 30] dan differences(v) memberi selisih
+% antar-suku [2, 2, 2, 2].
+%% - Deret geometri tak hingga 
+%% latex: \sum_{k=0}^{\infty} 3\left(\frac{1}{2}\right)^k 
+% %image% TugasAplikom9Aulia25030630056-066.png
+% // latex: \sum_{k=0}^{\infty} 3\left(\frac{1}{2}\right)^k 
+%% konvergen ke 
+%% latex: \frac{3}{1 - 1/2} = 6.
+% %image% TugasAplikom9Aulia25030630056-067.png
+% // latex: \frac{3}{1 - 1/2} = 6.
+>

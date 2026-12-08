@@ -1,0 +1,570 @@
+﻿% * PENYELESAIAN MASALAH ALJABAR (OPERASI BENTUK ALJABAR) DENGAN EMT
+% 
+% Nama: Aulia Rahma Dewi Kusuma Wardani | NIM: 25030630056
+%% ** Pendahuluan 
+%% Aljabar merupakan salah satu cabang fundamental dalam ilmu matematika
+% yang mempelajari simbol, variabel, bilangan, serta aturan-aturan untuk
+% memanipulasi hubungan di antara ketiganya. Dalam aljabar, huruf-huruf
+% seperti x, y, p, atau q digunakan untuk mewakili nilai yang belum
+% diketahui maupun besaran yang dapat berubah. Penggunaan simbol ini
+% memungkinkan suatu hubungan matematis dirumuskan secara umum sehingga
+% berlaku untuk berbagai kasus.
+%% Operasi bentuk aljabar mencakup penjumlahan, pengurangan, perkalian,
+% pembagian, perpangkatan, penyederhanaan pecahan rasional, pemfaktoran,
+% substitusi nilai, hingga penyelesaian persamaan dan sistem persamaan.
+% Ketelitian sangat diperlukan dalam setiap langkah perhitungan manual,
+% sebab kekeliruan dalam mengelompokkan suku sejenis, menerapkan sifat
+% distributif, mengubah tanda negatif di dalam kurung, atau mengabaikan
+% syarat domain variabel dapat menghasilkan jawaban yang keliru.
+% 
+% ** 1. Pengertian dan Unsur-Unsur Bentuk Aljabar
+%% Bentuk aljabar adalah ekspresi matematika yang memuat kombinasi
+% variabel, koefisien, konstanta, dan operasi hitung aljabar.
+% Unsur-unsur penyusun bentuk aljabar terdiri atas empat bagian utama:
+%% - Variabel: simbol huruf yang mewakili suatu bilangan yang belum
+% diketahui nilainya atau nilainya dapat berubah-ubah.
+%% - Koefisien: faktor bilangan tetap yang mengalikan suatu variabel pada
+% sebuah suku.
+%% - Konstanta: suku berupa bilangan tetap yang tidak memuat variabel
+% sama sekali.
+%% - Suku: bagian dari bentuk aljabar yang dipisahkan oleh operasi
+% penjumlahan (+) atau pengurangan (-).
+% 
+% Sebagai ilustrasi, perhatikan polinom berikut:
+% 
+% latex: P(x) = 7x^2 - 5x + 11
+% %image% TugasAplikom3Aulia25030630056-001.png
+% // latex: P(x) = 7x^2 - 5x + 11
+%% ada bentuk tersebut terdapat tiga suku, koefisien dari x kuadrat
+% adalah 7, koefisien dari x adalah -5, dan konstantanya adalah 11, dan
+% pangkat tertinggi variabelnya adalah 2 (polinom berderajat dua). Di
+% EMT, ekspresi simbolik dikirim ke Maxima menggunakan awalan :: (atau
+% &), serta koefisien suku berderajat tertentu dapat diekstrak dengan
+% fungsi coeff.
+>:: expand(6*x-11)
+
+                               6 x - 11
+
+>:: factor(6*x-11)
+
+                               6 x - 11
+
+>:: expand(7*x^2-5*x+11)
+
+                              2
+                           7 x  - 5 x + 11
+
+>:: coeff(7*x^2-5*x+11,x,2)
+
+                                  7
+
+>:: coeff(7*x^2-5*x+11,x,1)
+
+                                 - 5
+
+% ** 2. Suku Sejenis dan Suku Tidak Sejenis
+%% Suku-suku aljabar disebut sejenis apabila memiliki variabel dan
+% pangkat variabel yang persis sama, meskipun koefisiennya berbeda.
+% Sebaliknya, jika variabelnya berbeda atau pangkat variabelnya tidak
+% sama, maka suku-suku tersebut disebut tidak sejenis.
+% 
+% Hanya suku-suku sejenis yang dapat digabungkan melalui penjumlahan
+% maupun pengurangan dengan cara menjumlahkan atau mengurangkan
+% koefisiennya, sedangkan bagian variabel dan pangkatnya dipertahankan
+% tetap. Suku tidak sejenis tidak dapat dilebur menjadi satu suku
+% tunggal.
+>:: expand(4*x+9*x)
+
+                                 13 x
+
+>:: expand(11*p^2-4*p^2+3*p^2)
+
+                                    2
+                                10 p
+
+>:: expand(4*x+9*x^2)
+
+                                 2
+                              9 x  + 4 x
+
+% ** 3. Penjumlahan Bentuk Aljabar
+%% Penjumlahan bentuk aljabar dilakukan dengan menghilangkan tanda
+% kurung, mengumpulkan suku-suku sejenis berdasarkan variabel dan
+% pangkatnya, lalu menjumlahkan koefisien dari setiap kelompok suku
+% sejenis tersebut.
+%% Sebagai contoh, pada 
+%% latex: f(x) =(5x + 8) + (4x + 3) 
+% %image% TugasAplikom3Aulia25030630056-002.png
+% // latex: f(x) =(5x + 8) + (4x + 3) 
+%% suku sejenis dikelompokkan menjadi (5x + 4x) + (8 + 3) = 9x + 11.
+% Dalam EMT, perintah expand otomatis menyusun hasil penjumlahan polinom
+% secara terurut.
+>:: expand((5*x+8)+(4*x+3))
+
+                               9 x + 11
+
+>:: expand((6*p^2+2*p-9)+(3*p^2-7*p+4))
+
+                               2
+                            9 p  - 5 p - 5
+
+>:: expand((4*x^3-5*x+6)+(2*x^3+8*x-11))
+
+                               3
+                            6 x  + 3 x - 5
+
+% ** 4. Pengurangan Bentuk Aljabar
+%% Pengurangan bentuk aljabar dilakukan dengan mengalikan tanda negatif
+% (-) ke seluruh suku yang berada di dalam tanda kurung pengurang
+% (mengubah tanda setiap suku pada bentuk kedua menjadi lawannya), lalu
+% menggabungkan suku-suku sejenis. Kesalahan yang paling sering dijumpai
+% saat menghitung manual adalah hanya mengubah tanda suku pertama di
+% dalam kurung pengurang dan melupakan suku-suku berikutnya.
+>:: expand((11*x+6)-(4*x+9))
+
+                               7 x - 3
+
+>:: expand((9*p^2+4*p-7)-(5*p^2-3*p+2))
+
+                               2
+                            4 p  + 7 p - 9
+
+>:: expand((8*x^3-3*x^2+5*x-4)-(3*x^3+2*x^2-6*x+7))
+
+                          3      2
+                       5 x  - 5 x  + 11 x - 11
+
+% ** 5. Perkalian Bentuk Aljabar, Sifat Distributif, dan Perkalian
+% Perkalian bentuk aljabar berlandaskan pada sifat distribusi perkalian
+% terhadap penjumlahan maupun pengurangan, yaitu
+%% latex: a(b + c) = ab + ac, dan
+% %image% TugasAplikom3Aulia25030630056-003.png
+% // latex: a(b + c) = ab + ac, dan
+%% latex:  a(b - c) = ab - ac
+% %image% TugasAplikom3Aulia25030630056-004.png
+% // latex:  a(b - c) = ab - ac
+%% selain itu, perkalian variabel dengan basis yang sama mengikuti aturan
+% penjumlahan eksponen
+%% latex: \quad x^m \cdot x^n = x^{m+n}
+% %image% TugasAplikom3Aulia25030630056-005.png
+% // latex: \quad x^m \cdot x^n = x^{m+n}
+% 
+% selain perkalian binomial dan polinom, terdapat identitas perkalian
+% khusus dan pemangkatan binomial:
+% 
+% latex: (a \pm b)^2 = a^2 \pm 2ab + b^2
+% %image% TugasAplikom3Aulia25030630056-006.png
+% // latex: (a \pm b)^2 = a^2 \pm 2ab + b^2
+% 
+% latex: (a + b)(a - b) = a^2 - b^2
+% %image% TugasAplikom3Aulia25030630056-007.png
+% // latex: (a + b)(a - b) = a^2 - b^2
+>:: expand(4*x*(3*x+7))
+
+                                 2
+                             12 x  + 28 x
+
+>:: expand(-5*(3*x-6))
+
+                              30 - 15 x
+
+>:: expand(3*p*(5*p^2-2*p+4))
+
+                             3      2
+                         15 p  - 6 p  + 12 p
+
+>:: expand((x+5)*(x+4))
+
+                             2
+                            x  + 9 x + 20
+
+>:: expand((3*x+4)*(2*x-5))
+
+                              2
+                           6 x  - 7 x - 20
+
+>:: expand((3*x^2-2*x+5)*(x^2+4*x-1))
+
+                       4       3      2
+                    3 x  + 10 x  - 6 x  + 22 x - 5
+
+% ** 6. Perkalian Bentuk Khusus dan Pemangkatan Binomial
+%% Beberapa perkalian dan perpangkatan aljabar memiliki pola identitas
+% khusus yang sering digunakan dalam manipulasi aljabar:
+%% - Kuadrat jumlah dua suku:
+%% latex: (a + b)^2 = a^2 + 2ab + b^2
+% %image% TugasAplikom3Aulia25030630056-008.png
+% // latex: (a + b)^2 = a^2 + 2ab + b^2
+%% - Kuadrat selisih dua suku:
+%% latex: (a - b)^2 = a^2 - 2ab + b^2
+% %image% TugasAplikom3Aulia25030630056-009.png
+% // latex: (a - b)^2 = a^2 - 2ab + b^2
+%% - Selisih dua kuadrat:
+%% latex: (a + b)(a - b) = a^2 - b^2
+% %image% TugasAplikom3Aulia25030630056-010.png
+% // latex: (a + b)(a - b) = a^2 - b^2
+%% - Perpangkatan binomial derajat lebih tinggi:
+%% latex: (a \pm b)^n
+% %image% TugasAplikom3Aulia25030630056-011.png
+% // latex: (a \pm b)^n
+%% yang koefisiennya mengikuti segitiga Pascal / teorema binomial.
+%% Perlu diingat bahwa
+%% latex: (x + 4)^2
+% %image% TugasAplikom3Aulia25030630056-012.png
+% // latex: (x + 4)^2
+%% tidak sama dengan
+%% latex: x^2 + 16
+% %image% TugasAplikom3Aulia25030630056-013.png
+% // latex: x^2 + 16
+%% melainkan memiliki suku tengah 8x sehingga hasilnya
+%% latex: x^2 + 8x + 16.
+% %image% TugasAplikom3Aulia25030630056-014.png
+% // latex: x^2 + 8x + 16.
+>:: expand((x+4)^2)
+
+                             2
+                            x  + 8 x + 16
+
+>:: expand((2*p-5*q)^2)
+
+                            2               2
+                        25 q  - 20 p q + 4 p
+
+>:: expand((x+8)*(x-8))
+
+                                2
+                               x  - 64
+
+% ** 7. Pembagian Bentuk Aljabar dan Pembagian Polinom
+%% pembagian suku tunggal aljabar dilakukan dengan membagi koefisien dan
+% mengurangkan pangkat variabel yang memiliki basis sama, yaitu
+%% latex: x^m/x^n = x^(m-n)
+% %image% TugasAplikom3Aulia25030630056-015.png
+% // latex: x^m/x^n = x^(m-n)
+%% untuk x tidak sama dengan 0.
+%% Untuk pembagian dua polinom, proses pembagian bersusun menghasilkan
+% pasangan hasil bagi dan sisa pembagian. Jika sisa pembagian bernilai
+% 0, polinom pembagi merupakan faktor dari polinom yang dibagi. Di EMT,
+% fungsi Maxima divide(pembilang, penyebut, variabel) mengembalikan
+% daftar [hasil_bagi, sisa].
+>:: ratsimp((24*x^6)/(6*x^2))
+
+                                    4
+                                 4 x
+
+>:: ratsimp((36*p^5*q^4)/(9*p^2*q))
+
+                                  3  3
+                               4 p  q
+
+>:: divide(x^2+9*x+20,x+4,x)
+
+                              [x + 5, 0]
+
+>:: divide(x^3+8,x+2,x)
+
+                            2
+                          [x  - 2 x + 4, 0]
+
+>:: divide(2*x^3+5*x^2-x+3,x+3,x)
+
+                             2
+                         [2 x  - x + 2, - 3]
+
+% ** 8. Operasi dan Penyederhanaan Pecahan Aljabar
+%% Pecahan aljabar adalah bentuk pecahan yang pembilang maupun
+% penyebutnya memuat bentuk aljabar. Aturan operasinya meliputi:
+% 
+% - Penyederhanaan: memfaktorkan pembilang dan penyebut, lalu mencoret
+% faktor persekutuan yang sama dengan syarat faktor tersebut tidak
+% bernilai nol.
+% 
+% - Penjumlahan dan Pengurangan: menyamakan penyebut terlebih dahulu
+% (menggunakan kelipatan persekutuan penyebut), kemudian menjumlahkan
+% atau mengurangkan pembilangnya tanpa mengubah penyebut.
+%% - 
+%% Perkalian dan Pembagian: perkalian dilakukan antar-pembilang dan
+% antar-penyebut, sedangkan pembagian dilakukan dengan mengalikan
+% pecahan pertama dengan kebalikan pecahan kedua.
+% 
+% Perintah ratsimp di EMT digunakan untuk menyederhanakan dan
+% menggabungkan operasi pecahan aljabar secara otomatis.
+>:: ratsimp((x^2-25)/(x-5))
+
+                                x + 5
+
+>:: ratsimp((x^2+9*x+20)/(x+4))
+
+                                x + 5
+
+>:: ratsimp(4/x+7/x)
+
+                                  11
+                                  --
+                                  x
+
+>:: ratsimp(3/(x+2)+4/(x+3))
+
+                               7 x + 17
+                             ------------
+                              2
+                             x  + 5 x + 6
+
+>:: ratsimp(5/(x+2)-2/(x+3))
+
+                               3 x + 11
+                             ------------
+                              2
+                             x  + 5 x + 6
+
+>:: ratsimp((3*x/4)*(16/(9*x)))
+
+                                  4
+                                  -
+                                  3
+
+>:: ratsimp(((x^2-9)/(x+2))/((x-3)/(x+2)))
+
+                                x + 3
+
+>
+% ** 9. Pemfaktoran Bentuk Aljabar
+%% Pemfaktoran adalah kebalikan dari penjabaran (expand), yaitu
+% menguraikan bentuk penjumlahan/pengurangan menjadi hasil kali
+% faktor-faktor aljabar menggunakan perintah factor. Terdapat lima
+% teknik pemfaktoran utama yang sering digunakan:
+%% 1. Faktor Persekutuan Terbesar (FPB): mengeluarkan faktor sekutu dari
+% setiap suku.
+%% 2. Selisih Dua Kuadrat:
+%% latex: a^2 - b^2 = (a - b)(a + b).
+% %image% TugasAplikom3Aulia25030630056-016.png
+% // latex: a^2 - b^2 = (a - b)(a + b).
+%% 3. Trinomial Kuadrat: memfaktorkan
+%% latex: ax^2 + bx + c
+% %image% TugasAplikom3Aulia25030630056-017.png
+% // latex: ax^2 + bx + c
+%% menjadi hasil kali dua faktor linear.
+%% 4. Bentuk Kuadrat Sempurna:
+%% latex: a^2 \pm 2ab + b^2 = (a \pm b)^2.
+% %image% TugasAplikom3Aulia25030630056-018.png
+% // latex: a^2 \pm 2ab + b^2 = (a \pm b)^2.
+%% 5. Polinom Derajat Tiga serta Jumlah/Selisih Dua Kubus:
+%% latex: a^3 + b^3 = (a + b)(a^2 - ab + b^2)
+% %image% TugasAplikom3Aulia25030630056-019.png
+% // latex: a^3 + b^3 = (a + b)(a^2 - ab + b^2)
+%% dan
+%% latex: a^3 - b^3 = (a - b)(a^2 + ab + b^2).
+% %image% TugasAplikom3Aulia25030630056-020.png
+% // latex: a^3 - b^3 = (a - b)(a^2 + ab + b^2).
+>:: factor(8*x^2+12*x)
+
+                            4 x (2 x + 3)
+
+>:: factor(x^2-49)
+
+                           (x - 7) (x + 7)
+
+>:: factor(16*p^2-9*q^2)
+
+                      - (3 q - 4 p) (3 q + 4 p)
+
+>:: factor(x^2+9*x+20)
+
+                           (x + 4) (x + 5)
+
+>
+>:: factor(18*p^3*q+24*p^2*q^2)
+
+                             2
+                          6 p  q (4 q + 3 p)
+
+>:: factor(16*p^2-9*q^2)
+
+                      - (3 q - 4 p) (3 q + 4 p)
+
+>:: factor(x^3-64)
+
+                                 2
+                       (x - 4) (x  + 4 x + 16)
+
+>:: factor(9*x^2+24*x+16)
+
+                                       2
+                              (3 x + 4)
+
+>:: factor(x^3-4*x^2+x+6)
+
+                       (x - 3) (x - 2) (x + 1)
+
+% ** 10. Substitusi Nilai ke Dalam Bentuk Aljabar
+%% Substitusi adalah proses mengganti satu atau beberapa variabel pada
+% ekspresi aljabar dengan bilangan tertentu (atau bentuk aljabar lain)
+% untuk menghitung nilai ekspresi tersebut. Di Maxima, perintah
+% subst(variabel=nilai, ekspresi) melakukan substitusi secara langsung.
+>:: subst(x=3,3*x^2-4*x+2)
+
+                                  17
+
+>:: subst([x=4,y=1],2*x^2-3*x*y+5*y^2)
+
+                                  25
+
+% ** 11. Penyelesaian Persamaan dan Sistem Persamaan Aljabar
+%% Perintah solve pada Maxima digunakan untuk menentukan himpunan
+% penyelesaian (akar-akar) dari persamaan aljabar secara eksak:
+%% - Persamaan Linear Satu Variabel
+%% latex: (ax + b = 0),
+% %image% TugasAplikom3Aulia25030630056-021.png
+% // latex: (ax + b = 0),
+%% termasuk persamaan linear yang memuat pecahan.
+%% - Persamaan Kuadrat
+%% latex: (ax^2 + bx + c = 0),
+% %image% TugasAplikom3Aulia25030630056-022.png
+% // latex: (ax^2 + bx + c = 0),
+%% baik yang memiliki akar rasional, akar kembar, maupun akar kompleks
+% bergantung pada nilai diskriminan
+%% latex: D = b^2 - 4ac.
+% %image% TugasAplikom3Aulia25030630056-023.png
+% // latex: D = b^2 - 4ac.
+%% - Sistem Persamaan Linear Dua Variabel (SPLDV) dan Tiga Variabel
+% (SPLTV) dengan memasukkan daftar persamaan dan daftar variabelnya.
+>:: solve(4*(x-3)=3*x+2,x)
+
+                               [x = 14]
+
+>:: solve((x-2)/3+(x+1)/4=3,x)
+
+                                    41
+                               [x = --]
+                                    7
+
+>:: solve(3*x^2-11*x+6=0,x)
+
+                                        2
+                            [x = 3, x = -]
+                                        3
+
+>:: solve(x^2+4*x+8=0,x)
+
+                     [x = - 2 I - 2, x = 2 I - 2]
+
+>:: solve([2*x+y=11, x-y=1],[x,y])
+
+                           [[x = 4, y = 3]]
+
+% ** 12. Latihan Terpadu
+%% 1. Sederhanakan
+%% latex: 6x + 9x - 4x + 12 - 7.
+% %image% TugasAplikom3Aulia25030630056-024.png
+% // latex: 6x + 9x - 4x + 12 - 7.
+%% 2. Sederhanakan
+%% latex: 5(3x - 2) - 4(2x - 3).
+% %image% TugasAplikom3Aulia25030630056-025.png
+% // latex: 5(3x - 2) - 4(2x - 3).
+%% 3. Kembangkan
+%% latex: (3x + 2)(2x - 5)
+% %image% TugasAplikom3Aulia25030630056-026.png
+% // latex: (3x + 2)(2x - 5)
+%% 4. Faktorkan
+%% latex: x^2 - 3x - 28
+% %image% TugasAplikom3Aulia25030630056-027.png
+% // latex: x^2 - 3x - 28
+%% 5. Sederhanakan
+%% latex: \frac{x^2 - 36}{x + 6} untuk
+% %image% TugasAplikom3Aulia25030630056-028.png
+% // latex: \frac{x^2 - 36}{x + 6} untuk
+%% latex: x \neq -6.
+% %image% TugasAplikom3Aulia25030630056-029.png
+% // latex: x \neq -6.
+%% 6. Sederhanakan
+%% latex: \frac{4}{x + 3} + \frac{5}{x + 3} untuk
+% %image% TugasAplikom3Aulia25030630056-030.png
+% // latex: \frac{4}{x + 3} + \frac{5}{x + 3} untuk
+%% latex: x \neq -3.
+% %image% TugasAplikom3Aulia25030630056-031.png
+% // latex: x \neq -3.
+%% 7. Tentukan nilai
+%% latex: 3x^2 - 5x + 4 untuk
+% %image% TugasAplikom3Aulia25030630056-032.png
+% // latex: 3x^2 - 5x + 4 untuk
+%% latex: x = -3
+% %image% TugasAplikom3Aulia25030630056-033.png
+% // latex: x = -3
+%% 8. Selesaikan persamaan
+%% latex: 7x - 11 = 3x + 13
+% %image% TugasAplikom3Aulia25030630056-034.png
+% // latex: 7x - 11 = 3x + 13
+%% 9. Selesaikan persamaan kuadrat
+%% latex: x^2 - 9x + 18 = 0
+% %image% TugasAplikom3Aulia25030630056-035.png
+% // latex: x^2 - 9x + 18 = 0
+%% 10. Selesaikan sistem persamaan
+%% latex: x + y = 45 dan 
+% %image% TugasAplikom3Aulia25030630056-036.png
+% // latex: x + y = 45 dan 
+%% latex: 3x + 5y = 175
+% %image% TugasAplikom3Aulia25030630056-037.png
+% // latex: 3x + 5y = 175
+>:: ratsimp((x+4)*(x+5)-(x^2+9*x+20))
+
+                                  0
+
+>:: expand(6*x+9*x-4*x+12-7)
+
+                               11 x + 5
+
+>:: expand(5*(3*x-2)-4*(2*x-3))
+
+                               7 x + 2
+
+>:: expand((3*x+2)*(2*x-5))
+
+                              2
+                           6 x  - 11 x - 10
+
+>:: factor(x^2-3*x-28)
+
+                           (x - 7) (x + 4)
+
+>:: ratsimp((x^2-36)/(x+6))
+
+                                x - 6
+
+>:: ratsimp(4/(x+3)+5/(x+3))
+
+                                  9
+                                -----
+                                x + 3
+
+>:: subst(x=-3,3*x^2-5*x+4)
+
+                                  46
+
+>:: solve(7*x-11=3*x+13,x)
+
+                               [x = 6]
+
+>:: solve(x^2-9*x+18=0,x)
+
+                            [x = 6, x = 3]
+
+>:: solve([x+y=45, 3*x+5*y=175],[x,y])
+
+                          [[x = 25, y = 20]]
+
+% ** 13. Kesimpulan 
+%% Operasi bentuk aljabar merupakan fondasi penting bagi cabang
+% matematika lanjutan yang mencakup pengenalan unsur aljabar,
+% penggabungan suku sejenis, penjumlahan, pengurangan, perkalian,
+% perpangkatan, pembagian polinom, pecahan aljabar, pemfaktoran,
+% substitusi, hingga penyelesaian persamaan dan sistem persamaan linear.
+% 
+% Melalui komputasi simbolik Maxima yang terintegrasi dalam Euler Math
+% Toolbox (EMT), berbagai perintah seperti expand, factor, ratsimp,
+% divide, coeff, subst, dan solve memungkinkan pengerjaan serta
+% verifikasi operasi aljabar secara cepat dan eksak. Meskipun demikian,
+% ketelitian dalam memasukkan tanda operasi, tanda kurung, syarat domain
+% penyebut tidak nol, serta pemahaman konsep matematis tetap menjadi
+% kunci utama agar setiap hasil komputasi dapat ditafsirkan dengan
+% tepat.
+>

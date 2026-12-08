@@ -1,0 +1,282 @@
+﻿% * PENYELESAIAN MASALAH-MASALAH ALJABAR (PERSAMAAN DAN PERTIDAKSAMAAN)
+% DENGAN EMT
+% 
+% ama: Aulia Rahma Dewi Kusuma Wardani | NIM: 25030630056
+% 
+% ** Pendahuluan
+%% Dalam aljabar, persamaan adalah pernyataan kesamaan antara dua
+% ekspresi matematika yang dihubungkan tanda sama dengan (=), sedangkan
+% pertidaksamaan adalah pernyataan hubungan ketidaksamaan yang
+% menggunakan tanda <, >, <= , atau >=. Menyelesaikan persamaan atau
+% pertidaksamaan berarti menentukan seluruh nilai (atau interval nilai)
+% variabel yang membuat pernyataan tersebut bernilai benar.
+%% Dalam Euler Math Toolbox (EMT), penyelesaian persamaan dan
+% pertidaksamaan dapat dilakukan melalui dua pendekatan utama:
+%% 1. Komputasi Simbolik (Maxima) menggunakan awalan :: atau & (seperti
+% solve, algsys, fourier_elim) untuk memperoleh solusi eksak atau
+% interval penyelesaian aljabar.
+%% 2. Komputasi Numerik (Euler) menggunakan perintah seperti
+% solve("ekspresi", tebakan_awal) untuk mencari pendekatan nilai akar
+% persamaan non-linear maupun fungsi yang sulit diselesaikan secara
+% analitik.
+%% Selain menemukan jawaban, ketelitian sangat diperlukan untuk memeriksa
+% syarat domain (misalnya penyebut tidak boleh nol atau isi akar genap
+% tidak negatif), mendeteksi akar asing (extraneous roots), serta
+% menafsirkan solusi sesuai konteks masalah.
+% 
+% ** 1. Persamaan Linear Satu Variabel dan Persamaan Linear Berpecahan
+%% Persamaan linear satu variabel memiliki bentuk umum
+%% latex: ax + b = 0 dengan
+% %image% TugasAplikom4Aulia25030630056-001.png
+% // latex: ax + b = 0 dengan
+%% latex: a \neq 0,
+% %image% TugasAplikom4Aulia25030630056-002.png
+% // latex: a \neq 0,
+%% sehingga pangkat tertingginya adalah 1 dan umumnya memiliki tepat satu
+% penyelesaian tunggal. Jika persamaan memuat pecahan dengan variabel di
+% penyebut, kita wajib mencatat syarat domain agar penyebut tidak
+% bernilai nol.
+>:: solve(5*x-13=2*x+11,x)
+
+                               [x = 8]
+
+>:: solve(4*(2*x-3)-3*(x+5)=6,x)
+
+                                    33
+                               [x = --]
+                                    5
+
+>:: solve((2*x-1)/4+(x+3)/6=3,x)
+
+                                    33
+                               [x = --]
+                                    8
+
+>:: solve(6/(x-2)=3,x)
+
+                               [x = 4]
+
+% ** 2. Persamaan Kuadrat dan Analisis Diskriminan
+%% Persamaan kuadrat memiliki bentuk umum
+%% latex: ax^2 + bx + c = 0 dengan
+% %image% TugasAplikom4Aulia25030630056-003.png
+% // latex: ax^2 + bx + c = 0 dengan
+%% latex: a \neq 0.
+% %image% TugasAplikom4Aulia25030630056-004.png
+% // latex: a \neq 0.
+%% Akar-akarnya dapat ditentukan dengan pemfaktoran, melengkapkan kuadrat
+% sempurna, atau rumus kuadrat:
+%% latex: x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+% %image% TugasAplikom4Aulia25030630056-005.png
+% // latex: x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+%% Nilai diskriminan
+%% latex: D = b^2 - 4ac
+% %image% TugasAplikom4Aulia25030630056-006.png
+% // latex: D = b^2 - 4ac
+%%  menentukan jenis akar persamaan kuadrat pada bilangan real:
+%% 1. D > 0: dua akar real yang berbeda.
+%% 2. D = 0: satu akar real kembar (akar berulang).
+%% 3. D < 0: tidak memiliki akar real (akarnya berupa bilangan kompleks
+% konjugat).
+>:: solve(x^2-9*x+20=0,x)
+
+                            [x = 4, x = 5]
+
+>:: solve(4*x^2-12*x+9=0,x)
+
+                                    3
+                               [x = -]
+                                    2
+
+>:: solve(3*x^2-8*x-3=0,x)
+
+                                  1
+                           [x = - -, x = 3]
+                                  3
+
+>:: solve(x^2+6*x+13=0,x)
+
+                     [x = - 2 I - 3, x = 2 I - 3]
+
+>:: subst([a=4,b=-12,c=9],b^2-4*a*c)
+
+                                  0
+
+% ** 3. Persamaan asional dan persamaan Irasional ( Bentuk Akar)
+%% Pada persamaan rasional (memuat variabel di penyebut) dan persamaan
+% irasional (memuat variabel di dalam tanda akar), langkah pengalian
+% silang atau pengkuadratan kedua ruas berpotensi memunculkan akar
+% asing. Oleh karena itu, setiap kandidat solusi harus dicek kembali ke
+% persamaan awal dan syarat domain.
+>:: solve((x+1)/(x-3)=5,x)
+
+                               [x = 4]
+
+>:: solve((2*x)/(x+1)-(3)/(x-2)=1,x)
+
+                 [x = 3 - sqrt(10), x = sqrt(10) + 3]
+
+>:: solve(sqrt(3*x+1)=7,x)
+
+                               [x = 16]
+
+>:: solve(sqrt(x+5)=x-1,x)
+
+                        [x = sqrt(x + 5) + 1]
+
+>:: solve((sqrt(x+5))^2=(x-1)^2,x)
+
+                           [x = 4, x = - 1]
+
+% ** 4. Sistem Persamaan Linear Dua Variabel(SPLDV) dan Tiga Variabel
+% (SPLTV)
+%% Sistem persamaan linear terdiri atas dua atau lebih persamaan linear
+% yang harus dipenuhi secara serentak oleh nilai-nilai variabelnya. Di
+% Maxima, solve([pers1, pers2, ...], [var1, var2, ...]) menyelesaikan
+% sistem secara eksak.
+>:: solve([3*x+2*y=19, 2*x-y=1],[x,y])
+
+                           [[x = 3, y = 5]]
+
+>:: solve([4*x+3*y=26, 2*x+5*y=24],[x,y])
+
+                                29      22
+                          [[x = --, y = --]]
+                                7       7
+
+>:: solve([x+y+z=12, 2*x+y-z=7, x-2*y+z=2],[x,y,z])
+
+                            37      10      41
+                      [[x = --, y = --, z = --]]
+                            9       3       9
+
+% ** 5. Pertidaksamaan Linear dan Pertidaksamaan Kuadrat
+%% Berbeda dari persamaan yang menghasilkan titik-titik solusi tunggal,
+% pertidaksamaan umumnya menghasilkan interval nilai variabel. Saat
+% kedua ruas pertidaksamaan dikalikan atau dibagi dengan bilangan
+% negatif, arah tanda ketidaksamaan harus dibalik.
+%% Di Maxima, paket fourier_elim sangat berguna untuk menuliskan interval
+% penyelesaian pertidaksamaan linear maupun kuadrat secara jelas.
+>:: load(fourier_elim)$
+>:: fourier_elim([4*x-9>7],[x])
+
+                               [4 < x]
+
+>:: fourier_elim([5-3*x>=14],[x])
+
+                        [x = - 3] or [x < - 3]
+
+>:: fourier_elim([x^2-7*x+10<0],[x])
+
+                            [2 < x, x < 5]
+
+>:: fourier_elim([x^2-16>=0],[x])
+
+             [x = - 4] or [x = 4] or [4 < x] or [x < - 4]
+
+% ** 6. Pertidaksamaan Rasional(Pecahan) dan Penetuan Interval
+%% Pada pertidaksamaan rasional seperti
+% 
+% latex: P(x)/Q(x)>0 atau
+% %image% TugasAplikom4Aulia25030630056-007.png
+% // latex: P(x)/Q(x)>0 atau
+%% latex: <=0,
+% %image% TugasAplikom4Aulia25030630056-008.png
+% // latex: <=0,
+%% kita tidak boleh langsung mengalikan kedua ruas dengan
+%% Q(x) tanpa mengetahui tandanya. Langkah sistematisnya adalah
+% menentukan pembuat nol pembilang dan penyebut, memperhatikan syarat
+% 
+% latex: Q(x)\neq 0,
+% %image% TugasAplikom4Aulia25030630056-009.png
+% // latex: Q(x)\neq 0,
+%% lalu menguji tanda pada tiap interval
+>:: fourier_elim([(x-2)/(x+3)>0],[x])
+
+                         [2 < x] or [x < - 3]
+
+>:: fourier_elim([(x+1)/(x-4)<=0],[x])
+
+                    [x = - 1] or [- 1 < x, x < 4]
+
+% ** 7. Penyelesaian Numerik dan Visualisasi Grafik
+%% Tidak semua persamaan mudah diselesaikan secara simbolik tertutup
+% (misalnya persamaan transenden seperti 
+%% latex: e^x - 4x = 0
+% %image% TugasAplikom4Aulia25030630056-010.png
+% // latex: e^x - 4x = 0
+%%  atau 
+%% latex: \cos(x) - 2x + 1 = 0. 
+% %image% TugasAplikom4Aulia25030630056-011.png
+% // latex: \cos(x) - 2x + 1 = 0. 
+%% Pada kasus tersebut, EMT menyediakan penyelesaian numerik melalui
+% perintah solve("ekspresi", tebakan_awal) serta visualisasi grafik 2D
+% melalui plot2d untuk melihat letak akar (titik potong kurva dengan
+% sumbu-x atau perpotongan dua kurva).
+>solve("x^3 - 2*x - 5", 2)
+2.09455148154
+>solve("exp(x) - 4*x", 0.5)
+0.357402956181
+>solve("exp(x) - 4*x", 2)
+2.15329236411
+>plot2d("x^2 - 7*x + 10", 0, 7)
+>plot2d("exp(x) - 4*x", 0, 3)
+% Perintah solve("exp(x) - 4*x", 0.5) dan solve("exp(x) - 4*x", 2)
+% memberikan dua akar pendekatan berbeda bergantung pada nilai tebakan
+% awal yang diberikan di sekitar masing-masing akar.
+% 
+% ** 8. Latihan Soal
+%% 1. Selesaikan persamaan 
+%% latex: 3(2x - 4) = 4x + 6 serta persamaan kuadrat 
+% %image% TugasAplikom4Aulia25030630056-012.png
+% // latex: 3(2x - 4) = 4x + 6 serta persamaan kuadrat 
+%% latex: 2x^2 - 5x - 12 = 0.
+% %image% TugasAplikom4Aulia25030630056-013.png
+% // latex: 2x^2 - 5x - 12 = 0.
+>:: solve(3*(2*x-4)=4*x+6,x)
+
+                               [x = 9]
+
+>:: solve(2*x^2-5*x-12=0,x)
+
+                                  3
+                           [x = - -, x = 4]
+                                  2
+
+% 2. Tentukan penyelesaian sistem 
+%% latex: 2x + 3y = 18
+% %image% TugasAplikom4Aulia25030630056-014.png
+% // latex: 2x + 3y = 18
+%% dan 
+%% latex: x + 2y = 11
+% %image% TugasAplikom4Aulia25030630056-015.png
+% // latex: x + 2y = 11
+%% serta tentukan interval penyelesaian dari 
+%% latex: 3x^2 - 12 > 0.
+% %image% TugasAplikom4Aulia25030630056-016.png
+% // latex: 3x^2 - 12 > 0.
+>:: solve([2*x+3*y=18, x+2*y=11],[x,y])
+
+                           [[x = 3, y = 4]]
+
+>:: fourier_elim([3*x^2-12>0],[x])
+
+                         [2 < x] or [x < - 2]
+
+% 3. Jumlah dua bilangan cacah adalah $38$, dan selisih bilangan yang
+% lebih besar dengan bilangan yang lebih kecil adalah $10$. Tentukan
+% kedua bilangan tersebut
+>:: solve([x+y=38, x-y=10],[x,y])
+
+                          [[x = 24, y = 14]]
+
+% ** 9. Kesimpulan
+%% Menyelesaikan persamaan dan pertidaksamaan di Euler Math Toolbox (EMT)
+% dapat dilakukan secara simbolik melalui Maxima (solve, fourier_elim)
+% maupun secara numerik (solve pada ekspresi string) serta diperjelas
+% melalui grafik (plot2d). Pemahaman jenis persamaan/pertidaksamaan,
+% aturan pembalikan tanda ketidaksamaan saat dikalikan/dibagi bilangan
+% negatif, pengecekan syarat domain dan akar asing, serta penafsiran
+% hasil secara kritis tetap menjadi bagian penting dalam setiap
+% penyelesaian masalah aljabar.
+>

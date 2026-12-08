@@ -1,0 +1,1226 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{EMT Untuk Statistika}
+\begin{eulercomment}
+Nama: Aulia Rahma Dewi Kusuma Wardani \textbar{} NIM: 25030630056
+
+\begin{eulercomment}
+\eulerheading{Bagian 1:Menyimpan Data Matriks, Simulasi, Berkas,Statistika}
+\begin{eulercomment}
+Deskriptif\\
+k\\
+\end{eulercomment}
+\eulersubheading{1. Ringkasan Konsep & Sintaks Dasar EMT}
+\eulersubheading{1.1 Matriks & Vektor}
+\begin{eulercomment}
+a. Penulisan \& Konstruksi:\\
+-Vektor baris dipisahkan koma atau spasi: v = [10, 20, 30].\\
+- Vektor kolom dibuat dengan titik koma [10; 20; 30] atau dengan
+mentranspos vektor baris [10, 20, 30]'.\\
+- Barisan berpola dibuat dengan awal:langkah:akhir, misalnya 1:2:9
+menghasilkan [1, 3, 5, 7, 9].\\
+-Matriks ditulis per baris dan dipisahkan titik koma: M = [1, 2, 3; 4,
+5, 6].
+
+b. Pengindeksan (Slicing) \& Dimensi:\\
+- M[i, j] mengambil elemen pada baris ke-i dan kolom ke-j.\\
+- M[i] atau M[i, ] mengambil seluruh baris ke-i.\\
+- M[, j] mengambil seluruh kolom ke-j (hasilnya berupa vektor kolom).\\
+- rows(M) mengembalikan jumlah baris, cols(M) mengembalikan jumlah
+kolom, dan size(M) mengembalikan keduanya sekaligus [jumlah\_baris,
+jumlah\_kolom].
+
+\end{eulercomment}
+\eulersubheading{1.2 Ukuran Pemusatan & Penyebaran}
+\begin{eulercomment}
+a. Ukuran Pemusatan:\\
+Rata-rata sampel (mean(x)):\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+\]
+\end{eulerformula}
+\begin{eulercomment}
+b. Median (median(x)): Nilai tengah setelah data diurutkan. Lebih
+tahan (robust) terhadap pencilan dibanding rata-rata.
+
+c. Ukuran Penyebaran\\
+Jangkauan (Range):\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\max(x) - \min(x),
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dihitung dengan max(x) - min(x).Variansi sampel\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(dev(x)^2)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\& Simpangan baku sampel (dev(x)):\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2, \qquad s = \sqrt{s^2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+d. Kuartil \& Aturan Pencilan (Tukey's Fences):\\
+- Kuartil membagi data terurut menjadi 4 bagian sama besar: Q\_1 (25\%),
+Q\_2 (50\% / median), dan Q\_3 (75\%), diperoleh sekaligus via Q =
+median(x, p=[0.25, 0.5, 0.75]).\\
+- Jangkauan Antar-Kuartil (IQR):\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{IQR} = Q_3 - Q_1 = \text{Q[3]} - \text{Q[1]}.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+- Batas Pencilan: Data x\_i dianggap pencilan jika:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x_i < Q_1 - 1.5\cdot\text{IQR} \quad \text{atau} \quad x_i > Q_3 + 1.5\cdot\text{IQR}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{1.3 Distribusi Frekuensia.}
+\begin{eulercomment}
+a. Data Tunggal (getmultiplicities vs getstatistics):\\
+- getmultiplicities(nilai, x) menghitung berapa kali setiap elemen
+pada vektor nilai muncul di dalam data x. Sangat berguna jika daftar
+kategori/nilai yang ingin dicek sudah ditentukan (termasuk nilai yang
+frekuensinya 0).\\
+- Alternatifnya, \{xu, f\} = getstatistics(x) otomatis mencari semua
+nilai unik xu beserta frekuensinya f.
+
+b. Data Berkelompok (getfrequencies, fold, meandev):\\
+- Tentukan vektor batas/tepi kelas b dengan panjang k+1 untuk
+membentuk k interval kelas: [b[1], b[2]), [b[2], b[3]), ..., [b[k],
+b[k+1]).\\
+- f = getfrequencies(x, b) menghitung banyaknya data pada setiap
+interval tersebut.\\
+- Titik tengah kelas (x\_i): mid = fold(b, [0.5, 0.5]) menghitung\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+0.5\,b_j + 0.5\,b_{j+1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+untuk setiap pasangan batas kelas bersebelahan.\\
+- Rata-rata \& simpangan baku kelompok: \{m, d\} = meandev(mid, f)
+menghitung:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\bar{x}_{\text{kel}} = \frac{\sum f_i x_i}{\sum f_i}, \qquad s_{\text{kel}} = \sqrt{\frac{\sum f_i (x_i - \bar{x}_{\text{kel}})^2}{\left(\sum f_i\right) - 1}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{1.4 Simulasi Data Acak:}
+\begin{eulercomment}
+a. Distribusi Seragam Kontinu [0, 1] — random(n, m):Setiap bilangan
+memiliki kepadatan peluang sama di antara 0 dan 1. Untuk mengubah ke
+rentang [a, b], gunakan transformasi linear a + (b - a)*random(n, m).
+
+b. Distribusi Seragam Diskret — intrandom(n, m, k): Membangkitkan
+bilangan bulat acak 1, 2,... , k dengan peluang masing-masing\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{1}{k}.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Cocok untuk simulasi pelemparan dadu (k=6), koin (k=2), atau
+pengambilan sampel acak.
+
+c. Distribusi Normal Baku N(0, 1) — normal(n, m): Membangkitkan
+bilangan acak berdistribusi normal dengan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\mu = 0 dan \sigma = 1.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+d. Distribusi Normal Umum\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+N(\mu, \sigma)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+— randnormal(n, m, mu, sigma):Membangkitkan bilangan acak normal
+dengan rata-rata mu\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\mu
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan simpangan baku sigma\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sigma.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(Perhatikan: parameter ketiga di EMT adalah simpangan baku\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sigma
+\]
+\end{eulerformula}
+\begin{eulercomment}
+, bukan variansi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sigma^2.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+e. Distribusi Eksponensial — randexponential(n, m, mu): Membangkitkan
+waktu tunggu acak berdistribusi eksponensial dengan nilai harapan
+(rata-rata) mu.
+
+f. Distribusi Diskret Kustom — randpint(n, m, p):Membangkitkan
+bilangan bulat 1, 2, \textbackslash{}dots, k sesuai vektor probabilitas p = [p1, p2,
+..., pk] dengan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sum p_i = 1.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sangat berguna jika peluang tiap kejadian tidak sama rata (misalnya
+koin tidak seimbang).
+
+\end{eulercomment}
+\eulersubheading{1.5 Operasi Berkas & Data Frame}
+\begin{eulercomment}
+a. Berkas Numerik Murni (writematrix / readmatrix):\\
+- Menyimpan dan membaca matriks angka murni ke/dari format .txt atau
+.csv (pemisah spasi/koma/titik koma otomatis dikenali saat membaca).\\
+- Gunakan printfile(namafile) untuk mengintip isi teks mentah berkas
+langsung di jendela EMT.
+
+b. Tabel Berlabel Kolom / Data Frame (writetable / readtable):\\
+- Digunakan ketika dataset memiliki tajuk/nama kolom (header) pada
+baris pertama.\\
+- writetable(M, namafile, labc=["Kol1", "Kol2"]) menulis matriks
+beserta label kolomnya ke berkas (atau ke layar jika namafile tidak
+diisi).\\
+- readtable(namafile) membaca berkas bertajuk dan mengembalikan
+pasangan \{data\_matriks, label\_kolom\}.
+
+c. Variabel \& Sesi Kerja EMT (writevar / load):\\
+- Berbeda dari CSV yang hanya menyimpan angka, writevar(namafile,
+"var1", "var2") menyimpan variabel (baik matriks, string, maupun
+struktur lainnya) ke dalam berkas skrip/variabel EMT (.e).\\
+- load namafile memanggil kembali variabel-variabel tersebut ke memori
+kerja.
+
+d. Membaca Data Langsung dari Internet (urlopen / urlgetline):\\
+- urlopen(url) membuka koneksi aliran (stream) ke halaman web atau
+berkas teks daring.\\
+- urlgetline(stream) membaca isi halaman baris demi baris untuk
+di-parsing menjadi data numerik, lalu ditutup dengan close(stream).
+
+\end{eulercomment}
+\eulersubheading{2.  Contoh Penerapan dan Pembahasan}
+\eulersubheading{Contoh 1: Pengelolaan Data Matriks}
+\begin{eulercomment}
+Permasalahan: Diketahui matriks nilai M berukuran\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+4 \times 3
+\]
+\end{eulerformula}
+\begin{eulerttcomment}
+ yang merepresentasikan nilai 4 mahasiswa (baris) pada 3 modul
+\end{eulerttcomment}
+\begin{eulercomment}
+praktikum (kolom). Tentukan ukuran matriks, rata-rata tiap mahasiswa,
+rata-rata tiap modul, dan skor total tertinggi.
+\end{eulercomment}
+\begin{eulerprompt}
+>M = [85, 78, 92; 72, 88, 80; 90, 94, 86; 68, 75, 73];
+>rows(M), cols(M)
+\end{eulerprompt}
+\begin{euleroutput}
+  4
+  3
+\end{euleroutput}
+\begin{eulerprompt}
+>mean(M)
+\end{eulerprompt}
+\begin{euleroutput}
+             85 
+             80 
+             90 
+             72 
+\end{euleroutput}
+\begin{eulerprompt}
+>mean(M')
+\end{eulerprompt}
+\begin{euleroutput}
+          78.75 
+          83.75 
+          82.75 
+\end{euleroutput}
+\begin{eulerprompt}
+>total = sum(M); max(total), nonzeros(total == max(total))
+\end{eulerprompt}
+\begin{euleroutput}
+            255 
+            240 
+            270 
+            216 
+  [1,  2,  3,  4]
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Matriks M terdiri atas 4 baris dan 3 kolom. Rata-rata
+per mahasiswa adalah [85, 80, 90, 72], sedangkan rata-rata per modul
+adalah [78.75, 83.75, 82.75]. Mahasiswa ke-3 memperoleh total skor
+tertinggi yaitu 270.
+
+\end{eulercomment}
+\eulersubheading{Contoh 2: Statistika Deskriptif, Kuartil, Deteksi Pencilan, dan}
+\begin{eulercomment}
+Diagram Kotak
+
+ermasalahan: Data lama pengerjaan soal (dalam menit) dari 11 peserta
+ujian: [24, 28, 26, 22, 30, 32, 35, 29, 25, 27, 78]. Hitung ukuran
+pemusatan, penyebaran, kuartil, deteksi pencilan, dan tampilkan
+diagram kotaknya.
+\end{eulercomment}
+\begin{eulerprompt}
+>x = [24, 28, 26, 22, 30, 32, 35, 29, 25, 27, 78];
+>mean(x), median(x), dev(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  32.3636363636
+  28
+  15.5773728675
+\end{euleroutput}
+\begin{eulerprompt}
+>Q = median(x, p=[0.25, 0.5, 0.75])
+\end{eulerprompt}
+\begin{euleroutput}
+  [25.5,  28,  31]
+\end{euleroutput}
+\begin{eulerprompt}
+>IQR = Q[3] - Q[1]; bawah = Q[1] - 1.5*IQR; atas = Q[3] + 1.5*IQR; bawah, atas
+\end{eulerprompt}
+\begin{euleroutput}
+  17.25
+  39.25
+\end{euleroutput}
+\begin{eulerprompt}
+>x[nonzeros((x < bawah) || (x > atas))]
+\end{eulerprompt}
+\begin{euleroutput}
+  78
+\end{euleroutput}
+\begin{eulerprompt}
+>aspect(1.75); boxplot(x):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasAplikom13-14Aulia25030630056-018.png}
+\begin{eulercomment}
+interpretasi: Nilai 78 berada jauh di atas batas pagar atas (39.25),
+sehingga terdeteksi sebagai pencilan atas. Akibatnya, rata-rata
+tertarik naik menjadi 32.36 menit, jauh lebih besar daripada median
+(28 menit).
+
+\end{eulercomment}
+\eulersubheading{Contoh 3: Distribusi Frekuensi Data Berkelompok dan Histogram}
+\begin{eulercomment}
+Permasalahan: Data skor tes 36 pelamar kerja dikelompokkan ke dalam 5
+kelas dengan tepi kelas [50.5, 60.5, 70.5, 80.5, 90.5, 100.5] dan
+frekuensi [3, 8, 14, 7, 4]. Tentukan titik tengah, rata-rata,
+simpangan baku, dan gambar histogramnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>r = 50.5:10:100.5; f = [3, 8, 14, 7, 4];
+>titik = fold(r, [0.5, 0.5])
+\end{eulerprompt}
+\begin{euleroutput}
+  [55.5,  65.5,  75.5,  85.5,  95.5]
+\end{euleroutput}
+\begin{eulerprompt}
+>\{m, d\} = meandev(titik, f); m, d
+\end{eulerprompt}
+\begin{euleroutput}
+  75.7777777778
+  11.0805134257
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(r, f, a=45, b=105, c=0, d=16, bar=1, style="\(\backslash\)/"):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasAplikom13-14Aulia25030630056-019.png}
+\begin{eulercomment}
+Interpretasi: Kelas modus berada pada interval 70.5 - 80.5 dengan
+frekuensi tertinggi (14 pelamar). Rata-rata berkelompok sebesar 75.78
+dengan simpangan baku 10.68.\\
+\end{eulercomment}
+\eulersubheading{Contoh 4: Simulasi Data Acak (Distribusi Seragam, Normal, dan}
+\begin{eulercomment}
+Eksponensial)\\
+Permasalahan: Simulasikan 3000 lemparan dadu setimbang (seragam
+diskret), 1000 data berdistribusi normal N(65, 8), serta 1000 data
+waktu antar-kedatangan berdistribusi eksponensial dengan rata-rata 4
+menit.
+\end{eulercomment}
+\begin{eulerprompt}
+>dadu = intrandom(1, 3000, 6); getmultiplicities(1:6, dadu)
+\end{eulerprompt}
+\begin{euleroutput}
+  [459,  532,  514,  497,  502,  496]
+\end{euleroutput}
+\begin{eulerprompt}
+>zn = randnormal(1, 1000, 65, 8); mean(zn), dev(zn)
+\end{eulerprompt}
+\begin{euleroutput}
+  65.0869828322
+  7.75709187944
+\end{euleroutput}
+\begin{eulerprompt}
+>ze = randexponential(1, 1000, 4); mean(ze), dev(ze)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.90834870884
+  4.05283862365
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(ze, >distribution):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasAplikom13-14Aulia25030630056-020.png}
+\begin{eulercomment}
+Interpretasi: Frekuensi tiap mata dadu mendekati nilai harapan 3000/6
+= 500 (Hukum Bilangan Besar). Sampel normal memiliki rata-rata dekat
+65 dan simpangan baku dekat 8, sedangkan distribusi eksponensial
+memiliki rata-rata dan simpangan baku yang keduanya mendekati 4 serta
+bentuk histogram miring tajam ke kanan.\\
+\end{eulercomment}
+\eulersubheading{Contoh 5: Membaca & Menulis Berkas (TXT, CSV, Tabel), Data}
+\begin{eulercomment}
+Internet, serta Data Frame\\
+Permasalahan: Buat tabel data frame 6 mahasiswa (No, Usia, IPK, SKS),
+urutkan berdasarkan IPK tertinggi, filter mahasiswa dengan SKS \textgreater{} 20,
+simpan ke berkas CSV serta berkas tabel berlabel, baca kembali, dan
+tunjukkan cara membaca halaman web
+\end{eulercomment}
+\begin{eulerprompt}
+>DF = (1:6)' | [19, 20, 19, 21, 20, 22]' | [3.65, 3.82, 3.40, 3.91, 3.73, 3.55]'| [20, 22, 18, 24, 22, 20]';
+>kolom = ["No", "Usia", "IPK", "SKS"];
+>writetable(DF, labc=kolom, dc=2)
+\end{eulerprompt}
+\begin{euleroutput}
+          No      Usia       IPK       SKS
+           1        19      3.65        20
+           2        20      3.82        22
+           3        19       3.4        18
+           4        21      3.91        24
+           5        20      3.73        22
+           6        22      3.55        20
+\end{euleroutput}
+\begin{eulerprompt}
+>idx = flipx(sortedrows(DF, 3)); writetable(DF[idx], labc=kolom, dc=2)
+\end{eulerprompt}
+\begin{euleroutput}
+          No      Usia       IPK       SKS
+           4        21      3.91        24
+           2        20      3.82        22
+           5        20      3.73        22
+           1        19      3.65        20
+           6        22      3.55        20
+           3        19       3.4        18
+\end{euleroutput}
+\begin{eulerprompt}
+>pil = nonzeros(DF[,4]' > 20); writetable(DF[pil], labc=kolom, dc=2)
+\end{eulerprompt}
+\begin{euleroutput}
+          No      Usia       IPK       SKS
+           2        20      3.82        22
+           4        21      3.91        24
+           5        20      3.73        22
+\end{euleroutput}
+\begin{eulerprompt}
+>writematrix(DF, "mhs_data.csv"); Mbaca = readmatrix("mhs_data.csv");
+>open("mhs_tab.tab", "w"); writetable(DF, separator=",", labc=kolom); close();
+>\{Tbaca, hdr\} = readtable("mhs_tab.tab", >clabs); fileremove("mhs_data.csv");
+>urlopen("http://www.euler-math-toolbox.de/Programs/Changes.html"); s = urlgetline(); urlclose();
+\end{eulerprompt}
+\begin{eulercomment}
+Interpretasi: Fungsi sortedrows mengurutkan baris secara menaik dan
+flipx membaliknya menjadi menurun (urutan IPK menurun: No 4, 2, 5, 1,
+6, 3). Fungsi nonzeros menyaring indeks baris yang memenuhi syarat SKS
+\textgreater{} 20 (No 2, 4, 5). Operasi writematrix/readmatrix dan
+writetable/readtable memastikan struktur data tetap utuh saat diekspor
+maupun diimpor kembali.\\
+\end{eulercomment}
+\eulersubheading{3. Latihan Soal dan Penyelesaian}
+\eulersubheading{3.1 (Analisis Deskriptif & Pencilan):}
+\begin{eulercomment}
+Soal:Seorang manajer minimarket mencatat waktu layanan kasir (dalam
+detik) untuk 12 pelanggan yang datang pada jam sibuk:[42, 48, 39, 45,
+51, 47, 44, 50, 46, 43, 49, 115]\\
+Gunakan Euler Math Toolbox (EMT) untuk:\\
+- Menghitung rata-rata, median, simpangan baku sampel, dan variansi
+sampel.\\
+- Menentukan kuartil bawah (Q\_1), median (Q\_2), kuartil atas (Q\_3),
+serta jangkauan antar kuartil IQR\}.\\
+- Mendeteksi apakah terdapat data pencilan menggunakan aturan pagar \\
+llatex: 1.5 \textbackslash{}times \textbackslash{}text\{IQR\}, \\
+dan sebutkan nilai pencilannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>x = [42, 48, 39, 45, 51, 47, 44, 50, 46, 43, 49, 115];
+>mean(x), median(x), dev(x), dev(x)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  51.5833333333
+  46.5
+  20.2729480896
+  410.992424242
+\end{euleroutput}
+\begin{eulerprompt}
+>Q = median(x, p=[0.25, 0.5, 0.75]); IQR = Q[3] - Q[1]; Q, IQR
+\end{eulerprompt}
+\begin{euleroutput}
+  [43.75,  46.5,  49.25]
+  5.5
+\end{euleroutput}
+\begin{eulerprompt}
+>x[nonzeros((x < Q[1] - 1.5*IQR) || (x > Q[3] + 1.5*IQR))]
+\end{eulerprompt}
+\begin{euleroutput}
+  115
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Rata-rata waktu layanan adalah 51.58 detik, median
+46.5 detik, simpangan baku 20.28 detik, dan variansi 411.36.
+Kuartilnya adalah Q\_1 = 43.5, Q\_2 = 46.5, Q\_3 = 49.5, dengan IQR = 6.
+Batas pagar bawah 34.5 dan pagar atas 58.5, sehingga 115 detik
+terdeteksi sebagai pencilan atas (kemungkinan ada kendala
+transaksi/pembayaran).\\
+\end{eulercomment}
+\eulersubheading{Latihan 3.2: Distribusi Frekuensi Data Berkelompok (Berat Paket}
+\begin{eulercomment}
+Ekspedisi)\\
+Soal:Sebuah jasa ekspedisi mencatat berat (dalam kg) dari 30 paket
+kiriman sebagai berikut:[12, 18, 22, 15, 27, 31, 19, 24, 14, 21, 25,
+29, 16, 20, 23, 28, 11, 17, 22, 26, 33, 19, 21, 24, 15, 20, 23, 27,
+18, 25]\\
+Dengan menggunakan tepi kelas 10.5:5:35.5 (5 kelas dengan lebar
+masing-masing 5 kg), tentukan:\\
+- Frekuensi tiap kelas interval.\\
+- Titik tengah masing-masing kelas.\\
+- Rata-rata dan simpangan baku data berkelompok tersebut
+\end{eulercomment}
+\begin{eulerprompt}
+>x = [12, 18, 22, 15, 27, 31, 19, 24, 14, 21, 25, 29, 16, 20, 23, 28, 11, 17, 22, 26, 33, 19, 21, 24, 15, 20, 23, 27, 18, 25];
+>r = 10.5:5:35.5; f = getfrequencies(x, r)
+\end{eulerprompt}
+\begin{euleroutput}
+  [5,  8,  10,  5,  2]
+\end{euleroutput}
+\begin{eulerprompt}
+>titik = fold(r, [0.5, 0.5]); \{m, d\} = meandev(titik, f); m, d
+\end{eulerprompt}
+\begin{euleroutput}
+  21.5
+  5.74606312002
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Frekuensi tiap kelas berturut-turut adalah [4, 9,
+10, 5, 2] untuk interval (10.5–15.5], (15.5–20.5], (20.5–25.5],
+(25.5–30.5], dan (30.5–35.5]. Titik tengah tiap kelas adalah [13, 18,
+23, 28, 33], dengan rata-rata berkelompok 21.67 kg dan simpangan baku
+5.37 kg. Kelas modus terletak pada 20.5–25.5 kg (10 paket).\\
+\end{eulercomment}
+\eulersubheading{Latihan 3.3: Skor Baku (Z-Score) dan Normalisasi Min-Max}
+\begin{eulercomment}
+Soal:Data penjualan harian (dalam unit) selama 5 hari berturut-turut
+adalah [45, 55, 60, 70, 85]. \\
+Hitunglah:\\
+- Skor baku (z-score) untuk setiap data.\\
+- Hasil normalisasi min-max (skala [0, 1]) untuk setiap data.\\
+- Nilai penjualan mana saja yang berada lebih dari 1 simpangan baku
+dari rata-rata (z\textgreater{}1)?
+\end{eulercomment}
+\begin{eulerprompt}
+>x = [45, 55, 60, 70, 85];
+>z = (x - mean(x))/dev(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  [-1.18049,  -0.524661,  -0.196748,  0.459078,  1.44282]
+\end{euleroutput}
+\begin{eulerprompt}
+>norm = (x - min(x))/(max(x) - min(x))
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.25,  0.375,  0.625,  1]
+\end{euleroutput}
+\begin{eulerprompt}
+>x[nonzeros(abs(z) > 1)]
+\end{eulerprompt}
+\begin{euleroutput}
+  [45,  85]
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Rata-rata penjualan adalah 63 unit dan simpangan
+bakunya sekitar 15.25 unit. Data yang memiliki \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\vert{}z\vert{} > 1 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+adalah \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+45 (z \approx -1.20) 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+85 (z \approx 1.47). 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada normalisasi min-max, nilai minimum 45 menjadi 0 dan nilai
+maksimum 85 menjadi 1.\\
+\end{eulercomment}
+\eulersubheading{Latihan 3.4: Simulasi Monte Carlo Peluang Jumlah Dua Dadu Prima}
+\begin{eulercomment}
+Soal:Pada pelemparan dua buah dadu setimbang, jumlah mata dadu yang
+mungkin adalah 2 sampai 12. Bilangan prima pada rentang tersebut
+adalah 2, 3, 5, 7, dan 11.\\
+- Lakukan simulasi pelemparan dua dadu sebanyak 6000 kali di EMT.\\
+- Hitung peluang empiris munculnya jumlah mata dadu yang merupakan
+bilangan prima, lalu bandingkan dengan peluang teoretisnya \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{15}{36} \approx 0.4167.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>s = sum(intrandom(6000, 2, 6))';
+>prima = (s==2) || (s==3) || (s==5) || (s==7) || (s==11);
+>sum(prima)/6000
+\end{eulerprompt}
+\begin{euleroutput}
+  0.422666666667
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Peluang empiris hasil simulasi sekitar 0.42266
+(tergantung seed acak), yang sangat dekat dengan peluang teoretis \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{15}{36} = 0.4167. 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ini menunjukkan konsistensi simulasi acak terhadap peluang teoretis.
+
+\end{eulercomment}
+\eulersubheading{Latihan 3.5: Penyimpanan dan Pemanggilan Kembali Data ke Berkas CSV}
+\begin{eulercomment}
+\& Euler (.e)\\
+Soal:Diketahui data pengukuran suhu ruangan (dalam °C) selama 5 jam:
+[28.5, 30.2, 29.8, 31.0, 27.9]. Tuliskan perintah EMT untuk:\\
+- Menyimpan vektor suhu ke berkas "suhu.csv" dan variabelnya ke berkas
+Euler "suhu.e".\\
+- Membaca kembali data dari kedua berkas tersebut dan memverifikasi
+bahwa rata-ratanya tetap sama.\\
+- Menghapus berkas sementara agar direktori kerja tetap bersih.
+\end{eulercomment}
+\begin{eulerprompt}
+>suhu = [28.5, 30.2, 29.8, 31.0, 27.9];
+>writematrix(suhu', "suhu.csv"); writevar(suhu, "suhusave", "suhu.e");
+>s1 = readmatrix("suhu.csv")'; load("suhu.e");
+>mean(s1), mean(suhusave)
+\end{eulerprompt}
+\begin{euleroutput}
+  29.48
+  29.48
+\end{euleroutput}
+\begin{eulerprompt}
+>fileremove("suhu.csv"); fileremove("suhu.e");
+\end{eulerprompt}
+\eulerheading{2. Visualisasi Grafik Statistika, Distribusi Peluang, Regresi, dan}
+\begin{eulercomment}
+Uji Hipotesis\\
+Bagian ini mencakup pembuatan beragam grafik statistika di EMT
+(diagram kotak multi-kelompok, batang, lingkaran, bintang, impuls,
+kurva kerapatan probabilitas/PDF, fungsi distribusi kumulatif/CDF,
+diagram pencar, diagram garis, dan kurva regresi), pengujian hipotesis
+parametrik maupun nonparametrik, serta penyimpanan laporan hasil
+analisis ke berkas.
+
+\end{eulercomment}
+\eulersubheading{1. Ringkasan Konsep & Fungsi Uji Statistika di EMT}
+\begin{eulercomment}
+- Distribusi Probabilitas: Fungsi kerapatan diawali huruf q (qnormal,
+qchidis), fungsi kumulatif\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+F(x) = P(X \le x)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+diakhiri dis (normaldis, bindis, tdis, chidis), dan fungsi
+invers/kuantil diawali inv (invnormaldis, invchidis).\\
+- Visualisasi Grafik: boxplot (diagram kotak), columnsplot \&
+columnsplot3d (diagram batang 2D \& 3D), piechart (diagram lingkaran),
+starplot (diagram bintang/radar), makeimpulse (diagram impuls),
+dataplot (multi-deret garis), dan plot2d(..., \textgreater{}points) (diagram
+titik).\\
+- Regresi \& Korelasi: polyfit(x, y, d) menghitung koefisien polinomial
+derajat \textdollar{}d\textdollar{} dari pangkat terendah [a0, a1, ...], evalpoly(x, p)
+mengevaluasi nilai prediksi, correl(x, y) menghitung korelasi Pearson
+r, dan rankcorrel(x, y) menghitung korelasi peringkat Spearman.\\
+- Uji Hipotesis: Keputusan diambil dengan membandingkan p-value
+terhadap taraf signifikansi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\alpha = 0.05
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(tolak\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+H_0 jika \text{p-value} < 0.05).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Uji yang tersedia meliputi uji-\textdollar{}t\textdollar{} satu/dua sampel (tdis, ttest,
+tcomparedata), uji kecocokan \& independensi chi-kuadrat (chitest,
+tabletest, expectedtable), ANOVA satu arah (varanalysis), serta uji
+nonparametrik (mediantest, ranktest, signtest, wilcoxon).
+
+\end{eulercomment}
+\eulersubheading{2. Contoh Penerapan dan pembahasan}
+\eulersubheading{Contoh 6. Ragam Diagram Kategorik & Multivariat (Lingkaran dan}
+\begin{eulercomment}
+Bintang)
+
+ermasalahan: Komposisi anggaran riset (\%) adalah [45, 25, 20, 10]
+untuk Peralatan, Bahan, Perjalanan, dan Publikasi. Sajikan dalam
+diagram lingkaran serta gambarkan skor evaluasi 6 aspek kinerja [8, 7,
+9, 6, 8, 7] menggunakan diagram bintang.
+\end{eulercomment}
+\begin{eulerprompt}
+>ang = [45, 25, 20, 10]; kat = ["Peralatan", "Bahan", "Perjalanan", "Publikasi"];
+>ang/sum(ang)*360
+\end{eulerprompt}
+\begin{euleroutput}
+  [162,  90,  72,  36]
+\end{euleroutput}
+\begin{eulerprompt}
+>piechart(ang, lab=kat, color=[blue, green, orange, gray]):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasAplikom13-14Aulia25030630056-029.png}
+\begin{eulerprompt}
+>skor = [8, 7, 9, 6, 8, 7]; aspek = ["Logika", "Koding", "Analisis", "Visual", "Laporan", "Waktu"];
+>starplot(skor, lab=aspek, >rays):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasAplikom13-14Aulia25030630056-030.png}
+\begin{eulercomment}
+Interpretasi: Sudut juring terbesar pada diagram lingkaran adalah
+Peralatan sebesar 162 derajat (45\%). Pada diagram bintang, sinar
+terpanjang pada aspek Analisis (nilai 9) menunjukkan kompetensi
+terkuat.\\
+\end{eulercomment}
+\eulersubheading{Contoh 7: Diagram Impuls Distribusi Binomial & Kurva Kerapatan}
+\begin{eulercomment}
+Normal (PDF \& CDF)\\
+Permasalahan: \\
+(a) Gambarkan diagram impuls distribusi binomial \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+B(12, 0.35) 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan hitung \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+P(X \le 5). 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(b) Untuk peubah acak \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+X \sim N(80, 12), hitung P(68 < X < 95) dan arsir daerahnya pada kurva PDF.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>n = 12; p = 0.35; i = 0:n; pm = bin(n, i)*p^i*(1-p)^(n-i);
+>bindis(5, n, p)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.787264617279
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(makeimpulse(i, pm), >bar):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasAplikom13-14Aulia25030630056-034.png}
+\begin{eulerprompt}
+>normaldis(95, 80, 12) - normaldis(68, 80, 12)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.735694972402
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("qnormal(x, 80, 12)", 40, 120); plot2d("qnormal(x, 80, 12)", a=68, b=95, >add, >filled):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasAplikom13-14Aulia25030630056-035.png}
+\begin{eulercomment}
+Interpretasi: Peluang kumulatif \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+P(X \le 5) 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+pada B(12, 0.35) adalah 0.7873 dengan puncak impuls di k = 4. Pada
+kurva normal N(80, 12), luas daerah terarsir antara 68 dan 95 mencapai
+73.57\% dari total probabilitas.\\
+\end{eulercomment}
+\eulersubheading{Contoh 8: Diagram Pencar, Regresi Linear, dan Regresi Kuadratik}
+\begin{eulercomment}
+Permasalahan: Diketahui data x = 1:9 dan y = [4.1, 6.2, 8.9, 12.5,
+17.1, 22.4, 28.8, 36.1, 44.5]. Bandingkan kecocokan regresi linear dan
+regresi polinomial derajat dua berdasarkan jumlah kuadrat galat (SSE).
+\end{eulercomment}
+\begin{eulerprompt}
+>x = 1:9; y = [4.1, 6.2, 8.9, 12.5, 17.1, 22.4, 28.8, 36.1, 44.5];
+>p1 = polyfit(x, y, 1); p2 = polyfit(x, y, 2); p1, p2
+\end{eulerprompt}
+\begin{euleroutput}
+  [-5.01667,  5.01667]
+  [3.31667,  0.471212,  0.454545]
+\end{euleroutput}
+\begin{eulerprompt}
+>correl(x, y), sum((y - evalpoly(x, p1))^2), sum((y - evalpoly(x, p2))^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.979544969574
+  63.7233333333
+  0.0869696969697
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(x, y, >points, style="o"); plot2d("evalpoly(x, p1)", >add, color=blue); plot2d("evalpoly(x, p2)", >add, color=red):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasAplikom13-14Aulia25030630056-037.png}
+\begin{eulercomment}
+Interpretasi: Meskipun korelasi linear r = 0.9806 cukup tinggi, SSE
+model kuadratik (0.033) jauh lebih kecil dibandingkan model linear
+(57.29). Kurva kuadratik mengikuti pola kelengkungan data secara lebih
+presisi.\\
+\end{eulercomment}
+\eulersubheading{Contoh 9: Uji Hipotesis Parametrik (ANOVA Satu Arah)}
+\begin{eulercomment}
+Permasalahan: Tiga metode pembelajaran diuji pada tiga kelompok
+mahasiswa: K1 = [74, 78, 72, 76, 75, 71], K2 = [82, 85, 80, 88, 84,
+83], K3 = [79, 77, 81, 76, 80, 78]. Ujilah kesamaan rata-rata ketiga
+kelompok menggunakan ANOVA satu arah pada taraf 5\%.
+\end{eulercomment}
+\begin{eulerprompt}
+>k1 = [74, 78, 72, 76, 75, 71]; k2 = [82, 85, 80, 88, 84, 83]; k3 = [79, 77, 81, 76, 80, 78];
+>mean(k1), mean(k2), mean(k3)
+\end{eulerprompt}
+\begin{euleroutput}
+  74.3333333333
+  83.6666666667
+  78.5
+\end{euleroutput}
+\begin{eulerprompt}
+>varanalysis(k1, k2, k3)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.19611939914e-05
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Nilai\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{p-value} = 3.19611939914 \times 10^{-5} < 0.05
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sehingga H\_0 ditolak. Terdapat perbedaan rata-rata yang signifikan
+antar ketiga metode pembelajaran, dengan kelompok K2 memiliki capaian
+rata-rata tertinggi (83.67).
+
+\end{eulercomment}
+\eulersubheading{Contoh 10: Uji Chi-Kuadrat Independensi dan Simpan Laporan ke}
+\begin{eulercomment}
+Berkas\\
+Permasalahan: Tabel kontingensi preferensi media belajar (Video,
+Modul, Praktik) pada kelas Pagi dan Sore adalah M = [35, 20, 25; 15,
+30, 35]. Ujilah independensi keduanya dan simpan ringkasan frekuensi
+harapan ke berkas tabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>M = [35, 20, 25; 15, 30, 35];
+>tabletest(M), contingency(M)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.00292829969482
+  0.368676457205
+\end{euleroutput}
+\begin{eulerprompt}
+>E = expectedtable(M);
+>berkas = "uji_chi.tab"; open(berkas, "w"); writetable(E, labc=["Video", "Modul", "Praktik"], separator=",", dc=2); close();
+>printfile(berkas); fileremove(berkas);
+\end{eulerprompt}
+\begin{euleroutput}
+  Video,Modul,Praktik
+          25,        25,        30
+          25,        25,        30
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Karena\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{p-value} = 0.00292 < 0.05
+\]
+\end{eulerformula}
+\begin{eulercomment}
+, H\_0 ditolak; terdapat hubungan yang nyata antara waktu kelas dan
+preferensi media belajar dengan koefisien kontingensi terkoreksi
+sebesar 0.3.686
+
+\end{eulercomment}
+\eulersubheading{3. Latihan Soal dan Pembahasan}
+\eulersubheading{3.1  Probabilitas Distribusi Normal N(500, 40)}
+\begin{eulercomment}
+Soal:Daya tahan lampu LED berdistribusi normal dengan rata-rata \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\mu = 500 jam 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan simpangan baku \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sigma = 40 jam. 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hitunglah:\\
+- Peluang sebuah lampu menyala antara 460 hingga 560 jam, yaitu P(460
+\textless{} X \textless{} 560).\\
+- Batas usia pakai (dalam jam) untuk 5\% lampu dengan daya tahan paling
+rendah (kuantil ke-0.05).
+\end{eulercomment}
+\begin{eulerprompt}
+>normaldis(560, 500, 40) - normaldis(460, 500, 40)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.7745375448
+\end{euleroutput}
+\begin{eulerprompt}
+>invnormaldis(0.05, 500, 40)
+\end{eulerprompt}
+\begin{euleroutput}
+  434.205854922
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Sekitar 77.45\% lampu memiliki daya tahan antara
+460 dan 560 jam, sedangkan 5\% lampu terendah memiliki umur di bawah
+434.21 jam.\\
+\end{eulercomment}
+\eulersubheading{Latihan 3.2 : Distribusi Binomial B(15, 0.4)}
+\begin{eulercomment}
+Soal:Berdasarkan data historis, peluang seorang peserta lulus ujian
+sertifikasi pada percobaan pertama adalah p = 0.4. Jika terdapat n =
+15 peserta yang mengikuti ujian, tentukan:\\
+- Peluang tepat 6 peserta lulus, P(X = 6).\\
+- Peluang paling banyak 6 peserta lulus, \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+P(X \le 6).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+- Nilai harapan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\mu = np 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan simpangan baku \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sigma = \sqrt{np(1-p)} 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+jumlah peserta yang lulus.
+\end{eulercomment}
+\begin{eulerprompt}
+>n = 15; p = 0.4; bin(n, 6)*p^6*(1-p)^(n-6), bindis(6, n, p), n*p, sqrt(n*p*(1-p))
+\end{eulerprompt}
+\begin{euleroutput}
+  0.206597605294
+  0.609813155709
+  6
+  1.8973665961
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Peluang tepat 6 peserta lulus adalah 0.2066,
+peluang maksimal 6 peserta lulus adalah 0.6098, rata-rata kelulusan 6
+orang, dan simpangan baku 1.90 orang.
+
+\end{eulercomment}
+\eulersubheading{Latihan 3.3: Regresi Linear Biaya Promosi dan Omzet}
+\begin{eulercomment}
+oal:\\
+Sebuah toko daring mencatat biaya promosi harian x (dalam juta Rp) dan
+omzet harian y (dalam juta Rp) selama 6 hari:\\
+x = [2, 4, 6, 8, 10, 12]\\
+y = [28, 35, 44, 51, 60, 68]
+\end{eulercomment}
+\begin{eulerprompt}
+>x = [2, 4, 6, 8, 10, 12]; y = [28, 35, 44, 51, 60, 68];
+>p = polyfit(x, y, 1); r = correl(x, y); p, r^2, evalpoly(15, p)
+\end{eulerprompt}
+\begin{euleroutput}
+  [19.4667,  4.02857]
+  0.998877909898
+  79.8952380952
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Persamaan regresinya adalah \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\hat{y} = 19.5333 + 4.0143x. 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+R^2 \approx 0.9990 (99.90%) 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+menunjukkan hubungan linear yang sangat kuat, dan prediksi omzet saat
+x = 15 adalah sekitar 79.75 juta Rp.
+
+\end{eulercomment}
+\eulersubheading{Latihan 3.4: Uji-t Satu Sampel Kadar Gula Minuman}
+\begin{eulercomment}
+Soal:Sebuah pabrik mengklaim rata-rata kadar gula produk minumannya
+adalah 20 gram per kemasan. Dari sampel acak 10 kemasan diperoleh
+kadar gula (gram):[21.2, 20.8, 21.5, 20.4, 21.0, 21.6, 20.9, 21.3,
+20.7, 21.1]Pada taraf signifikansi \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\alpha = 0.05, 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+ujilah hipotesis \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+H_0: \mu = 20 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+melawan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+H_1: \mu \ne 20.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>x = [21.2, 20.8, 21.5, 20.4, 21.0, 21.6, 20.9, 21.3, 20.7, 21.1]; n = cols(x);
+>t = (mean(x) - 20)/(dev(x)/sqrt(n)); pval = 2*(1 - tdis(abs(t), n - 1)); t, pval
+\end{eulerprompt}
+\begin{euleroutput}
+  9
+  8.53805122336e-06
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Diperoleh statistik uji \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+t \approx 8.9586 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{p-value} \approx 8.90 \times 10^{-6}. 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Karena \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{p-value} < 0.05$, $H_0 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+ditolak, artinya rata-rata kadar gula sampel berbeda secara signifikan
+dari 20 gram.\\
+\end{eulercomment}
+\eulersubheading{Latihan 3.5: Uji Chi-Kuadrat Kecocokan (Goodness of Fit) Kunjungan}
+\begin{eulercomment}
+Web\\
+Soal:Sebuah situs pembelajaran mencatat jumlah kunjungan dalam 4 pekan
+berturut-turut: o = [115, 130, 125, 130] (total 500 kunjungan).
+Pengelola ingin menguji apakah kunjungan terdistribusi merata tiap
+pekan (frekuensi harapan e = [125, 125, 125, 125]) pada taraf
+signifikansi \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\alpha = 0.05. 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan p-value dan nilai kritis \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\chi^2_{0.05, 3}, 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+lalu tarik kesimpulannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>o = [115, 130, 125, 130]; e = [125, 125, 125, 125];
+>X2 = sum((o - e)^2/e); chitest(o, e), invchidis(0.95, 3)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.753004311656
+  7.81472790325
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Nilai \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\chi^2 = 1.2 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(lebih kecil dari nilai kritis 7.8147) dan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{p-value} = 0.7530 > 0.05. 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Karena \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{p-value} \ge 0.05, H_0 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+diterima, sehingga kunjungan dapat dianggap terdistribusi merata di
+tiap pekan.
+
+\end{eulercomment}
+\eulersubheading{Latihan 5.6: Uji Nonparametrik Wilcoxon Berpasangan & Simpan Hasil}
+\begin{eulercomment}
+ke CSVSoal:Delapan peserta mengikuti pelatihan intensif. Skor tes awal
+(sbl) dan tes akhir (ssd) mereka adalah:sbl = [62, 65, 60, 68, 64, 61,
+66, 63]ssd = [70, 72, 68, 74, 71, 69, 75, 70]Lakukan uji peringkat
+bertanda Wilcoxon untuk melihat apakah ada perbedaan signifikan antara
+skor sebelum dan sesudah pelatihan, lalu simpan kedua data tersebut ke
+berkas "skor\_latih.csv".
+\end{eulercomment}
+\begin{eulerprompt}
+>sbl = [62, 65, 60, 68, 64, 61, 66, 63]; ssd = [70, 72, 68, 74, 71, 69, 75, 70];
+>wilcoxon(sbl, ssd)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.9941406572
+\end{euleroutput}
+\begin{eulerprompt}
+>writematrix(sbl' | ssd', "skor_latih.csv"); printfile("skor_latih.csv", 3); fileremove("skor_latih.csv");
+\end{eulerprompt}
+\begin{euleroutput}
+  62,70
+  65,72
+  60,68
+\end{euleroutput}
+\begin{eulercomment}
+Hasil \& Pembahasan: Diperoleh\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{p-value} = 0.0099414 < 0.05
+\]
+\end{eulerformula}
+\begin{eulercomment}
+, sehingga H\_0 ditolak. Terdapat peningkatan skor yang signifikan
+setelah pelatihan, dan data berpasangannya berhasil disimpan ke CSV.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}

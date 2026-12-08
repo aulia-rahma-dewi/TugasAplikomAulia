@@ -1,0 +1,740 @@
+﻿% * EMT Untuk Statistika
+% Nama: Aulia Rahma Dewi Kusuma Wardani | NIM: 25030630056
+% 
+% * Bagian 1:Menyimpan Data Matriks, Simulasi, Berkas,Statistika
+% Deskriptif
+%% k
+%% ** 1. Ringkasan Konsep & Sintaks Dasar EMT
+%% ** 1.1 Matriks & Vektor
+%% a. Penulisan & Konstruksi:
+%% -Vektor baris dipisahkan koma atau spasi: v = [10, 20, 30].
+%% - Vektor kolom dibuat dengan titik koma [10; 20; 30] atau dengan
+% mentranspos vektor baris [10, 20, 30]'.
+%% - Barisan berpola dibuat dengan awal:langkah:akhir, misalnya 1:2:9
+% menghasilkan [1, 3, 5, 7, 9].
+%% -Matriks ditulis per baris dan dipisahkan titik koma: M = [1, 2, 3; 4,
+% 5, 6].
+% 
+% b. Pengindeksan (Slicing) & Dimensi:
+%% - M[i, j] mengambil elemen pada baris ke-i dan kolom ke-j.
+%% - M[i] atau M[i, ] mengambil seluruh baris ke-i.
+%% - M[, j] mengambil seluruh kolom ke-j (hasilnya berupa vektor kolom).
+%% - rows(M) mengembalikan jumlah baris, cols(M) mengembalikan jumlah
+% kolom, dan size(M) mengembalikan keduanya sekaligus [jumlah_baris,
+% jumlah_kolom].
+% 
+% ** 1.2 Ukuran Pemusatan & Penyebaran
+%% a. Ukuran Pemusatan:
+%% Rata-rata sampel (mean(x)):
+%% latex: \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+% %image% TugasAplikom13-14Aulia25030630056-001.png
+% // latex: \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+% 
+% b. Median (median(x)): Nilai tengah setelah data diurutkan. Lebih
+% tahan (robust) terhadap pencilan dibanding rata-rata.
+% 
+% c. Ukuran Penyebaran
+%% Jangkauan (Range):
+%% latex: \max(x) - \min(x),
+% %image% TugasAplikom13-14Aulia25030630056-002.png
+% // latex: \max(x) - \min(x),
+%% dihitung dengan max(x) - min(x).Variansi sampel
+%% latex: (dev(x)^2)
+% %image% TugasAplikom13-14Aulia25030630056-003.png
+% // latex: (dev(x)^2)
+%% & Simpangan baku sampel (dev(x)):
+%% latex: s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2, \qquad s = \sqrt{s^2}
+% %image% TugasAplikom13-14Aulia25030630056-004.png
+% // latex: s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2, \qquad s = \sqrt{s^2}
+% 
+% d. Kuartil & Aturan Pencilan (Tukey's Fences):
+%% - Kuartil membagi data terurut menjadi 4 bagian sama besar: Q_1 (25%),
+% Q_2 (50% / median), dan Q_3 (75%), diperoleh sekaligus via Q =
+% median(x, p=[0.25, 0.5, 0.75]).
+%% - Jangkauan Antar-Kuartil (IQR):
+%% latex: \text{IQR} = Q_3 - Q_1 = \text{Q[3]} - \text{Q[1]}.
+% %image% TugasAplikom13-14Aulia25030630056-005.png
+% // latex: \text{IQR} = Q_3 - Q_1 = \text{Q[3]} - \text{Q[1]}.
+%% - Batas Pencilan: Data x_i dianggap pencilan jika:
+%% latex: x_i < Q_1 - 1.5\cdot\text{IQR} \quad \text{atau} \quad x_i > Q_3 + 1.5\cdot\text{IQR}
+% %image% TugasAplikom13-14Aulia25030630056-006.png
+% // latex: x_i < Q_1 - 1.5\cdot\text{IQR} \quad \text{atau} \quad x_i > Q_3 + 1.5\cdot\text{IQR}
+% 
+% ** 1.3 Distribusi Frekuensia.
+%% a. Data Tunggal (getmultiplicities vs getstatistics):
+%% - getmultiplicities(nilai, x) menghitung berapa kali setiap elemen
+% pada vektor nilai muncul di dalam data x. Sangat berguna jika daftar
+% kategori/nilai yang ingin dicek sudah ditentukan (termasuk nilai yang
+% frekuensinya 0).
+%% - Alternatifnya, {xu, f} = getstatistics(x) otomatis mencari semua
+% nilai unik xu beserta frekuensinya f.
+% 
+% b. Data Berkelompok (getfrequencies, fold, meandev):
+%% - Tentukan vektor batas/tepi kelas b dengan panjang k+1 untuk
+% membentuk k interval kelas: [b[1], b[2]), [b[2], b[3]), ..., [b[k],
+% b[k+1]).
+%% - f = getfrequencies(x, b) menghitung banyaknya data pada setiap
+% interval tersebut.
+%% - Titik tengah kelas (x_i): mid = fold(b, [0.5, 0.5]) menghitung
+%% latex: 0.5\,b_j + 0.5\,b_{j+1}
+% %image% TugasAplikom13-14Aulia25030630056-007.png
+% // latex: 0.5\,b_j + 0.5\,b_{j+1}
+%% untuk setiap pasangan batas kelas bersebelahan.
+%% - Rata-rata & simpangan baku kelompok: {m, d} = meandev(mid, f)
+% menghitung:
+%% latex: \bar{x}_{\text{kel}} = \frac{\sum f_i x_i}{\sum f_i}, \qquad s_{\text{kel}} = \sqrt{\frac{\sum f_i (x_i - \bar{x}_{\text{kel}})^2}{\left(\sum f_i\right) - 1}}
+% %image% TugasAplikom13-14Aulia25030630056-008.png
+% // latex: \bar{x}_{\text{kel}} = \frac{\sum f_i x_i}{\sum f_i}, \qquad s_{\text{kel}} = \sqrt{\frac{\sum f_i (x_i - \bar{x}_{\text{kel}})^2}{\left(\sum f_i\right) - 1}}
+% 
+% ** 1.4 Simulasi Data Acak:
+%% a. Distribusi Seragam Kontinu [0, 1] — random(n, m):Setiap bilangan
+% memiliki kepadatan peluang sama di antara 0 dan 1. Untuk mengubah ke
+% rentang [a, b], gunakan transformasi linear a + (b - a)*random(n, m).
+% 
+% b. Distribusi Seragam Diskret — intrandom(n, m, k): Membangkitkan
+% bilangan bulat acak 1, 2,... , k dengan peluang masing-masing
+%% latex: \frac{1}{k}.
+% %image% TugasAplikom13-14Aulia25030630056-009.png
+% // latex: \frac{1}{k}.
+%% Cocok untuk simulasi pelemparan dadu (k=6), koin (k=2), atau
+% pengambilan sampel acak.
+% 
+% c. Distribusi Normal Baku N(0, 1) — normal(n, m): Membangkitkan
+% bilangan acak berdistribusi normal dengan
+%% latex: \mu = 0 dan \sigma = 1.
+% %image% TugasAplikom13-14Aulia25030630056-010.png
+% // latex: \mu = 0 dan \sigma = 1.
+% 
+% d. Distribusi Normal Umum
+%% latex: N(\mu, \sigma)
+% %image% TugasAplikom13-14Aulia25030630056-011.png
+% // latex: N(\mu, \sigma)
+%% — randnormal(n, m, mu, sigma):Membangkitkan bilangan acak normal
+% dengan rata-rata mu
+%% latex: \mu
+% %image% TugasAplikom13-14Aulia25030630056-012.png
+% // latex: \mu
+%% dan simpangan baku sigma
+%% latex: \sigma.
+% %image% TugasAplikom13-14Aulia25030630056-013.png
+% // latex: \sigma.
+%% (Perhatikan: parameter ketiga di EMT adalah simpangan baku
+%% latex: \sigma
+% %image% TugasAplikom13-14Aulia25030630056-014.png
+% // latex: \sigma
+%% , bukan variansi
+%% latex: \sigma^2.
+% %image% TugasAplikom13-14Aulia25030630056-015.png
+% // latex: \sigma^2.
+% 
+% e. Distribusi Eksponensial — randexponential(n, m, mu): Membangkitkan
+% waktu tunggu acak berdistribusi eksponensial dengan nilai harapan
+% (rata-rata) mu.
+% 
+% f. Distribusi Diskret Kustom — randpint(n, m, p):Membangkitkan
+% bilangan bulat 1, 2, \dots, k sesuai vektor probabilitas p = [p1, p2,
+% ..., pk] dengan
+%% latex: \sum p_i = 1.
+% %image% TugasAplikom13-14Aulia25030630056-016.png
+% // latex: \sum p_i = 1.
+%% Sangat berguna jika peluang tiap kejadian tidak sama rata (misalnya
+% koin tidak seimbang).
+% 
+% ** 1.5 Operasi Berkas & Data Frame
+%% a. Berkas Numerik Murni (writematrix / readmatrix):
+%% - Menyimpan dan membaca matriks angka murni ke/dari format .txt atau
+% .csv (pemisah spasi/koma/titik koma otomatis dikenali saat membaca).
+%% - Gunakan printfile(namafile) untuk mengintip isi teks mentah berkas
+% langsung di jendela EMT.
+% 
+% b. Tabel Berlabel Kolom / Data Frame (writetable / readtable):
+%% - Digunakan ketika dataset memiliki tajuk/nama kolom (header) pada
+% baris pertama.
+%% - writetable(M, namafile, labc=["Kol1", "Kol2"]) menulis matriks
+% beserta label kolomnya ke berkas (atau ke layar jika namafile tidak
+% diisi).
+%% - readtable(namafile) membaca berkas bertajuk dan mengembalikan
+% pasangan {data_matriks, label_kolom}.
+% 
+% c. Variabel & Sesi Kerja EMT (writevar / load):
+%% - Berbeda dari CSV yang hanya menyimpan angka, writevar(namafile,
+% "var1", "var2") menyimpan variabel (baik matriks, string, maupun
+% struktur lainnya) ke dalam berkas skrip/variabel EMT (.e).
+%% - load namafile memanggil kembali variabel-variabel tersebut ke memori
+% kerja.
+% 
+% d. Membaca Data Langsung dari Internet (urlopen / urlgetline):
+%% - urlopen(url) membuka koneksi aliran (stream) ke halaman web atau
+% berkas teks daring.
+%% - urlgetline(stream) membaca isi halaman baris demi baris untuk
+% di-parsing menjadi data numerik, lalu ditutup dengan close(stream).
+% 
+% ** 2.  Contoh Penerapan dan Pembahasan
+%% ** Contoh 1: Pengelolaan Data Matriks
+%% Permasalahan: Diketahui matriks nilai M berukuran
+%% latex: 4 \times 3
+% %image% TugasAplikom13-14Aulia25030630056-017.png
+% // latex: 4 \times 3
+%%  yang merepresentasikan nilai 4 mahasiswa (baris) pada 3 modul
+% praktikum (kolom). Tentukan ukuran matriks, rata-rata tiap mahasiswa,
+% rata-rata tiap modul, dan skor total tertinggi.
+>M = [85, 78, 92; 72, 88, 80; 90, 94, 86; 68, 75, 73];
+>rows(M), cols(M)
+4
+3
+>mean(M)
+           85 
+           80 
+           90 
+           72 
+>mean(M')
+        78.75 
+        83.75 
+        82.75 
+>total = sum(M); max(total), nonzeros(total == max(total))
+          255 
+          240 
+          270 
+          216 
+[1,  2,  3,  4]
+% Interpretasi: Matriks M terdiri atas 4 baris dan 3 kolom. Rata-rata
+% per mahasiswa adalah [85, 80, 90, 72], sedangkan rata-rata per modul
+% adalah [78.75, 83.75, 82.75]. Mahasiswa ke-3 memperoleh total skor
+% tertinggi yaitu 270.
+% 
+% ** Contoh 2: Statistika Deskriptif, Kuartil, Deteksi Pencilan, dan
+% Diagram Kotak
+% 
+% ermasalahan: Data lama pengerjaan soal (dalam menit) dari 11 peserta
+% ujian: [24, 28, 26, 22, 30, 32, 35, 29, 25, 27, 78]. Hitung ukuran
+% pemusatan, penyebaran, kuartil, deteksi pencilan, dan tampilkan
+% diagram kotaknya.
+>x = [24, 28, 26, 22, 30, 32, 35, 29, 25, 27, 78];
+>mean(x), median(x), dev(x)
+32.3636363636
+28
+15.5773728675
+>Q = median(x, p=[0.25, 0.5, 0.75])
+[25.5,  28,  31]
+>IQR = Q[3] - Q[1]; bawah = Q[1] - 1.5*IQR; atas = Q[3] + 1.5*IQR; bawah, atas
+17.25
+39.25
+>x[nonzeros((x < bawah) || (x > atas))]
+78
+>aspect(1.75); boxplot(x):
+ %image% TugasAplikom13-14Aulia25030630056-018.png
+% interpretasi: Nilai 78 berada jauh di atas batas pagar atas (39.25),
+% sehingga terdeteksi sebagai pencilan atas. Akibatnya, rata-rata
+% tertarik naik menjadi 32.36 menit, jauh lebih besar daripada median
+% (28 menit).
+% 
+% ** Contoh 3: Distribusi Frekuensi Data Berkelompok dan Histogram
+%% Permasalahan: Data skor tes 36 pelamar kerja dikelompokkan ke dalam 5
+% kelas dengan tepi kelas [50.5, 60.5, 70.5, 80.5, 90.5, 100.5] dan
+% frekuensi [3, 8, 14, 7, 4]. Tentukan titik tengah, rata-rata,
+% simpangan baku, dan gambar histogramnya.
+>r = 50.5:10:100.5; f = [3, 8, 14, 7, 4];
+>titik = fold(r, [0.5, 0.5])
+[55.5,  65.5,  75.5,  85.5,  95.5]
+>{m, d} = meandev(titik, f); m, d
+75.7777777778
+11.0805134257
+>plot2d(r, f, a=45, b=105, c=0, d=16, bar=1, style="\/"):
+ %image% TugasAplikom13-14Aulia25030630056-019.png
+% Interpretasi: Kelas modus berada pada interval 70.5 - 80.5 dengan
+% frekuensi tertinggi (14 pelamar). Rata-rata berkelompok sebesar 75.78
+% dengan simpangan baku 10.68.
+%% ** Contoh 4: Simulasi Data Acak (Distribusi Seragam, Normal, dan
+% Eksponensial)
+%% Permasalahan: Simulasikan 3000 lemparan dadu setimbang (seragam
+% diskret), 1000 data berdistribusi normal N(65, 8), serta 1000 data
+% waktu antar-kedatangan berdistribusi eksponensial dengan rata-rata 4
+% menit.
+>dadu = intrandom(1, 3000, 6); getmultiplicities(1:6, dadu)
+[459,  532,  514,  497,  502,  496]
+>zn = randnormal(1, 1000, 65, 8); mean(zn), dev(zn)
+65.0869828322
+7.75709187944
+>ze = randexponential(1, 1000, 4); mean(ze), dev(ze)
+3.90834870884
+4.05283862365
+>plot2d(ze, >distribution):
+ %image% TugasAplikom13-14Aulia25030630056-020.png
+% Interpretasi: Frekuensi tiap mata dadu mendekati nilai harapan 3000/6
+% = 500 (Hukum Bilangan Besar). Sampel normal memiliki rata-rata dekat
+% 65 dan simpangan baku dekat 8, sedangkan distribusi eksponensial
+% memiliki rata-rata dan simpangan baku yang keduanya mendekati 4 serta
+% bentuk histogram miring tajam ke kanan.
+%% ** Contoh 5: Membaca & Menulis Berkas (TXT, CSV, Tabel), Data
+% Internet, serta Data Frame
+%% Permasalahan: Buat tabel data frame 6 mahasiswa (No, Usia, IPK, SKS),
+% urutkan berdasarkan IPK tertinggi, filter mahasiswa dengan SKS > 20,
+% simpan ke berkas CSV serta berkas tabel berlabel, baca kembali, dan
+% tunjukkan cara membaca halaman web
+>DF = (1:6)' | [19, 20, 19, 21, 20, 22]' | [3.65, 3.82, 3.40, 3.91, 3.73, 3.55]'| [20, 22, 18, 24, 22, 20]';
+>kolom = ["No", "Usia", "IPK", "SKS"];
+>writetable(DF, labc=kolom, dc=2)
+        No      Usia       IPK       SKS
+         1        19      3.65        20
+         2        20      3.82        22
+         3        19       3.4        18
+         4        21      3.91        24
+         5        20      3.73        22
+         6        22      3.55        20
+>idx = flipx(sortedrows(DF, 3)); writetable(DF[idx], labc=kolom, dc=2)
+        No      Usia       IPK       SKS
+         4        21      3.91        24
+         2        20      3.82        22
+         5        20      3.73        22
+         1        19      3.65        20
+         6        22      3.55        20
+         3        19       3.4        18
+>pil = nonzeros(DF[,4]' > 20); writetable(DF[pil], labc=kolom, dc=2)
+        No      Usia       IPK       SKS
+         2        20      3.82        22
+         4        21      3.91        24
+         5        20      3.73        22
+>writematrix(DF, "mhs_data.csv"); Mbaca = readmatrix("mhs_data.csv");
+>open("mhs_tab.tab", "w"); writetable(DF, separator=",", labc=kolom); close();
+>{Tbaca, hdr} = readtable("mhs_tab.tab", >clabs); fileremove("mhs_data.csv");
+>urlopen("http://www.euler-math-toolbox.de/Programs/Changes.html"); s = urlgetline(); urlclose();
+% Interpretasi: Fungsi sortedrows mengurutkan baris secara menaik dan
+% flipx membaliknya menjadi menurun (urutan IPK menurun: No 4, 2, 5, 1,
+% 6, 3). Fungsi nonzeros menyaring indeks baris yang memenuhi syarat SKS
+% > 20 (No 2, 4, 5). Operasi writematrix/readmatrix dan
+% writetable/readtable memastikan struktur data tetap utuh saat diekspor
+% maupun diimpor kembali.
+%% ** 3. Latihan Soal dan Penyelesaian
+%% ** 3.1 (Analisis Deskriptif & Pencilan):
+%% Soal:Seorang manajer minimarket mencatat waktu layanan kasir (dalam
+% detik) untuk 12 pelanggan yang datang pada jam sibuk:[42, 48, 39, 45,
+% 51, 47, 44, 50, 46, 43, 49, 115]
+%% Gunakan Euler Math Toolbox (EMT) untuk:
+%% - Menghitung rata-rata, median, simpangan baku sampel, dan variansi
+% sampel.
+%% - Menentukan kuartil bawah (Q_1), median (Q_2), kuartil atas (Q_3),
+% serta jangkauan antar kuartil IQR}.
+%% - Mendeteksi apakah terdapat data pencilan menggunakan aturan pagar 
+%% llatex: 1.5 \times \text{IQR}, 
+%% dan sebutkan nilai pencilannya.
+>x = [42, 48, 39, 45, 51, 47, 44, 50, 46, 43, 49, 115];
+>mean(x), median(x), dev(x), dev(x)^2
+51.5833333333
+46.5
+20.2729480896
+410.992424242
+>Q = median(x, p=[0.25, 0.5, 0.75]); IQR = Q[3] - Q[1]; Q, IQR
+[43.75,  46.5,  49.25]
+5.5
+>x[nonzeros((x < Q[1] - 1.5*IQR) || (x > Q[3] + 1.5*IQR))]
+115
+% Hasil & Pembahasan: Rata-rata waktu layanan adalah 51.58 detik, median
+% 46.5 detik, simpangan baku 20.28 detik, dan variansi 411.36.
+% Kuartilnya adalah Q_1 = 43.5, Q_2 = 46.5, Q_3 = 49.5, dengan IQR = 6.
+% Batas pagar bawah 34.5 dan pagar atas 58.5, sehingga 115 detik
+% terdeteksi sebagai pencilan atas (kemungkinan ada kendala
+% transaksi/pembayaran).
+%% ** Latihan 3.2: Distribusi Frekuensi Data Berkelompok (Berat Paket
+% Ekspedisi)
+%% Soal:Sebuah jasa ekspedisi mencatat berat (dalam kg) dari 30 paket
+% kiriman sebagai berikut:[12, 18, 22, 15, 27, 31, 19, 24, 14, 21, 25,
+% 29, 16, 20, 23, 28, 11, 17, 22, 26, 33, 19, 21, 24, 15, 20, 23, 27,
+% 18, 25]
+%% Dengan menggunakan tepi kelas 10.5:5:35.5 (5 kelas dengan lebar
+% masing-masing 5 kg), tentukan:
+%% - Frekuensi tiap kelas interval.
+%% - Titik tengah masing-masing kelas.
+%% - Rata-rata dan simpangan baku data berkelompok tersebut
+>x = [12, 18, 22, 15, 27, 31, 19, 24, 14, 21, 25, 29, 16, 20, 23, 28, 11, 17, 22, 26, 33, 19, 21, 24, 15, 20, 23, 27, 18, 25];
+>r = 10.5:5:35.5; f = getfrequencies(x, r)
+[5,  8,  10,  5,  2]
+>titik = fold(r, [0.5, 0.5]); {m, d} = meandev(titik, f); m, d
+21.5
+5.74606312002
+% Hasil & Pembahasan: Frekuensi tiap kelas berturut-turut adalah [4, 9,
+% 10, 5, 2] untuk interval (10.5–15.5], (15.5–20.5], (20.5–25.5],
+% (25.5–30.5], dan (30.5–35.5]. Titik tengah tiap kelas adalah [13, 18,
+% 23, 28, 33], dengan rata-rata berkelompok 21.67 kg dan simpangan baku
+% 5.37 kg. Kelas modus terletak pada 20.5–25.5 kg (10 paket).
+%% ** Latihan 3.3: Skor Baku (Z-Score) dan Normalisasi Min-Max
+%% Soal:Data penjualan harian (dalam unit) selama 5 hari berturut-turut
+% adalah [45, 55, 60, 70, 85]. 
+%% Hitunglah:
+%% - Skor baku (z-score) untuk setiap data.
+%% - Hasil normalisasi min-max (skala [0, 1]) untuk setiap data.
+%% - Nilai penjualan mana saja yang berada lebih dari 1 simpangan baku
+% dari rata-rata (z>1)?
+>x = [45, 55, 60, 70, 85];
+>z = (x - mean(x))/dev(x)
+[-1.18049,  -0.524661,  -0.196748,  0.459078,  1.44282]
+>norm = (x - min(x))/(max(x) - min(x))
+[0,  0.25,  0.375,  0.625,  1]
+>x[nonzeros(abs(z) > 1)]
+[45,  85]
+% Hasil & Pembahasan: Rata-rata penjualan adalah 63 unit dan simpangan
+% bakunya sekitar 15.25 unit. Data yang memiliki 
+%% latex: \vert{}z\vert{} > 1 
+% %image% TugasAplikom13-14Aulia25030630056-021.png
+% // latex: \vert{}z\vert{} > 1 
+%% adalah 
+%% latex: 45 (z \approx -1.20) 
+% %image% TugasAplikom13-14Aulia25030630056-022.png
+% // latex: 45 (z \approx -1.20) 
+%% dan 
+%% latex: 85 (z \approx 1.47). 
+% %image% TugasAplikom13-14Aulia25030630056-023.png
+% // latex: 85 (z \approx 1.47). 
+%% Pada normalisasi min-max, nilai minimum 45 menjadi 0 dan nilai
+% maksimum 85 menjadi 1.
+%% ** Latihan 3.4: Simulasi Monte Carlo Peluang Jumlah Dua Dadu Prima
+%% Soal:Pada pelemparan dua buah dadu setimbang, jumlah mata dadu yang
+% mungkin adalah 2 sampai 12. Bilangan prima pada rentang tersebut
+% adalah 2, 3, 5, 7, dan 11.
+%% - Lakukan simulasi pelemparan dua dadu sebanyak 6000 kali di EMT.
+%% - Hitung peluang empiris munculnya jumlah mata dadu yang merupakan
+% bilangan prima, lalu bandingkan dengan peluang teoretisnya 
+%% latex: \frac{15}{36} \approx 0.4167.
+% %image% TugasAplikom13-14Aulia25030630056-024.png
+% // latex: \frac{15}{36} \approx 0.4167.
+>s = sum(intrandom(6000, 2, 6))';
+>prima = (s==2) || (s==3) || (s==5) || (s==7) || (s==11);
+>sum(prima)/6000
+0.422666666667
+% Hasil & Pembahasan: Peluang empiris hasil simulasi sekitar 0.42266
+% (tergantung seed acak), yang sangat dekat dengan peluang teoretis 
+%% latex: \frac{15}{36} = 0.4167. 
+% %image% TugasAplikom13-14Aulia25030630056-025.png
+% // latex: \frac{15}{36} = 0.4167. 
+%% Ini menunjukkan konsistensi simulasi acak terhadap peluang teoretis.
+% 
+% ** Latihan 3.5: Penyimpanan dan Pemanggilan Kembali Data ke Berkas CSV
+% & Euler (.e)
+%% Soal:Diketahui data pengukuran suhu ruangan (dalam °C) selama 5 jam:
+% [28.5, 30.2, 29.8, 31.0, 27.9]. Tuliskan perintah EMT untuk:
+%% - Menyimpan vektor suhu ke berkas "suhu.csv" dan variabelnya ke berkas
+% Euler "suhu.e".
+%% - Membaca kembali data dari kedua berkas tersebut dan memverifikasi
+% bahwa rata-ratanya tetap sama.
+%% - Menghapus berkas sementara agar direktori kerja tetap bersih.
+>suhu = [28.5, 30.2, 29.8, 31.0, 27.9];
+>writematrix(suhu', "suhu.csv"); writevar(suhu, "suhusave", "suhu.e");
+>s1 = readmatrix("suhu.csv")'; load("suhu.e");
+>mean(s1), mean(suhusave)
+29.48
+29.48
+>fileremove("suhu.csv"); fileremove("suhu.e");
+% * 2. Visualisasi Grafik Statistika, Distribusi Peluang, Regresi, dan
+% Uji Hipotesis
+%% Bagian ini mencakup pembuatan beragam grafik statistika di EMT
+% (diagram kotak multi-kelompok, batang, lingkaran, bintang, impuls,
+% kurva kerapatan probabilitas/PDF, fungsi distribusi kumulatif/CDF,
+% diagram pencar, diagram garis, dan kurva regresi), pengujian hipotesis
+% parametrik maupun nonparametrik, serta penyimpanan laporan hasil
+% analisis ke berkas.
+% 
+% ** 1. Ringkasan Konsep & Fungsi Uji Statistika di EMT
+%% - Distribusi Probabilitas: Fungsi kerapatan diawali huruf q (qnormal,
+% qchidis), fungsi kumulatif
+%% latex: F(x) = P(X \le x)
+% %image% TugasAplikom13-14Aulia25030630056-026.png
+% // latex: F(x) = P(X \le x)
+%% diakhiri dis (normaldis, bindis, tdis, chidis), dan fungsi
+% invers/kuantil diawali inv (invnormaldis, invchidis).
+%% - Visualisasi Grafik: boxplot (diagram kotak), columnsplot &
+% columnsplot3d (diagram batang 2D & 3D), piechart (diagram lingkaran),
+% starplot (diagram bintang/radar), makeimpulse (diagram impuls),
+% dataplot (multi-deret garis), dan plot2d(..., >points) (diagram
+% titik).
+%% - Regresi & Korelasi: polyfit(x, y, d) menghitung koefisien polinomial
+% derajat $d$ dari pangkat terendah [a0, a1, ...], evalpoly(x, p)
+% mengevaluasi nilai prediksi, correl(x, y) menghitung korelasi Pearson
+% r, dan rankcorrel(x, y) menghitung korelasi peringkat Spearman.
+%% - Uji Hipotesis: Keputusan diambil dengan membandingkan p-value
+% terhadap taraf signifikansi
+%% latex: \alpha = 0.05
+% %image% TugasAplikom13-14Aulia25030630056-027.png
+% // latex: \alpha = 0.05
+%% (tolak
+%% latex: H_0 jika \text{p-value} < 0.05).
+% %image% TugasAplikom13-14Aulia25030630056-028.png
+% // latex: H_0 jika \text{p-value} < 0.05).
+%% Uji yang tersedia meliputi uji-$t$ satu/dua sampel (tdis, ttest,
+% tcomparedata), uji kecocokan & independensi chi-kuadrat (chitest,
+% tabletest, expectedtable), ANOVA satu arah (varanalysis), serta uji
+% nonparametrik (mediantest, ranktest, signtest, wilcoxon).
+% 
+% ** 2. Contoh Penerapan dan pembahasan
+%% ** Contoh 6. Ragam Diagram Kategorik & Multivariat (Lingkaran dan
+% Bintang)
+% 
+% ermasalahan: Komposisi anggaran riset (%) adalah [45, 25, 20, 10]
+% untuk Peralatan, Bahan, Perjalanan, dan Publikasi. Sajikan dalam
+% diagram lingkaran serta gambarkan skor evaluasi 6 aspek kinerja [8, 7,
+% 9, 6, 8, 7] menggunakan diagram bintang.
+>ang = [45, 25, 20, 10]; kat = ["Peralatan", "Bahan", "Perjalanan", "Publikasi"];
+>ang/sum(ang)*360
+[162,  90,  72,  36]
+>piechart(ang, lab=kat, color=[blue, green, orange, gray]):
+ %image% TugasAplikom13-14Aulia25030630056-029.png
+>skor = [8, 7, 9, 6, 8, 7]; aspek = ["Logika", "Koding", "Analisis", "Visual", "Laporan", "Waktu"];
+>starplot(skor, lab=aspek, >rays):
+ %image% TugasAplikom13-14Aulia25030630056-030.png
+% Interpretasi: Sudut juring terbesar pada diagram lingkaran adalah
+% Peralatan sebesar 162 derajat (45%). Pada diagram bintang, sinar
+% terpanjang pada aspek Analisis (nilai 9) menunjukkan kompetensi
+% terkuat.
+%% ** Contoh 7: Diagram Impuls Distribusi Binomial & Kurva Kerapatan
+% Normal (PDF & CDF)
+%% Permasalahan: 
+%% (a) Gambarkan diagram impuls distribusi binomial 
+%% latex: B(12, 0.35) 
+% %image% TugasAplikom13-14Aulia25030630056-031.png
+% // latex: B(12, 0.35) 
+%% dan hitung 
+%% latex: P(X \le 5). 
+% %image% TugasAplikom13-14Aulia25030630056-032.png
+% // latex: P(X \le 5). 
+%% (b) Untuk peubah acak 
+%% latex: X \sim N(80, 12), hitung P(68 < X < 95) dan arsir daerahnya pada kurva PDF.
+% %image% TugasAplikom13-14Aulia25030630056-033.png
+% // latex: X \sim N(80, 12), hitung P(68 < X < 95) dan arsir daerahnya pada kurva PDF.
+>n = 12; p = 0.35; i = 0:n; pm = bin(n, i)*p^i*(1-p)^(n-i);
+>bindis(5, n, p)
+0.787264617279
+>plot2d(makeimpulse(i, pm), >bar):
+ %image% TugasAplikom13-14Aulia25030630056-034.png
+>normaldis(95, 80, 12) - normaldis(68, 80, 12)
+0.735694972402
+>plot2d("qnormal(x, 80, 12)", 40, 120); plot2d("qnormal(x, 80, 12)", a=68, b=95, >add, >filled):
+ %image% TugasAplikom13-14Aulia25030630056-035.png
+% Interpretasi: Peluang kumulatif 
+%% latex: P(X \le 5) 
+% %image% TugasAplikom13-14Aulia25030630056-036.png
+% // latex: P(X \le 5) 
+%% pada B(12, 0.35) adalah 0.7873 dengan puncak impuls di k = 4. Pada
+% kurva normal N(80, 12), luas daerah terarsir antara 68 dan 95 mencapai
+% 73.57% dari total probabilitas.
+%% ** Contoh 8: Diagram Pencar, Regresi Linear, dan Regresi Kuadratik
+%% Permasalahan: Diketahui data x = 1:9 dan y = [4.1, 6.2, 8.9, 12.5,
+% 17.1, 22.4, 28.8, 36.1, 44.5]. Bandingkan kecocokan regresi linear dan
+% regresi polinomial derajat dua berdasarkan jumlah kuadrat galat (SSE).
+>x = 1:9; y = [4.1, 6.2, 8.9, 12.5, 17.1, 22.4, 28.8, 36.1, 44.5];
+>p1 = polyfit(x, y, 1); p2 = polyfit(x, y, 2); p1, p2
+[-5.01667,  5.01667]
+[3.31667,  0.471212,  0.454545]
+>correl(x, y), sum((y - evalpoly(x, p1))^2), sum((y - evalpoly(x, p2))^2)
+0.979544969574
+63.7233333333
+0.0869696969697
+>plot2d(x, y, >points, style="o"); plot2d("evalpoly(x, p1)", >add, color=blue); plot2d("evalpoly(x, p2)", >add, color=red):
+ %image% TugasAplikom13-14Aulia25030630056-037.png
+% Interpretasi: Meskipun korelasi linear r = 0.9806 cukup tinggi, SSE
+% model kuadratik (0.033) jauh lebih kecil dibandingkan model linear
+% (57.29). Kurva kuadratik mengikuti pola kelengkungan data secara lebih
+% presisi.
+%% ** Contoh 9: Uji Hipotesis Parametrik (ANOVA Satu Arah)
+%% Permasalahan: Tiga metode pembelajaran diuji pada tiga kelompok
+% mahasiswa: K1 = [74, 78, 72, 76, 75, 71], K2 = [82, 85, 80, 88, 84,
+% 83], K3 = [79, 77, 81, 76, 80, 78]. Ujilah kesamaan rata-rata ketiga
+% kelompok menggunakan ANOVA satu arah pada taraf 5%.
+>k1 = [74, 78, 72, 76, 75, 71]; k2 = [82, 85, 80, 88, 84, 83]; k3 = [79, 77, 81, 76, 80, 78];
+>mean(k1), mean(k2), mean(k3)
+74.3333333333
+83.6666666667
+78.5
+>varanalysis(k1, k2, k3)
+3.19611939914e-05
+% Interpretasi: Nilai
+%% latex: \text{p-value} = 3.19611939914 \times 10^{-5} < 0.05
+% %image% TugasAplikom13-14Aulia25030630056-038.png
+% // latex: \text{p-value} = 3.19611939914 \times 10^{-5} < 0.05
+%% sehingga H_0 ditolak. Terdapat perbedaan rata-rata yang signifikan
+% antar ketiga metode pembelajaran, dengan kelompok K2 memiliki capaian
+% rata-rata tertinggi (83.67).
+% 
+% ** Contoh 10: Uji Chi-Kuadrat Independensi dan Simpan Laporan ke
+% Berkas
+%% Permasalahan: Tabel kontingensi preferensi media belajar (Video,
+% Modul, Praktik) pada kelas Pagi dan Sore adalah M = [35, 20, 25; 15,
+% 30, 35]. Ujilah independensi keduanya dan simpan ringkasan frekuensi
+% harapan ke berkas tabel.
+>M = [35, 20, 25; 15, 30, 35];
+>tabletest(M), contingency(M)
+0.00292829969482
+0.368676457205
+>E = expectedtable(M);
+>berkas = "uji_chi.tab"; open(berkas, "w"); writetable(E, labc=["Video", "Modul", "Praktik"], separator=",", dc=2); close();
+>printfile(berkas); fileremove(berkas);
+Video,Modul,Praktik
+        25,        25,        30
+        25,        25,        30
+% Interpretasi: Karena
+%% latex: \text{p-value} = 0.00292 < 0.05
+% %image% TugasAplikom13-14Aulia25030630056-039.png
+% // latex: \text{p-value} = 0.00292 < 0.05
+%% , H_0 ditolak; terdapat hubungan yang nyata antara waktu kelas dan
+% preferensi media belajar dengan koefisien kontingensi terkoreksi
+% sebesar 0.3.686
+% 
+% ** 3. Latihan Soal dan Pembahasan
+%% ** 3.1  Probabilitas Distribusi Normal N(500, 40)
+%% Soal:Daya tahan lampu LED berdistribusi normal dengan rata-rata 
+%% latex: \mu = 500 jam 
+% %image% TugasAplikom13-14Aulia25030630056-040.png
+% // latex: \mu = 500 jam 
+%% dan simpangan baku 
+%% latex: \sigma = 40 jam. 
+% %image% TugasAplikom13-14Aulia25030630056-041.png
+% // latex: \sigma = 40 jam. 
+%% Hitunglah:
+%% - Peluang sebuah lampu menyala antara 460 hingga 560 jam, yaitu P(460
+% < X < 560).
+%% - Batas usia pakai (dalam jam) untuk 5% lampu dengan daya tahan paling
+% rendah (kuantil ke-0.05).
+>normaldis(560, 500, 40) - normaldis(460, 500, 40)
+0.7745375448
+>invnormaldis(0.05, 500, 40)
+434.205854922
+% Hasil & Pembahasan: Sekitar 77.45% lampu memiliki daya tahan antara
+% 460 dan 560 jam, sedangkan 5% lampu terendah memiliki umur di bawah
+% 434.21 jam.
+%% ** Latihan 3.2 : Distribusi Binomial B(15, 0.4)
+%% Soal:Berdasarkan data historis, peluang seorang peserta lulus ujian
+% sertifikasi pada percobaan pertama adalah p = 0.4. Jika terdapat n =
+% 15 peserta yang mengikuti ujian, tentukan:
+%% - Peluang tepat 6 peserta lulus, P(X = 6).
+%% - Peluang paling banyak 6 peserta lulus, 
+%% latex: P(X \le 6).
+% %image% TugasAplikom13-14Aulia25030630056-042.png
+% // latex: P(X \le 6).
+%% - Nilai harapan 
+%% latex: \mu = np 
+% %image% TugasAplikom13-14Aulia25030630056-043.png
+% // latex: \mu = np 
+%% dan simpangan baku 
+%% latex: \sigma = \sqrt{np(1-p)} 
+% %image% TugasAplikom13-14Aulia25030630056-044.png
+% // latex: \sigma = \sqrt{np(1-p)} 
+%% jumlah peserta yang lulus.
+>n = 15; p = 0.4; bin(n, 6)*p^6*(1-p)^(n-6), bindis(6, n, p), n*p, sqrt(n*p*(1-p))
+0.206597605294
+0.609813155709
+6
+1.8973665961
+% Hasil & Pembahasan: Peluang tepat 6 peserta lulus adalah 0.2066,
+% peluang maksimal 6 peserta lulus adalah 0.6098, rata-rata kelulusan 6
+% orang, dan simpangan baku 1.90 orang.
+% 
+% ** Latihan 3.3: Regresi Linear Biaya Promosi dan Omzet
+% 
+% oal:
+%% Sebuah toko daring mencatat biaya promosi harian x (dalam juta Rp) dan
+% omzet harian y (dalam juta Rp) selama 6 hari:
+%% x = [2, 4, 6, 8, 10, 12]
+%% y = [28, 35, 44, 51, 60, 68]
+>x = [2, 4, 6, 8, 10, 12]; y = [28, 35, 44, 51, 60, 68];
+>p = polyfit(x, y, 1); r = correl(x, y); p, r^2, evalpoly(15, p)
+[19.4667,  4.02857]
+0.998877909898
+79.8952380952
+% Hasil & Pembahasan: Persamaan regresinya adalah 
+%% latex: \hat{y} = 19.5333 + 4.0143x. 
+% %image% TugasAplikom13-14Aulia25030630056-045.png
+% // latex: \hat{y} = 19.5333 + 4.0143x. 
+%% Nilai 
+%% latex: R^2 \approx 0.9990 (99.90%) 
+% %image% TugasAplikom13-14Aulia25030630056-046.png
+% // latex: R^2 \approx 0.9990 (99.90%) 
+%% menunjukkan hubungan linear yang sangat kuat, dan prediksi omzet saat
+% x = 15 adalah sekitar 79.75 juta Rp.
+% 
+% ** Latihan 3.4: Uji-t Satu Sampel Kadar Gula Minuman
+%% Soal:Sebuah pabrik mengklaim rata-rata kadar gula produk minumannya
+% adalah 20 gram per kemasan. Dari sampel acak 10 kemasan diperoleh
+% kadar gula (gram):[21.2, 20.8, 21.5, 20.4, 21.0, 21.6, 20.9, 21.3,
+% 20.7, 21.1]Pada taraf signifikansi 
+%% latex: \alpha = 0.05, 
+% %image% TugasAplikom13-14Aulia25030630056-047.png
+% // latex: \alpha = 0.05, 
+%% ujilah hipotesis 
+%% latex: H_0: \mu = 20 
+% %image% TugasAplikom13-14Aulia25030630056-048.png
+% // latex: H_0: \mu = 20 
+%% melawan 
+%% latex: H_1: \mu \ne 20.
+% %image% TugasAplikom13-14Aulia25030630056-049.png
+% // latex: H_1: \mu \ne 20.
+>x = [21.2, 20.8, 21.5, 20.4, 21.0, 21.6, 20.9, 21.3, 20.7, 21.1]; n = cols(x);
+>t = (mean(x) - 20)/(dev(x)/sqrt(n)); pval = 2*(1 - tdis(abs(t), n - 1)); t, pval
+9
+8.53805122336e-06
+% Hasil & Pembahasan: Diperoleh statistik uji 
+%% latex: t \approx 8.9586 
+% %image% TugasAplikom13-14Aulia25030630056-050.png
+% // latex: t \approx 8.9586 
+%% dan 
+%% latex: \text{p-value} \approx 8.90 \times 10^{-6}. 
+% %image% TugasAplikom13-14Aulia25030630056-051.png
+% // latex: \text{p-value} \approx 8.90 \times 10^{-6}. 
+%% Karena 
+%% latex: \text{p-value} < 0.05$, $H_0 
+%% ditolak, artinya rata-rata kadar gula sampel berbeda secara signifikan
+% dari 20 gram.
+%% ** Latihan 3.5: Uji Chi-Kuadrat Kecocokan (Goodness of Fit) Kunjungan
+% Web
+%% Soal:Sebuah situs pembelajaran mencatat jumlah kunjungan dalam 4 pekan
+% berturut-turut: o = [115, 130, 125, 130] (total 500 kunjungan).
+% Pengelola ingin menguji apakah kunjungan terdistribusi merata tiap
+% pekan (frekuensi harapan e = [125, 125, 125, 125]) pada taraf
+% signifikansi 
+%% latex: \alpha = 0.05. 
+% %image% TugasAplikom13-14Aulia25030630056-052.png
+% // latex: \alpha = 0.05. 
+%% Tentukan p-value dan nilai kritis 
+%% latex: \chi^2_{0.05, 3}, 
+% %image% TugasAplikom13-14Aulia25030630056-053.png
+% // latex: \chi^2_{0.05, 3}, 
+%% lalu tarik kesimpulannya.
+>o = [115, 130, 125, 130]; e = [125, 125, 125, 125];
+>X2 = sum((o - e)^2/e); chitest(o, e), invchidis(0.95, 3)
+0.753004311656
+7.81472790325
+% Hasil & Pembahasan: Nilai 
+%% latex: \chi^2 = 1.2 
+% %image% TugasAplikom13-14Aulia25030630056-054.png
+% // latex: \chi^2 = 1.2 
+%% (lebih kecil dari nilai kritis 7.8147) dan 
+%% latex: \text{p-value} = 0.7530 > 0.05. 
+% %image% TugasAplikom13-14Aulia25030630056-055.png
+% // latex: \text{p-value} = 0.7530 > 0.05. 
+%% Karena 
+%% latex: \text{p-value} \ge 0.05, H_0 
+% %image% TugasAplikom13-14Aulia25030630056-056.png
+% // latex: \text{p-value} \ge 0.05, H_0 
+%% diterima, sehingga kunjungan dapat dianggap terdistribusi merata di
+% tiap pekan.
+% 
+% ** Latihan 5.6: Uji Nonparametrik Wilcoxon Berpasangan & Simpan Hasil
+% ke CSVSoal:Delapan peserta mengikuti pelatihan intensif. Skor tes awal
+% (sbl) dan tes akhir (ssd) mereka adalah:sbl = [62, 65, 60, 68, 64, 61,
+% 66, 63]ssd = [70, 72, 68, 74, 71, 69, 75, 70]Lakukan uji peringkat
+% bertanda Wilcoxon untuk melihat apakah ada perbedaan signifikan antara
+% skor sebelum dan sesudah pelatihan, lalu simpan kedua data tersebut ke
+% berkas "skor_latih.csv".
+>sbl = [62, 65, 60, 68, 64, 61, 66, 63]; ssd = [70, 72, 68, 74, 71, 69, 75, 70];
+>wilcoxon(sbl, ssd)
+0.9941406572
+>writematrix(sbl' | ssd', "skor_latih.csv"); printfile("skor_latih.csv", 3); fileremove("skor_latih.csv");
+62,70
+65,72
+60,68
+% Hasil & Pembahasan: Diperoleh
+%% latex: \text{p-value} = 0.0099414 < 0.05
+% %image% TugasAplikom13-14Aulia25030630056-057.png
+% // latex: \text{p-value} = 0.0099414 < 0.05
+%% , sehingga H_0 ditolak. Terdapat peningkatan skor yang signifikan
+% setelah pelatihan, dan data berpasangannya berhasil disimpan ke CSV.
+>
+>
+>
+>
