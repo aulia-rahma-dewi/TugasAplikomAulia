@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>Menggambar grafik 3D Dengan EMT</title>
+<style type="text/css">
+body { width : 700px; font-family: arial, sans-serif; font-size: 10pt; margin: 20px; margin-left: auto; margin-right: auto; }
+pre { font-family : "Courier New", monospace; background: #EEE; padding: 10px; margin-left: 15%; }
+pre.output { color: #000; background:none; margin-left: 5%; }
+pre.udf { color : #006; margin-left: 0; }
+pre.prompt { color : #700; margin-left: 0; }
+pre.comment { color : #040; background: none; margin-left: 7%; }
+p.comment { color : #040; margin-left: 5%; margin-right: 5%; }
+p.indentedcomment { color : #040; margin-left: 10%; }
+h1.title { font-family : arial, sans-serif; text-align : right; font-size : 24pt; padding-bottom: 5pt; }
+h1.comment, h1.comment a { font-family : arial, sans-serif; text-align : right; font-size : 16pt; color : #000; }
+h1.comment, h2.comment a { font-family : arial, sans-serif; text-align : right; font-size : 12pt; color : #000; }
+h1.title, h1.comment, h2.comment { border-bottom: 2px solid #e9b06e; }
+ul.comment { font-family : arial, sans-serif; font-size : 10pt; color : #040; margin-left: 10%; margin-right: 10%; padding-left:0; }
+img.euler { }
+p.image { text-align:center; margin-left:50px; }
+a:link { color:#448; font-weight:bolder; text-decoration:none; }
+a:visited { color:#446; font-weight:bolder; text-decoration:none; }
+</style>
+</head>
+
+<body>
+<h1 class="title">Menggambar grafik 3D Dengan EMT</h1>
+<p class="comment">Nama: Aulia Rahma Dewi Kusuma Wardani | NIM: 25030630056
+</p>
+<h2 class="comment">Pendahuluan</h2>
+<p class="comment"><br />visualisasi grafik tiga dimensi (3D) di Euler Math Toolbox (EMT)
+membantu memahami objek matematika yang bergantung pada dua variabel
+bebas (x, y), permukaan lengkung di ruang latex: \mathbb{R}^3, kurva
+ruang berparameter, maupun irisan antar-permukaan. Melalui grafik 3D,
+kita dapat mengamati bentuk topografi permukaan, titik puncak/lembah
+(ekstremum lokal), titik pelana (saddle point), garis potong
+antar-bidang/permukaan, serta perubahan ketinggian di sekitar titik
+asal.
+<br />Di EMT, pembuatan grafik 3D berpusat pada fungsi plot3d(...) yang
+mampu memvisualisasikan fungsi eksplisit dua variabel z = f(x, y),
+ekspresi simbolik Maxima (&amp;...), fungsi buatan sendiri dengan operator
+vektor titik (.*, ./, .^), fungsi implisit tiga variabel F(x, y, z) =
+0 (implicit=...), kurva ruang berparameter (&gt;wire), permukaan
+parametrik (x(u,v), y(u,v), z(u,v)), hingga plot data matriks
+plot3d(Z). Tampilannya juga dapat disesuaikan melalui batas wilayah
+(xmin, xmax, ymin, ymax, zmin, zmax, atau r), kerapatan kisi (n),
+warna &amp; kontur (color, fillcolor, &gt;hue, &gt;spectral, &gt;contour, level),
+sudut pandang (angle, height), penumpukan (&gt;add), serta mode
+interaktif (&gt;user).
+</p>
+<h2 class="comment">1. Grafik Fungsi Eksplisit Dua Variabel z = f(x,y)</h2>
+<p class="comment"><br />Bentuk paling dasar dari grafik 3D adalah permukaan dari fungsi dua
+variabel z = f(x, y) pada wilayah koordinat tertentu.
+<br />Panduan Sintaks &amp; Variasi:
+<br />- menggambar fungsi eksplisit dengan string langsung: gunakan
+plot3d("ekspresi_xy", xmin=a, xmax=b, ymin=c, ymax=d, n=..., ...) atau
+plot3d("ekspresi_xy", r=..., ...).
+<br />- mendefinisikan fungsi sendiri: tulis function f(x,y) := ...
+menggunakan operator titik (.*, ./, .^) agar evaluasi matriks
+koordinat berjalan benar, lalu panggil plot3d("f", ...).  
+<br />- menggambar hasil ekspresi simbolik Maxima (misalnya turunan
+parsial): awali ekspresi dengan tanda &amp; di dalam plot3d(&amp;..., ...).  
+<br />- mengatur sudut pandang kamera: tambahkan opsi angle=... (rotasi
+horizontal) dan height=... (ketinggian sudut pandang). 
+</p>
+<pre class="prompt">&gt;plot3d("6 - x^2 - y^2", xmin=-2.5, xmax=2.5, ymin=-2.5, ymax=2.5, n=45, &gt;hue):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-001.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;function f(x,y) := cos(x).*sin(y);
+&gt;plot3d("f", r=pi, n=50, &gt;spectral, &gt;contour, level=-1:0.25:1):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-002.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot3d(&amp;diff(x^2*y - y^3, y), r=2, fillcolor=[cyan, blue], color=black):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-003.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<h2 class="comment">2. Menumpuk Permukaan dan Irisan dengan Bidang Z = 0</h2>
+<p class="comment"><br />Dalam analisis geometri ruang dan kalkulus multivariabel, kita sering
+perlu mengamati perpotongan dua permukaan atau melihat bagian
+permukaan yang berada di atas maupun di bawah bidang datar z = 0.
+<br />Panduan Sintaks &amp; Variasi:
+<br />- menumpuk permukaan baru pada grafik 3D yang sudah ada: gunakan
+pemisah titik koma ; lalu tambahkan opsi &gt;add pada perintah plot3d
+berikutnya.
+<br />- memutar grafik secara interaktif: tambahkan opsi &gt;user setelah
+grafik digambar, lalu putar menggunakan mouse atau tombol panah.
+</p>
+<pre class="prompt">&gt;plot3d("x^2 + 2*y^2", r=2, color=blue, angle=40, height=25):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-004.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot3d("3 + x - y", r=2, color=orange, &gt;add):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-005.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot3d("y^2 - x^2", r=2, fillcolor=[yellow, orange]):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-006.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot3d("0", r=2, fillcolor=[lightgray, gray], &gt;add):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-007.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<h2 class="comment">3. Grafik Fungsi Implisit Tiga Variabel (F(x,y,z) = 0)</h2>
+<p class="comment"><br />Tidak semua permukaan 3D dapat ditulis sebagai fungsi eksplisit z =
+f(x, y) tunggal. Persamaan implisit tiga variabel berbentuk F(x, y, z)
+= 0 digambar dengan menambahkan parameter implicit=1 (atau implicit=2
+hingga 4 untuk kehalusan lebih baik) serta batas radius kotak r=....
+<br />Panduan Sintaks &amp; Variasi: 
+<br />menggambar permukaan implisit F(x, y, z) = 0: gunakan
+plot3d("F(x,y,z)", r=..., implicit=2, color=...).
+</p>
+<pre class="prompt">&gt;plot3d("x^2/4 + y^2/2.25 + z^2 - 1", r=2.2, implicit=2, color=green):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-008.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<h2 class="comment">4. Kurva Parametrik Ruang 3D dan Permukaan Parametrik</h2>
+<p class="comment"><br />Selain permukaan eksplisit dan implisit, EMT mendukung penggambaran
+kurva ruang berparameter tunggal (x(t), y(t), z(t)) maupun permukaan
+berparameter dua variabel (x(u, v), y(u, v), z(u, v)).
+<br />Panduan Sintaks &amp; Variasi:
+<br />- menggambar kurva ruang 3D (x(t), y(t), z(t)): buat vektor parameter
+t, lalu panggil plot3d(x(t), y(t), z(t), &gt;wire, color=...,
+linewidth=...).
+<br />- menggambar permukaan parametrik (x(u, v), y(u, v), z(u, v)): buat
+vektor baris u dan vektor kolom v' (menggunakan tanda transpose '),
+bentuk matriks X, Y, Z, lalu panggil plot3d(X, Y, Z, &gt;hue, ...).
+</p>
+<pre class="prompt">&gt;plot3d(2*sin(t), 2*cos(t), t/3, &gt;wire, color=blue, linewidth=2):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-009.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;X = v*cos(u);
+&gt;Y = v*sin(u);
+&gt;Z = v^2*ones(size(u));
+&gt;plot3d(X, Y, Z, &gt;hue, angle=35, height=30):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-010.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+<h2 class="comment">5. Plot Data Matriks dan Garis Kontur</h2>
+<p class="comment"><br />Jika nilai ketinggian z sudah tersimpan dalam bentuk matriks Z pada
+kisi titik (x, y) (dengan x sebagai vektor baris dan y = x' sebagai
+vektor kolom), permukaan dapat langsung digambar menggunakan plot3d(Z,
+...).   
+<br />Panduan Sintaks &amp; Variasi:
+<br />menggambar permukaan dari matriks data Z beserta garis kontur:
+definisikan x dan y = x', hitung matriks Z, lalu panggil plot3d(Z,
+&gt;hue, &gt;contour).
+</p>
+<pre class="prompt">&gt;x = -3:0.15:3; y = x';
+&gt;Z = 1/(1 + x^2 + y^2);
+&gt;plot3d(Z, &gt;hue, &gt;contour):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom7Aulia25030630056-011.png" width="448" height="448" alt="TugasAplikom7Aulia25030630056" />
+</p>
+</body>
+</html>

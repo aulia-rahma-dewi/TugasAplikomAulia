@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>PENYELESAIAN MASALAH-MASALAH ALJABAR (PERSAMAAN DAN PERTIDAKSAMAAN)</title>
+<style type="text/css">
+body { width : 700px; font-family: arial, sans-serif; font-size: 10pt; margin: 20px; margin-left: auto; margin-right: auto; }
+pre { font-family : "Courier New", monospace; background: #EEE; padding: 10px; margin-left: 15%; }
+pre.output { color: #000; background:none; margin-left: 5%; }
+pre.udf { color : #006; margin-left: 0; }
+pre.prompt { color : #700; margin-left: 0; }
+pre.comment { color : #040; background: none; margin-left: 7%; }
+p.comment { color : #040; margin-left: 5%; margin-right: 5%; }
+p.indentedcomment { color : #040; margin-left: 10%; }
+h1.title { font-family : arial, sans-serif; text-align : right; font-size : 24pt; padding-bottom: 5pt; }
+h1.comment, h1.comment a { font-family : arial, sans-serif; text-align : right; font-size : 16pt; color : #000; }
+h1.comment, h2.comment a { font-family : arial, sans-serif; text-align : right; font-size : 12pt; color : #000; }
+h1.title, h1.comment, h2.comment { border-bottom: 2px solid #e9b06e; }
+ul.comment { font-family : arial, sans-serif; font-size : 10pt; color : #040; margin-left: 10%; margin-right: 10%; padding-left:0; }
+img.euler { }
+p.image { text-align:center; margin-left:50px; }
+a:link { color:#448; font-weight:bolder; text-decoration:none; }
+a:visited { color:#446; font-weight:bolder; text-decoration:none; }
+</style>
+</head>
+
+<body>
+<h1 class="title">PENYELESAIAN MASALAH-MASALAH ALJABAR (PERSAMAAN DAN PERTIDAKSAMAAN)</h1>
+<p class="comment">ama: Aulia Rahma Dewi Kusuma Wardani | NIM: 25030630056
+</p>
+<h2 class="comment">Pendahuluan</h2>
+<p class="comment"><br />Dalam aljabar, persamaan adalah pernyataan kesamaan antara dua
+ekspresi matematika yang dihubungkan tanda sama dengan (=), sedangkan
+pertidaksamaan adalah pernyataan hubungan ketidaksamaan yang
+menggunakan tanda &lt;, &gt;, &lt;= , atau &gt;=. Menyelesaikan persamaan atau
+pertidaksamaan berarti menentukan seluruh nilai (atau interval nilai)
+variabel yang membuat pernyataan tersebut bernilai benar.
+<br />Dalam Euler Math Toolbox (EMT), penyelesaian persamaan dan
+pertidaksamaan dapat dilakukan melalui dua pendekatan utama:
+<br />1. Komputasi Simbolik (Maxima) menggunakan awalan :: atau &amp; (seperti
+solve, algsys, fourier_elim) untuk memperoleh solusi eksak atau
+interval penyelesaian aljabar.
+<br />2. Komputasi Numerik (Euler) menggunakan perintah seperti
+solve("ekspresi", tebakan_awal) untuk mencari pendekatan nilai akar
+persamaan non-linear maupun fungsi yang sulit diselesaikan secara
+analitik.
+<br />Selain menemukan jawaban, ketelitian sangat diperlukan untuk memeriksa
+syarat domain (misalnya penyebut tidak boleh nol atau isi akar genap
+tidak negatif), mendeteksi akar asing (extraneous roots), serta
+menafsirkan solusi sesuai konteks masalah.
+</p>
+<h2 class="comment">1. Persamaan Linear Satu Variabel dan Persamaan Linear Berpecahan</h2>
+<p class="comment"><br />Persamaan linear satu variabel memiliki bentuk umum
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-001-large.png" srcset="images/TugasAplikom4Aulia25030630056-001-large.png 1x, images/TugasAplikom4Aulia25030630056-001-large.png 3x" width="117" height="14" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-002-large.png" srcset="images/TugasAplikom4Aulia25030630056-002-large.png 1x, images/TugasAplikom4Aulia25030630056-002-large.png 3x" width="39" height="14" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="comment"><br />sehingga pangkat tertingginya adalah 1 dan umumnya memiliki tepat satu
+penyelesaian tunggal. Jika persamaan memuat pecahan dengan variabel di
+penyebut, kita wajib mencatat syarat domain agar penyebut tidak
+bernilai nol.
+</p>
+<pre class="prompt">&gt;:: solve(5*x-13=2*x+11,x)
+</pre>
+<pre class="output">
+                               [x = 8]
+
+</pre>
+<pre class="prompt">&gt;:: solve(4*(2*x-3)-3*(x+5)=6,x)
+</pre>
+<pre class="output">
+                                    33
+                               [x = --]
+                                    5
+
+</pre>
+<pre class="prompt">&gt;:: solve((2*x-1)/4+(x+3)/6=3,x)
+</pre>
+<pre class="output">
+                                    33
+                               [x = --]
+                                    8
+
+</pre>
+<pre class="prompt">&gt;:: solve(6/(x-2)=3,x)
+</pre>
+<pre class="output">
+                               [x = 4]
+
+</pre>
+<h2 class="comment">2. Persamaan Kuadrat dan Analisis Diskriminan</h2>
+<p class="comment"><br />Persamaan kuadrat memiliki bentuk umum
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-003-large.png" srcset="images/TugasAplikom4Aulia25030630056-003-large.png 1x, images/TugasAplikom4Aulia25030630056-003-large.png 3x" width="158" height="17" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-004-large.png" srcset="images/TugasAplikom4Aulia25030630056-004-large.png 1x, images/TugasAplikom4Aulia25030630056-004-large.png 3x" width="38" height="14" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="comment"><br />Akar-akarnya dapat ditentukan dengan pemfaktoran, melengkapkan kuadrat
+sempurna, atau rumus kuadrat:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-005-large.png" srcset="images/TugasAplikom4Aulia25030630056-005-large.png 1x, images/TugasAplikom4Aulia25030630056-005-large.png 3x" width="149" height="34" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="comment"><br />Nilai diskriminan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-006-large.png" srcset="images/TugasAplikom4Aulia25030630056-006-large.png 1x, images/TugasAplikom4Aulia25030630056-006-large.png 3x" width="86" height="14" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<pre class="comment"> menentukan jenis akar persamaan kuadrat pada bilangan real:
+</pre><p class="comment"><br />1. D &gt; 0: dua akar real yang berbeda.
+<br />2. D = 0: satu akar real kembar (akar berulang).
+<br />3. D &lt; 0: tidak memiliki akar real (akarnya berupa bilangan kompleks
+konjugat).
+</p>
+<pre class="prompt">&gt;:: solve(x^2-9*x+20=0,x)
+</pre>
+<pre class="output">
+                            [x = 4, x = 5]
+
+</pre>
+<pre class="prompt">&gt;:: solve(4*x^2-12*x+9=0,x)
+</pre>
+<pre class="output">
+                                    3
+                               [x = -]
+                                    2
+
+</pre>
+<pre class="prompt">&gt;:: solve(3*x^2-8*x-3=0,x)
+</pre>
+<pre class="output">
+                                  1
+                           [x = - -, x = 3]
+                                  3
+
+</pre>
+<pre class="prompt">&gt;:: solve(x^2+6*x+13=0,x)
+</pre>
+<pre class="output">
+                     [x = - 2 I - 3, x = 2 I - 3]
+
+</pre>
+<pre class="prompt">&gt;:: subst([a=4,b=-12,c=9],b^2-4*a*c)
+</pre>
+<pre class="output">
+                                  0
+
+</pre>
+<h2 class="comment">3. Persamaan asional dan persamaan Irasional ( Bentuk Akar)</h2>
+<p class="comment"><br />Pada persamaan rasional (memuat variabel di penyebut) dan persamaan
+irasional (memuat variabel di dalam tanda akar), langkah pengalian
+silang atau pengkuadratan kedua ruas berpotensi memunculkan akar
+asing. Oleh karena itu, setiap kandidat solusi harus dicek kembali ke
+persamaan awal dan syarat domain.
+</p>
+<pre class="prompt">&gt;:: solve((x+1)/(x-3)=5,x)
+</pre>
+<pre class="output">
+                               [x = 4]
+
+</pre>
+<pre class="prompt">&gt;:: solve((2*x)/(x+1)-(3)/(x-2)=1,x)
+</pre>
+<pre class="output">
+                 [x = 3 - sqrt(10), x = sqrt(10) + 3]
+
+</pre>
+<pre class="prompt">&gt;:: solve(sqrt(3*x+1)=7,x)
+</pre>
+<pre class="output">
+                               [x = 16]
+
+</pre>
+<pre class="prompt">&gt;:: solve(sqrt(x+5)=x-1,x)
+</pre>
+<pre class="output">
+                        [x = sqrt(x + 5) + 1]
+
+</pre>
+<pre class="prompt">&gt;:: solve((sqrt(x+5))^2=(x-1)^2,x)
+</pre>
+<pre class="output">
+                           [x = 4, x = - 1]
+
+</pre>
+<h2 class="comment">4. Sistem Persamaan Linear Dua Variabel(SPLDV) dan Tiga Variabel</h2>
+<p class="comment">(SPLTV)
+<br />Sistem persamaan linear terdiri atas dua atau lebih persamaan linear
+yang harus dipenuhi secara serentak oleh nilai-nilai variabelnya. Di
+Maxima, solve([pers1, pers2, ...], [var1, var2, ...]) menyelesaikan
+sistem secara eksak.
+</p>
+<pre class="prompt">&gt;:: solve([3*x+2*y=19, 2*x-y=1],[x,y])
+</pre>
+<pre class="output">
+                           [[x = 3, y = 5]]
+
+</pre>
+<pre class="prompt">&gt;:: solve([4*x+3*y=26, 2*x+5*y=24],[x,y])
+</pre>
+<pre class="output">
+                                29      22
+                          [[x = --, y = --]]
+                                7       7
+
+</pre>
+<pre class="prompt">&gt;:: solve([x+y+z=12, 2*x+y-z=7, x-2*y+z=2],[x,y,z])
+</pre>
+<pre class="output">
+                            37      10      41
+                      [[x = --, y = --, z = --]]
+                            9       3       9
+
+</pre>
+<h2 class="comment">5. Pertidaksamaan Linear dan Pertidaksamaan Kuadrat</h2>
+<p class="comment"><br />Berbeda dari persamaan yang menghasilkan titik-titik solusi tunggal,
+pertidaksamaan umumnya menghasilkan interval nilai variabel. Saat
+kedua ruas pertidaksamaan dikalikan atau dibagi dengan bilangan
+negatif, arah tanda ketidaksamaan harus dibalik.
+<br />Di Maxima, paket fourier_elim sangat berguna untuk menuliskan interval
+penyelesaian pertidaksamaan linear maupun kuadrat secara jelas.
+</p>
+<pre class="prompt">&gt;:: load(fourier_elim)$
+&gt;:: fourier_elim([4*x-9&gt;7],[x])
+</pre>
+<pre class="output">
+                               [4 &lt; x]
+
+</pre>
+<pre class="prompt">&gt;:: fourier_elim([5-3*x&gt;=14],[x])
+</pre>
+<pre class="output">
+                        [x = - 3] or [x &lt; - 3]
+
+</pre>
+<pre class="prompt">&gt;:: fourier_elim([x^2-7*x+10&lt;0],[x])
+</pre>
+<pre class="output">
+                            [2 &lt; x, x &lt; 5]
+
+</pre>
+<pre class="prompt">&gt;:: fourier_elim([x^2-16&gt;=0],[x])
+</pre>
+<pre class="output">
+             [x = - 4] or [x = 4] or [4 &lt; x] or [x &lt; - 4]
+
+</pre>
+<h2 class="comment">6. Pertidaksamaan Rasional(Pecahan) dan Penetuan Interval</h2>
+<p class="comment"><br />Pada pertidaksamaan rasional seperti
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-007-large.png" srcset="images/TugasAplikom4Aulia25030630056-007-large.png 1x, images/TugasAplikom4Aulia25030630056-007-large.png 3x" width="129" height="15" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-008-large.png" srcset="images/TugasAplikom4Aulia25030630056-008-large.png 1x, images/TugasAplikom4Aulia25030630056-008-large.png 3x" width="37" height="13" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="comment"><br />kita tidak boleh langsung mengalikan kedua ruas dengan
+<br />Q(x) tanpa mengetahui tandanya. Langkah sistematisnya adalah
+menentukan pembuat nol pembilang dan penyebut, memperhatikan syarat
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-009-large.png" srcset="images/TugasAplikom4Aulia25030630056-009-large.png 1x, images/TugasAplikom4Aulia25030630056-009-large.png 3x" width="63" height="15" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="comment"><br />lalu menguji tanda pada tiap interval
+</p>
+<pre class="prompt">&gt;:: fourier_elim([(x-2)/(x+3)&gt;0],[x])
+</pre>
+<pre class="output">
+                         [2 &lt; x] or [x &lt; - 3]
+
+</pre>
+<pre class="prompt">&gt;:: fourier_elim([(x+1)/(x-4)&lt;=0],[x])
+</pre>
+<pre class="output">
+                    [x = - 1] or [- 1 &lt; x, x &lt; 4]
+
+</pre>
+<h2 class="comment">7. Penyelesaian Numerik dan Visualisasi Grafik</h2>
+<p class="comment"><br />Tidak semua persamaan mudah diselesaikan secara simbolik tertutup
+(misalnya persamaan transenden seperti 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-010-large.png" srcset="images/TugasAplikom4Aulia25030630056-010-large.png 1x, images/TugasAplikom4Aulia25030630056-010-large.png 3x" width="75" height="11" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<pre class="comment"> atau 
+</pre><p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-011-large.png" srcset="images/TugasAplikom4Aulia25030630056-011-large.png 1x, images/TugasAplikom4Aulia25030630056-011-large.png 3x" width="132" height="15" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="comment"><br />Pada kasus tersebut, EMT menyediakan penyelesaian numerik melalui
+perintah solve("ekspresi", tebakan_awal) serta visualisasi grafik 2D
+melalui plot2d untuk melihat letak akar (titik potong kurva dengan
+sumbu-x atau perpotongan dua kurva).
+</p>
+<pre class="prompt">&gt;solve("x^3 - 2*x - 5", 2)
+</pre>
+<pre class="output">2.09455148154
+</pre>
+<pre class="prompt">&gt;solve("exp(x) - 4*x", 0.5)
+</pre>
+<pre class="output">0.357402956181
+</pre>
+<pre class="prompt">&gt;solve("exp(x) - 4*x", 2)
+</pre>
+<pre class="output">2.15329236411
+</pre>
+<pre class="prompt">&gt;plot2d("x^2 - 7*x + 10", 0, 7)
+&gt;plot2d("exp(x) - 4*x", 0, 3)
+</pre>
+<p class="comment">Perintah solve("exp(x) - 4*x", 0.5) dan solve("exp(x) - 4*x", 2)
+memberikan dua akar pendekatan berbeda bergantung pada nilai tebakan
+awal yang diberikan di sekitar masing-masing akar.
+</p>
+<h2 class="comment">8. Latihan Soal</h2>
+<p class="comment"><br />1. Selesaikan persamaan 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-012-large.png" srcset="images/TugasAplikom4Aulia25030630056-012-large.png 1x, images/TugasAplikom4Aulia25030630056-012-large.png 3x" width="287" height="15" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-013-large.png" srcset="images/TugasAplikom4Aulia25030630056-013-large.png 1x, images/TugasAplikom4Aulia25030630056-013-large.png 3x" width="121" height="14" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;:: solve(3*(2*x-4)=4*x+6,x)
+</pre>
+<pre class="output">
+                               [x = 9]
+
+</pre>
+<pre class="prompt">&gt;:: solve(2*x^2-5*x-12=0,x)
+</pre>
+<pre class="output">
+                                  3
+                           [x = - -, x = 4]
+                                  2
+
+</pre>
+<p class="comment">2. Tentukan penyelesaian sistem 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-014-large.png" srcset="images/TugasAplikom4Aulia25030630056-014-large.png 1x, images/TugasAplikom4Aulia25030630056-014-large.png 3x" width="84" height="13" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="comment"><br />dan 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-015-large.png" srcset="images/TugasAplikom4Aulia25030630056-015-large.png 1x, images/TugasAplikom4Aulia25030630056-015-large.png 3x" width="76" height="13" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<p class="comment"><br />serta tentukan interval penyelesaian dari 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom4Aulia25030630056-016-large.png" srcset="images/TugasAplikom4Aulia25030630056-016-large.png 1x, images/TugasAplikom4Aulia25030630056-016-large.png 3x" width="87" height="14" alt="TugasAplikom4Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;:: solve([2*x+3*y=18, x+2*y=11],[x,y])
+</pre>
+<pre class="output">
+                           [[x = 3, y = 4]]
+
+</pre>
+<pre class="prompt">&gt;:: fourier_elim([3*x^2-12&gt;0],[x])
+</pre>
+<pre class="output">
+                         [2 &lt; x] or [x &lt; - 2]
+
+</pre>
+<p class="comment">3. Jumlah dua bilangan cacah adalah $38$, dan selisih bilangan yang
+lebih besar dengan bilangan yang lebih kecil adalah $10$. Tentukan
+kedua bilangan tersebut
+</p>
+<pre class="prompt">&gt;:: solve([x+y=38, x-y=10],[x,y])
+</pre>
+<pre class="output">
+                          [[x = 24, y = 14]]
+
+</pre>
+<h2 class="comment">9. Kesimpulan</h2>
+<p class="comment"><br />Menyelesaikan persamaan dan pertidaksamaan di Euler Math Toolbox (EMT)
+dapat dilakukan secara simbolik melalui Maxima (solve, fourier_elim)
+maupun secara numerik (solve pada ekspresi string) serta diperjelas
+melalui grafik (plot2d). Pemahaman jenis persamaan/pertidaksamaan,
+aturan pembalikan tanda ketidaksamaan saat dikalikan/dibagi bilangan
+negatif, pengecekan syarat domain dan akar asing, serta penafsiran
+hasil secara kritis tetap menjadi bagian penting dalam setiap
+penyelesaian masalah aljabar.
+</p>
+</body>
+</html>

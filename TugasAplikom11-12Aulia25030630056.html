@@ -1,0 +1,690 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>VISUALISASI DAN PERHITUNGAN GEOMETRI DENGAN EMT</title>
+<style type="text/css">
+body { width : 700px; font-family: arial, sans-serif; font-size: 10pt; margin: 20px; margin-left: auto; margin-right: auto; }
+pre { font-family : "Courier New", monospace; background: #EEE; padding: 10px; margin-left: 15%; }
+pre.output { color: #000; background:none; margin-left: 5%; }
+pre.udf { color : #006; margin-left: 0; }
+pre.prompt { color : #700; margin-left: 0; }
+pre.comment { color : #040; background: none; margin-left: 7%; }
+p.comment { color : #040; margin-left: 5%; margin-right: 5%; }
+p.indentedcomment { color : #040; margin-left: 10%; }
+h1.title { font-family : arial, sans-serif; text-align : right; font-size : 24pt; padding-bottom: 5pt; }
+h1.comment, h1.comment a { font-family : arial, sans-serif; text-align : right; font-size : 16pt; color : #000; }
+h1.comment, h2.comment a { font-family : arial, sans-serif; text-align : right; font-size : 12pt; color : #000; }
+h1.title, h1.comment, h2.comment { border-bottom: 2px solid #e9b06e; }
+ul.comment { font-family : arial, sans-serif; font-size : 10pt; color : #040; margin-left: 10%; margin-right: 10%; padding-left:0; }
+img.euler { }
+p.image { text-align:center; margin-left:50px; }
+a:link { color:#448; font-weight:bolder; text-decoration:none; }
+a:visited { color:#446; font-weight:bolder; text-decoration:none; }
+</style>
+</head>
+
+<body>
+<h1 class="title">VISUALISASI DAN PERHITUNGAN GEOMETRI DENGAN EMT</h1>
+<p class="comment">ama: Aulia Rahma Dewi Kusuma Wardani | 
+<br />NIM: 25030630056
+</p>
+<p class="comment">Euler menyediakan sekumpulan fungsi untuk melakukan visualisasi dan
+perhitungan geometri, baik secara numerik maupun analitik (dengan
+memanfaatkan Maxima). Seluruh fungsi geometri bidang disimpan di dalam
+berkas geometry.e, sehingga berkas ini perlu dipanggil terlebih dahulu
+sebelum menggunakan perintah-perintah geometri
+</p>
+<pre class="prompt">&gt;load geometry;
+</pre>
+<h2 class="comment">Fungsi-Fungsi Geometri</h2>
+<p class="comment"><br />Fungsi-Fungsi untuk Menggambar Objek Geometri
+</p>
+<p class="comment">a. defaultd:=textheight()*1.5: nilai bawaan untuk parameter jarak
+label d.
+<br />b. setPlotRange(x1,x2,y1,y2): menentukan rentang sumbu-x dan sumbu-y
+pada bidang koordinat.
+<br />c. setPlotRange(r): mengatur bidang koordinat berpusat di (0,0) dengan
+batas sumbu-x dan sumbu-y dari -r sampai r.
+<br />d. plotPoint(P, "P"): menggambar titik P dan memberi label "P".
+<br />e. plotSegment(A,B,"AB",d): menggambar ruas garis AB dan memberi label
+"AB" sejauh d.
+<br />f. plotLine(g,"g",d): menggambar garis g dan memberi label "g" sejauh
+d.
+<br />g. plotCircle(c,"c",v,d): menggambar lingkaran c dan memberi label
+"c".
+<br />h. plotLabel(label,P,V,d): menuliskan label pada posisi P.
+</p>
+<p class="comment">Fungsi-Fungsi Geometri Analitik (Numerik maupun Simbolik)
+<br />a. turn(v,phi): memutar vektor v sebesar sudut phi.
+<br />b. turnLeft(v) dan turnRight(v): memutar vektor v ke kiri atau ke
+kanan.
+<br />c. normalize(v): menormalkan vektor v.
+<br />d. crossProduct(v,w): hasil kali silang vektor v dan w.
+<br />e. lineThrough(A,B): garis melalui A dan B, dengan format [a,b,c] yang
+merepresentasikan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-001-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-001-large.png 1x, images/TugasAplikom11-12Aulia25030630056-001-large.png 3x" width="79" height="14" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment"><br />f. lineWithDirection(A,v): garis melalui A searah vektor v.
+<br />g. getLineDirection(g) dan getNormal(g): vektor arah (gradien) serta
+vektor normal (tegak lurus) garis g.
+<br />h. getPointOnLine(g): titik pada garis g.
+<br />i. perpendicular(A,g) dan parallel(A,g): garis melalui A yang tegak
+lurus atau sejajar terhadap garis g.
+<br />j. lineIntersection(g,h): titik potong antara garis g dan garis h.
+<br />k. projectToLine(A,g): proyeksi titik A pada garis g.
+<br />l. distance(A,B) dan distanceSquared(A,B) / quadrance(A,B): jarak
+serta kuadrat jarak antara titik A dan B.
+<br />m. areaTriangle(A,B,C): luas segitiga ABC.
+<br />n. computeAngle(A,B,C) dan angleBisector(A,B,C): besar sudut
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-002-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-002-large.png 1x, images/TugasAplikom11-12Aulia25030630056-002-large.png 3x" width="45" height="11" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment"><br />serta garis bagi sudut
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-003-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-003-large.png 1x, images/TugasAplikom11-12Aulia25030630056-003-large.png 3x" width="47" height="11" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment"><br />o. circleWithCenter(A,r), getCircleCenter(c), getCircleRadius(c), dan
+circleThrough(A,B,C): membuat lingkaran berpusat di A berjari-jari r,
+mengambil pusat/jari-jari lingkaran c, serta membuat lingkaran melalui
+tiga titik A, B, C.
+<br />p. middlePerpendicular(A,B): garis sumbu ruas garis AB.
+<br />q. lineCircleIntersections(g,c) dan circleCircleIntersections(c1,c2):
+titik potong garis dengan lingkaran serta dua lingkaran.
+<br />r. planeThrough(A,B,C): bidang melalui tiga titik A, B, C.
+</p>
+<p class="comment">Fungsi Khusus Geometri Simbolik
+<br />a. getLineEquation(g,x,y): persamaan garis g dinyatakan dalam x dan y.
+<br />b. getHesseForm(g,x,y,A): bentuk Hesse garis g dalam x dan y dengan
+titik A pada sisi positif garis.
+<br />c. quad(A,B): kuadrat jarak AB.
+<br />d. spread(a,b,c): spread 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-004-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-004-large.png 1x, images/TugasAplikom11-12Aulia25030630056-004-large.png 3x" width="36" height="14" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment"><br />untuk sudut yang menghadap sisi a.
+<br />e. crosslaw(a,b,c,sa): hukum silang (cross law) yang menghubungkan
+tiga quadrance dan satu spread.
+<br />f. triplespread(sa,sb,sc): aturan triple spread untuk tiga spread
+dalam segitiga.
+<br />g.doublespread(sa): spread sudut rangkap 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-005-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-005-large.png 1x, images/TugasAplikom11-12Aulia25030630056-005-large.png 3x" width="19" height="14" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Contoh 1: Luas, Garis Tinggi, Lingkaran Luar, Lingkaran Dalam</h2>
+<p class="comment">Segitiga
+<br />Untuk menggambar objek-objek geometri, langkah pertama adalah
+menetapkan rentang sumbu koordinat. Semua objek akan digambar pada
+satu bidang koordinat yang sama sampai didefinisikan bidang koordinat
+baru.
+</p>
+<pre class="prompt">&gt;setPlotRange(-0.5, 3.0, -0.5, 3.0);
+&gt;P = [1, 0]; plotPoint(P, "P");
+&gt;Q = [0, 1]; plotPoint(Q, "Q");
+&gt;R = [2, 2]; plotPoint(R, "R");
+&gt;plotSegment(P, Q, "r")
+&gt;plotSegment(Q, R, "p")
+&gt;lineThrough(Q, R)
+</pre>
+<pre class="output">[-1,  2,  2]
+</pre>
+<pre class="prompt">&gt;hqr = perpendicular(P, lineThrough(Q, R));
+&gt;S = lineIntersection(hqr, lineThrough(Q, R));
+&gt;plotPoint(S, value=1):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-006.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;aspect(1); plotSegment(P, S):
+</pre>
+<p class="comment">Luas segitiga PQR dapat dihitung menggunakan tinggi PS terhadap alas
+QR, atau langsung melalui fungsi areaTriangle:
+</p>
+<pre class="prompt">&gt;norm(P - S)*norm(Q - R)/2
+</pre>
+<pre class="output">1.5
+</pre>
+<pre class="prompt">&gt;areaTriangle(P, Q, R)
+</pre>
+<pre class="output">1.5
+</pre>
+<pre class="prompt">&gt;distance(P, S)*distance(Q, R)/2
+</pre>
+<pre class="output">1.5
+</pre>
+<pre class="prompt">&gt;degprint(computeAngle(Q, R, P))
+</pre>
+<pre class="output">36°52'11.63''
+</pre>
+<p class="comment">Selanjutnya kita tentukan lingkaran luar (circumcircle) segitiga PQR
+melalui ketiga titik sudutnya, lalu gambar titik pusat O dan lingkaran
+luarnya:
+</p>
+<pre class="prompt">&gt;cluar = circleThrough(P, Q, R);
+&gt;Rluar = getCircleRadius(cluar);
+&gt;Oluar = getCircleCenter(cluar);
+&gt;plotPoint(Oluar, "O");
+&gt;plotCircle(cluar, "Lingkaran luar segitiga PQR"):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-007.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;Oluar, Rluar
+</pre>
+<pre class="output">[1.16667,  1.16667]
+1.17851130198
+</pre>
+<p class="comment">Untuk menggambar lingkaran dalam (incircle), kita mencari titik potong
+dua garis bagi sudut segitiga PQR dan menghitung jari-jarinya dari
+jarak titik pusat tersebut ke salah satu sisi segitiga:
+</p>
+<pre class="prompt">&gt;b1 = angleBisector(P, R, Q);
+&gt;b2 = angleBisector(R, P, Q);
+&gt;Ipusat = lineIntersection(b1, b2);
+&gt;color(5); plotLine(b1); plotLine(b2); color(1);
+&gt;plotPoint(Ipusat, "I");
+&gt;rdalam = norm(Ipusat - projectToLine(Ipusat, lineThrough(P, Q)))
+</pre>
+<pre class="output">0.509653732104
+</pre>
+<pre class="prompt">&gt;plotCircle(circleWithCenter(Ipusat, rdalam), "Lingkaran dalam segitiga PQR"):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-008.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Contoh 2: Geometri Simbolik dan Perpotongan Garis dengan Lingkaran</h2>
+<p class="comment"><br />Dengan Maxima, perhitungan garis, proyeksi, jarak, sudut, serta
+perpotongan garis dan lingkaran dapat dilakukan secara eksak maupun
+numerik
+</p>
+<pre class="prompt">&gt;P &amp;= [1, 0]; Q &amp;= [0, 1]; R &amp;= [2, 2];
+&gt;sqr &amp;= lineThrough(Q, R);
+&gt;$getLineEquation(s_qr, x, y), $solve(%, y) | expand
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-009-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-009-large.png 1x, images/TugasAplikom11-12Aulia25030630056-009-large.png 3x" width="178" height="12" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-010-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-010-large.png 1x, images/TugasAplikom11-12Aulia25030630056-010-large.png 3x" width="175" height="36" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$getLineEquation(lineThrough(P, [x1, y1]), x, y)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-011-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-011-large.png 1x, images/TugasAplikom11-12Aulia25030630056-011-large.png 3x" width="154" height="15" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;tgp &amp;= perpendicular(P, lineThrough(Q, R));
+&gt;T &amp;= lineIntersection(s_qr, tg_p); $T
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-012-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-012-large.png 1x, images/TugasAplikom11-12Aulia25030630056-012-large.png 3x" width="387" height="36" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$projectToLine(P, lineThrough(Q, R))
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-013-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-013-large.png 1x, images/TugasAplikom11-12Aulia25030630056-013-large.png 3x" width="37" height="36" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$distance(P, T)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-014-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-014-large.png 1x, images/TugasAplikom11-12Aulia25030630056-014-large.png 3x" width="448" height="42" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;ccs &amp;= circleThrough(P, Q, R); $ccs
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-015-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-015-large.png 1x, images/TugasAplikom11-12Aulia25030630056-015-large.png 3x" width="77" height="36" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;rads &amp;= getCircleRadius(ccs); $rads
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-016-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-016-large.png 1x, images/TugasAplikom11-12Aulia25030630056-016-large.png 3x" width="30" height="34" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$float(rads)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-017-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-017-large.png 1x, images/TugasAplikom11-12Aulia25030630056-017-large.png 3x" width="124" height="10" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$computeAngle(P, R, Q)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-018-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-018-large.png 1x, images/TugasAplikom11-12Aulia25030630056-018-large.png 3x" width="72" height="36" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment">Kita juga dapat menentukan titik potong antara garis dan lingkaran
+serta memvisualisasikannya pada bidang koordinat:
+</p>
+<pre class="prompt">&gt;A0 = [1, 0]; ling1 = circleWithCenter(A0, 4):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-019.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;B0 = [1, 2]; C0 = [2, 1]; garisbc = lineThrough(B0, C0):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-020.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;setPlotRange(5); plotCircle(ling1); plotLine(garisbc);
+&gt;{K1, K2, npot} = lineCircleIntersections(garisbc, ling1);
+&gt;K1, K2, npot
+</pre>
+<pre class="output">[4.64575,  -1.64575]
+[-0.645751,  3.64575]
+2
+</pre>
+<pre class="prompt">&gt;plotPoint(K1); plotPoint(K2):
+&gt;$lineCircleIntersections(lineThrough(B0, C0), circleWithCenter(A0, 4)) | radcan
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-021-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-021-large.png 1x, images/TugasAplikom11-12Aulia25030630056-021-large.png 3x" width="448" height="8" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Contoh 3: Garis Sumbu dan Pembuktian Rumus Heron</h2>
+<p class="comment">aris sumbu ruas garis AB dapat dikonstruksi dengan membuat dua
+lingkaran berjari-jari sama yang berpusat di A dan B, lalu menarik
+garis melalui kedua titik potong lingkaran tersebut.
+</p>
+<pre class="prompt">&gt;A = [2, 2]; B = [-1, -2];
+&gt;c1 = circleWithCenter(A, distance(A, B));
+&gt;c2 = circleWithCenter(B, distance(A, B));
+&gt;{P1, P2, f} = circleCircleIntersections(c1, c2);
+&gt;lsumbu = lineThrough(P1, P2);
+&gt;setPlotRange(5); plotCircle(c1); plotCircle(c2):
+&gt;plotPoint(A); plotPoint(B); plotSegment(A, B); plotLine(lsumbu):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-022.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment">Untuk menurunkan rumus Heron secara simbolik, kita tinjau segitiga
+dengan titik sudut C(0,0), B(a,0), dan A(x,y) sehingga luasnya adalah 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-023-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-023-large.png 1x, images/TugasAplikom11-12Aulia25030630056-023-large.png 3x" width="25" height="30" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment"><br />dengan 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-024-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-024-large.png 1x, images/TugasAplikom11-12Aulia25030630056-024-large.png 3x" width="80" height="17" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment"><br />dan 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-025-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-025-large.png 1x, images/TugasAplikom11-12Aulia25030630056-025-large.png 3x" width="125" height="17" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;&amp;assume(a &gt; 0, b &gt; 0, c &gt; 0);
+&gt;solh &amp;= solve([x^2 + y^2 = b^2, (x - a)^2 + y^2 = c^2], [x, y]);
+&gt;ysolh &amp;= y with solh[2][2];
+&gt;$y = sqrt(factor(ysolh^2))
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-026-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-026-large.png 1x, images/TugasAplikom11-12Aulia25030630056-026-large.png 3x" width="349" height="35" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;function Heron(a, b, c) &amp;= sqrt(factor((ysolh*a/2)^2));
+&gt;$Heron(a, b, c)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-027-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-027-large.png 1x, images/TugasAplikom11-12Aulia25030630056-027-large.png 3x" width="320" height="34" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;Heron(3, 4, 5)
+</pre>
+<pre class="output">6
+</pre>
+<pre class="prompt">&gt;aspect(1.5); plot2d(&amp;Heron(3, 4, x), 1, 7):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-028.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Contoh 4: Garis Euler dan Tempat Kedudukan Parabola</h2>
+<p class="comment">ada segitiga sembarang yang bukan sama sisi, titik pusat lingkaran
+luar (O), titik berat (M), dan titik tinggi / orthocenter (H) terletak
+segaris pada Garis Euler.
+</p>
+<pre class="prompt">&gt;A ::= [-1, -1]; B ::= [2, 0]; C ::= [1, 2];
+&gt;setPlotRange(3); plotPoint(A, "A"); plotPoint(B, "B"); plotPoint(C, "C");
+&gt;plotSegment(A, B, ""); plotSegment(B, C, ""); plotSegment(C, A, ""):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-029.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$areaTriangle(A, B, C)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-030-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-030-large.png 1x, images/TugasAplikom11-12Aulia25030630056-030-large.png 3x" width="20" height="31" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;ccab &amp;&amp;= lineThrough(A, B);
+&gt;$getLineEquation(ccab, x, y)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-031-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-031-large.png 1x, images/TugasAplikom11-12Aulia25030630056-031-large.png 3x" width="83" height="13" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$getHesseForm(ccab, x, y, C), $at(%, [x=C[1], y=C[2]])
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-032-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-032-large.png 1x, images/TugasAplikom11-12Aulia25030630056-032-large.png 3x" width="71" height="34" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-033-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-033-large.png 1x, images/TugasAplikom11-12Aulia25030630056-033-large.png 3x" width="28" height="34" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;LL &amp;= circleThrough(A, B, C); $getCircleEquation(LL, x, y)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-034-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-034-large.png 1x, images/TugasAplikom11-12Aulia25030630056-034-large.png 3x" width="208" height="39" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;O &amp;= getCircleCenter(LL); $O
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-035-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-035-large.png 1x, images/TugasAplikom11-12Aulia25030630056-035-large.png 3x" width="52" height="36" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plotCircle(LL()); plotPoint(O(), "O"):
+&gt;H &amp;= lineIntersection(perpendicular(A, lineThrough(C, B)), perpendicular(B, lineThrough(A, C))); $H
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-036-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-036-large.png 1x, images/TugasAplikom11-12Aulia25030630056-036-large.png 3x" width="44" height="36" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;el &amp;= lineThrough(H, O); $getLineEquation(el, x, y)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-037-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-037-large.png 1x, images/TugasAplikom11-12Aulia25030630056-037-large.png 3x" width="118" height="30" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plotPoint(H(), "H"); plotLine(el(), "Garis Euler"):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-038.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;M &amp;= (A + B + C)/3; $getLineEquation(el, x, y) with [x=M[1], y=M[2]]
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-039-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-039-large.png 1x, images/TugasAplikom11-12Aulia25030630056-039-large.png 3x" width="63" height="30" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plotPoint(M(), "M"):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-040.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment">Tempat kedudukan titik yang berjarak sama ke titik C dan garis AB
+membentuk kurva parabola:
+</p>
+<pre class="prompt">&gt;para &amp;= getHesseForm(lineThrough(A, B), x, y, C) - distance([x, y], C);
+&gt;$para = 0
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-041-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-041-large.png 1x, images/TugasAplikom11-12Aulia25030630056-041-large.png 3x" width="258" height="34" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot2d(para, level=0, add=1, contourcolor=6):
+&gt;akarp &amp;= solve(getHesseForm(lineThrough(A, B), x, y, C)^2 - distance([x, y], C)^2, y);
+&gt;plot2d(&amp;rhs(akarp[1]), add=1):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-042.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Contoh 5: Geometri Rasional (Quadrance dan Spread)</h2>
+<p class="comment"><br />Dalam geometri rasional, jarak digantikan oleh quadrance (kuadrat
+jarak) dan ukuran sudut digantikan oleh spread 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-043-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-043-large.png 1x, images/TugasAplikom11-12Aulia25030630056-043-large.png 3x" width="38" height="16" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment"><br />sehingga teorema Pythagoras maupun hukum kosinus (cross law) dan
+aturan triple spread dapat dihitung secara aljabar rasional. 
+</p>
+<pre class="prompt">&gt;load geometry;
+&gt;C = [0, 0]; A = [4, 0]; B = [0, 3];
+&gt;setPlotRange(-1, 5, -1, 5);
+&gt;plotPoint(A, "A"); plotPoint(B, "B"); plotPoint(C, "C");
+&gt;plotSegment(B, A, "c"); plotSegment(A, C, "b"); plotSegment(C, B, "a"):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-044.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plotSegment(B, A, "c"); plotSegment(A, C, "b"); plotSegment(C, B, "a"):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-045.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;qa &amp;= 3^2; qb &amp;= 4^2; qc &amp;= 5^2;
+&gt;&amp;qa + qb = qc
+</pre>
+<pre class="output">
+                               25 = 25
+
+</pre>
+<pre class="prompt">&gt;sa &amp;= qa/qc; $sa
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-046-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-046-large.png 1x, images/TugasAplikom11-12Aulia25030630056-046-large.png 3x" width="15" height="31" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$crosslaw(qa, qb, qc, sa)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-047-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-047-large.png 1x, images/TugasAplikom11-12Aulia25030630056-047-large.png 3x" width="79" height="10" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$spread(qa, qb, qc)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-048-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-048-large.png 1x, images/TugasAplikom11-12Aulia25030630056-048-large.png 3x" width="15" height="31" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;&amp;remvalue(qa, qb, qc, sa);
+&gt;$triplespread(sa, sb, sc)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-049-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-049-large.png 1x, images/TugasAplikom11-12Aulia25030630056-049-large.png 3x" width="320" height="19" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;$solve(triplespread(a, a, x), x)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-050-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-050-large.png 1x, images/TugasAplikom11-12Aulia25030630056-050-large.png 3x" width="140" height="18" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Contoh 6: Jarak Minimal pada Bidang dan Titik Fermat</h2>
+<p class="comment">ungsi jarak atau jumlah jarak dari titik sembarang M(x,y) ke satu,
+dua, tiga, atau empat titik tetap dapat divisualisasikan dengan peta
+kontur (fcontour) maupun permukaan 3D (plot3d) untuk melihat titik
+minimumnya.
+</p>
+<pre class="prompt">&gt;&amp;remvalue();
+&gt;A = [-1, -1];
+&gt;function d1(x, y) := sqrt((x - A[1])^2 + (y - A[2])^2)
+&gt;fcontour("d1", xmin=-2, xmax=0, ymin=-2, ymax=0, hue=1, title="Kontur Jarak ke A"):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-051.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot3d("d1", xmin=-2, xmax=0, ymin=-2, ymax=0):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-052.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;B = [1, -1];
+&gt;function d2(x, y) := d1(x, y) + sqrt((x - B[1])^2 + (y - B[2])^2)
+&gt;fcontour("d2", xmin=-2, xmax=2, ymin=-3, ymax=1, hue=1):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-053.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot3d("d2", xmin=-2, xmax=2, ymin=-3, ymax=1):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-054.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Contoh 7: Konstruksi Bola Dandelin (Visualisasi 2D)</h2>
+<p class="comment">ada irisan kerucut dengan bidang potong, dua lingkaran (proyeksi bola
+Dandelin pada bidang) yang menyinggung sisi-sisi kerucut dan garis
+potong dapat dicari pusat dan jari-jarinya melalui kesamaan jarak ke
+garis pembentuk kerucut dan garis potong.
+</p>
+<pre class="prompt">&gt;load geometry;
+&gt;g1 &amp;= lineThrough([0, 0], [1, a]);
+&gt;g2 &amp;= lineThrough([0, 0], [-1, a]);
+&gt;g &amp;= lineThrough([-1, 0], [1, 1]);
+&gt;setPlotRange(-1, 1, 0, 2);
+&gt;color(black); plotLine(g(), "");
+&gt;a := 2; color(blue); plotLine(g1(), ""), plotLine(g2(), ""):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-055.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;P &amp;= [0, u];
+&gt;d1 &amp;= distance(P, projectToLine(P, g1));
+&gt;d &amp;= distance(P, projectToLine(P, g));
+&gt;sold &amp;= solve(d1^2 = d^2, u); $sold
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-056-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-056-large.png 1x, images/TugasAplikom11-12Aulia25030630056-056-large.png 3x" width="383" height="45" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;uval := sold();
+&gt;u = uval[1]; d1val = d();
+&gt;u = uval[2]; d2val = d();
+&gt;ddval = [d1val, d2val]
+</pre>
+<pre class="output">[0.149071,  0.447214]
+</pre>
+<pre class="prompt">&gt;color(red);
+&gt;plotCircle(circleWithCenter([0, uval[1]], ddval[1]), ""):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-057.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plotCircle(circleWithCenter([0, uval[2]], ddval[2]), ""):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-058.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Contoh 8: Geometri Bumi </h2>
+<p class="comment">ntuk perhitungan pada permukaan bola / Bumi (seperti jarak antarkota,
+arah kompas/heading, luas segitiga sferis, dan rute navigasi sepanjang
+lingkaran besar), EMT menyediakan modul spherical.e.
+</p>
+<pre class="prompt">&gt;load "spherical.e";
+&gt;FMIPA = [rad(-7, -46.467), rad(110, 23.05)];
+&gt;sposprint(FMIPA)
+</pre>
+<pre class="output">S 7°46.467' E 110°23.050'
+</pre>
+<pre class="prompt">&gt;Solo = [rad(-7, -34.333), rad(110, 49.683)];
+&gt;Semarang = [rad(-6, -59.05), rad(110, 24.533)];
+&gt;sposprint(Solo), sposprint(Semarang)
+</pre>
+<pre class="output">S 7°34.333' E 110°49.683'
+S 6°59.050' E 110°24.533'
+</pre>
+<pre class="prompt">&gt;esdist(FMIPA, Semarang) -&gt; " km"
+</pre>
+<pre class="output">88.0114026318 km
+</pre>
+<pre class="prompt">&gt;esarea(Solo, FMIPA, Semarang) -&gt; " km^2"
+</pre>
+<pre class="output">2123.64310526 km^2
+</pre>
+<pre class="prompt">&gt;Tugu = [-7.7833°, 110.3661°]; Monas = [-6.175°, 106.811944°];
+&gt;esdist(Tugu, Monas) -&gt; " km"
+</pre>
+<pre class="output">431.565659488 km
+</pre>
+<pre class="prompt">&gt;degprint(esdir(Tugu, Monas))
+</pre>
+<pre class="output">294°17'2.85''
+</pre>
+<p class="comment">NAVIGASI LINGKARAN BESAR DAN VISUALISASI BOLA BUMI 3D
+</p>
+<pre class="prompt">&gt;p = Tugu; dist = esdist(Tugu, Monas);
+&gt;loop 1 to 100; p = esadd(p, esdir(p, Monas), dist/100); end;
+&gt;skmprint(esdist(p, Monas))
+</pre>
+<pre class="output">     0.000km
+</pre>
+<pre class="prompt">&gt;v = navigate(Tugu, Monas, 10);
+&gt;loop 1 to rows(v); sposprint(v[#]), end;
+</pre>
+<pre class="output">S 7°46.998' E 110°21.966'
+S 7°37.422' E 110°0.573'
+S 7°27.829' E 109°39.196'
+S 7°18.219' E 109°17.834'
+S 7°8.592' E 108°56.488'
+S 6°58.948' E 108°35.157'
+S 6°49.289' E 108°13.841'
+S 6°39.614' E 107°52.539'
+S 6°29.924' E 107°31.251'
+S 6°20.219' E 107°9.977'
+S 6°10.500' E 106°48.717'
+</pre>
+<pre class="udf">&gt;function testplot ...
+ $endfuntion
+ $endfunction
+</pre>
+<pre class="udf">&gt;function testplot ...
+ $useglobal;
+ $plotearth;
+ $plotpos(Tugu, "Tugu Jogja"); plotpos(Monas, "Tugu Monas");
+ $plotposline(v);
+ $endfunction
+</pre>
+<pre class="prompt">&gt;plot3d("testplot", angle=25, height=6, &gt;own, &gt;user, zoom=4):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-059.png" width="432" height="288" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<h2 class="comment">Penyelesaian Latihan Soal</h2>
+<p class="comment"><br />1. Gambarlah segi-n beraturan jika diketahui titik pusat O, n, dan
+jarak titik pusat ke titik-titik sudut segi-$n$ tersebut (jari-jari
+lingkaran luar segi-n), r.
+</p>
+<pre class="prompt">&gt;O = [0,0]; r = 3; n = 5; // contoh segi-5 beraturan (n ganjil -&gt; titik atas di 90°)
+&gt;load geometry;
+&gt;setPlotRange(-4, 4, -4, 4); aspect(1);
+&gt;plotPoint(O, "O");
+&gt;plotCircle(circleWithCenter(O, r), "Lingkaran Luar");
+&gt;sudut = (0° : 360°/n : (n-1)*360°/n);
+&gt;X = r * cos(sudut); Y = r * sin(sudut);
+&gt;plot2d(X | X[1], Y | Y[1], points=1, add=1):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-060.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plotSegment([X[cols(X)],Y[cols(X)]], [X[1],Y[1]]):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-061.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment">2. Gambarlah suatu hiperbola jika diketahui kedua titik fokusnya,
+misalnya P dan Q. Ingat ellips dengan fokus P dan Q adalah tempat
+kedudukan titik-titik yang selisih jarak ke P dan ke Q selalu sama
+(konstan) (maksudnya: hiperbola dengan fokus P dan Q adalah tempat
+kedudukan titik-titik yang selisih jarak ke P dan ke Q selalu sama /
+konstan).   
+</p>
+<pre class="prompt">&gt;P = [-3, 1]; Q = [3, 1];
+&gt;khiperbola &amp;= 4; // |d(M,P) - d(M,Q)| = 4
+&gt;eqhiperbola &amp;= abs(distance([x, y], P) - distance([x, y], Q)) - khiperbola;
+&gt;setPlotRange(-7, 7, -5, 7); aspect(1);
+&gt;plotPoint(P, "P");
+&gt;plotPoint(Q, "Q");
+&gt;plot2d(eqhiperbola, level=0, add=1, contourcolor=5):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-062.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<p class="comment">3. Tentukan persamaan dan gambarlah parabola yang memiliki titik fokus
+di F(2, 1) dan garis arah (direktriks) dengan persamaan y = -1.
+</p>
+<pre class="udf"> plot3d("testplot", angle=25, height=6, &gt;own, &gt;user, zoom=4):
+ $endfunction
+</pre>
+<pre class="prompt">&gt;load geometry;
+&gt;F = [2, 1];
+&gt;direktriks = lineThrough([-2, -1], [5, -1]);
+&gt;eqparfd &amp;= distance([x, y], F) - getHesseForm(direktriks, x, y, F);
+&gt;$solve(eqparfd = 0, y)
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-063-large.png" srcset="images/TugasAplikom11-12Aulia25030630056-063-large.png 1x, images/TugasAplikom11-12Aulia25030630056-063-large.png 3x" width="225" height="27" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;setPlotRange(-3, 7, -3, 6); aspect(1);
+&gt;plotPoint(F, "F(2,1)"); plotLine(direktriks, "y=-1");
+&gt;plot2d(eqparfd, level=0, add=1, contourcolor=blue):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom11-12Aulia25030630056-064.png" width="448" height="448" alt="TugasAplikom11-12Aulia25030630056" />
+</p>
+</body>
+</html>

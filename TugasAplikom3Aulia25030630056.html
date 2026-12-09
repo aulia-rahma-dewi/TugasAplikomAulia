@@ -1,0 +1,779 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>PENYELESAIAN MASALAH ALJABAR (OPERASI BENTUK ALJABAR) DENGAN EMT</title>
+<style type="text/css">
+body { width : 700px; font-family: arial, sans-serif; font-size: 10pt; margin: 20px; margin-left: auto; margin-right: auto; }
+pre { font-family : "Courier New", monospace; background: #EEE; padding: 10px; margin-left: 15%; }
+pre.output { color: #000; background:none; margin-left: 5%; }
+pre.udf { color : #006; margin-left: 0; }
+pre.prompt { color : #700; margin-left: 0; }
+pre.comment { color : #040; background: none; margin-left: 7%; }
+p.comment { color : #040; margin-left: 5%; margin-right: 5%; }
+p.indentedcomment { color : #040; margin-left: 10%; }
+h1.title { font-family : arial, sans-serif; text-align : right; font-size : 24pt; padding-bottom: 5pt; }
+h1.comment, h1.comment a { font-family : arial, sans-serif; text-align : right; font-size : 16pt; color : #000; }
+h1.comment, h2.comment a { font-family : arial, sans-serif; text-align : right; font-size : 12pt; color : #000; }
+h1.title, h1.comment, h2.comment { border-bottom: 2px solid #e9b06e; }
+ul.comment { font-family : arial, sans-serif; font-size : 10pt; color : #040; margin-left: 10%; margin-right: 10%; padding-left:0; }
+img.euler { }
+p.image { text-align:center; margin-left:50px; }
+a:link { color:#448; font-weight:bolder; text-decoration:none; }
+a:visited { color:#446; font-weight:bolder; text-decoration:none; }
+</style>
+</head>
+
+<body>
+<h1 class="title">PENYELESAIAN MASALAH ALJABAR (OPERASI BENTUK ALJABAR) DENGAN EMT</h1>
+<p class="comment">Nama: Aulia Rahma Dewi Kusuma Wardani | NIM: 25030630056
+</p>
+<h2 class="comment">Pendahuluan </h2>
+<p class="comment"><br />Aljabar merupakan salah satu cabang fundamental dalam ilmu matematika
+yang mempelajari simbol, variabel, bilangan, serta aturan-aturan untuk
+memanipulasi hubungan di antara ketiganya. Dalam aljabar, huruf-huruf
+seperti x, y, p, atau q digunakan untuk mewakili nilai yang belum
+diketahui maupun besaran yang dapat berubah. Penggunaan simbol ini
+memungkinkan suatu hubungan matematis dirumuskan secara umum sehingga
+berlaku untuk berbagai kasus.
+<br />Operasi bentuk aljabar mencakup penjumlahan, pengurangan, perkalian,
+pembagian, perpangkatan, penyederhanaan pecahan rasional, pemfaktoran,
+substitusi nilai, hingga penyelesaian persamaan dan sistem persamaan.
+Ketelitian sangat diperlukan dalam setiap langkah perhitungan manual,
+sebab kekeliruan dalam mengelompokkan suku sejenis, menerapkan sifat
+distributif, mengubah tanda negatif di dalam kurung, atau mengabaikan
+syarat domain variabel dapat menghasilkan jawaban yang keliru.
+</p>
+<h2 class="comment">1. Pengertian dan Unsur-Unsur Bentuk Aljabar</h2>
+<p class="comment"><br />Bentuk aljabar adalah ekspresi matematika yang memuat kombinasi
+variabel, koefisien, konstanta, dan operasi hitung aljabar.
+Unsur-unsur penyusun bentuk aljabar terdiri atas empat bagian utama:
+<br />- Variabel: simbol huruf yang mewakili suatu bilangan yang belum
+diketahui nilainya atau nilainya dapat berubah-ubah.
+<br />- Koefisien: faktor bilangan tetap yang mengalikan suatu variabel pada
+sebuah suku.
+<br />- Konstanta: suku berupa bilangan tetap yang tidak memuat variabel
+sama sekali.
+<br />- Suku: bagian dari bentuk aljabar yang dipisahkan oleh operasi
+penjumlahan (+) atau pengurangan (-).
+</p>
+<p class="comment">Sebagai ilustrasi, perhatikan polinom berikut:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-001-large.png" srcset="images/TugasAplikom3Aulia25030630056-001-large.png 1x, images/TugasAplikom3Aulia25030630056-001-large.png 3x" width="142" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />ada bentuk tersebut terdapat tiga suku, koefisien dari x kuadrat
+adalah 7, koefisien dari x adalah -5, dan konstantanya adalah 11, dan
+pangkat tertinggi variabelnya adalah 2 (polinom berderajat dua). Di
+EMT, ekspresi simbolik dikirim ke Maxima menggunakan awalan :: (atau
+&amp;), serta koefisien suku berderajat tertentu dapat diekstrak dengan
+fungsi coeff.
+</p>
+<pre class="prompt">&gt;:: expand(6*x-11)
+</pre>
+<pre class="output">
+                               6 x - 11
+
+</pre>
+<pre class="prompt">&gt;:: factor(6*x-11)
+</pre>
+<pre class="output">
+                               6 x - 11
+
+</pre>
+<pre class="prompt">&gt;:: expand(7*x^2-5*x+11)
+</pre>
+<pre class="output">
+                              2
+                           7 x  - 5 x + 11
+
+</pre>
+<pre class="prompt">&gt;:: coeff(7*x^2-5*x+11,x,2)
+</pre>
+<pre class="output">
+                                  7
+
+</pre>
+<pre class="prompt">&gt;:: coeff(7*x^2-5*x+11,x,1)
+</pre>
+<pre class="output">
+                                 - 5
+
+</pre>
+<h2 class="comment">2. Suku Sejenis dan Suku Tidak Sejenis</h2>
+<p class="comment"><br />Suku-suku aljabar disebut sejenis apabila memiliki variabel dan
+pangkat variabel yang persis sama, meskipun koefisiennya berbeda.
+Sebaliknya, jika variabelnya berbeda atau pangkat variabelnya tidak
+sama, maka suku-suku tersebut disebut tidak sejenis.
+</p>
+<p class="comment">Hanya suku-suku sejenis yang dapat digabungkan melalui penjumlahan
+maupun pengurangan dengan cara menjumlahkan atau mengurangkan
+koefisiennya, sedangkan bagian variabel dan pangkatnya dipertahankan
+tetap. Suku tidak sejenis tidak dapat dilebur menjadi satu suku
+tunggal.
+</p>
+<pre class="prompt">&gt;:: expand(4*x+9*x)
+</pre>
+<pre class="output">
+                                 13 x
+
+</pre>
+<pre class="prompt">&gt;:: expand(11*p^2-4*p^2+3*p^2)
+</pre>
+<pre class="output">
+                                    2
+                                10 p
+
+</pre>
+<pre class="prompt">&gt;:: expand(4*x+9*x^2)
+</pre>
+<pre class="output">
+                                 2
+                              9 x  + 4 x
+
+</pre>
+<h2 class="comment">3. Penjumlahan Bentuk Aljabar</h2>
+<p class="comment"><br />Penjumlahan bentuk aljabar dilakukan dengan menghilangkan tanda
+kurung, mengumpulkan suku-suku sejenis berdasarkan variabel dan
+pangkatnya, lalu menjumlahkan koefisien dari setiap kelompok suku
+sejenis tersebut.
+<br />Sebagai contoh, pada 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-002-large.png" srcset="images/TugasAplikom3Aulia25030630056-002-large.png 1x, images/TugasAplikom3Aulia25030630056-002-large.png 3x" width="174" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />suku sejenis dikelompokkan menjadi (5x + 4x) + (8 + 3) = 9x + 11.
+Dalam EMT, perintah expand otomatis menyusun hasil penjumlahan polinom
+secara terurut.
+</p>
+<pre class="prompt">&gt;:: expand((5*x+8)+(4*x+3))
+</pre>
+<pre class="output">
+                               9 x + 11
+
+</pre>
+<pre class="prompt">&gt;:: expand((6*p^2+2*p-9)+(3*p^2-7*p+4))
+</pre>
+<pre class="output">
+                               2
+                            9 p  - 5 p - 5
+
+</pre>
+<pre class="prompt">&gt;:: expand((4*x^3-5*x+6)+(2*x^3+8*x-11))
+</pre>
+<pre class="output">
+                               3
+                            6 x  + 3 x - 5
+
+</pre>
+<h2 class="comment">4. Pengurangan Bentuk Aljabar</h2>
+<p class="comment"><br />Pengurangan bentuk aljabar dilakukan dengan mengalikan tanda negatif
+(-) ke seluruh suku yang berada di dalam tanda kurung pengurang
+(mengubah tanda setiap suku pada bentuk kedua menjadi lawannya), lalu
+menggabungkan suku-suku sejenis. Kesalahan yang paling sering dijumpai
+saat menghitung manual adalah hanya mengubah tanda suku pertama di
+dalam kurung pengurang dan melupakan suku-suku berikutnya.
+</p>
+<pre class="prompt">&gt;:: expand((11*x+6)-(4*x+9))
+</pre>
+<pre class="output">
+                               7 x - 3
+
+</pre>
+<pre class="prompt">&gt;:: expand((9*p^2+4*p-7)-(5*p^2-3*p+2))
+</pre>
+<pre class="output">
+                               2
+                            4 p  + 7 p - 9
+
+</pre>
+<pre class="prompt">&gt;:: expand((8*x^3-3*x^2+5*x-4)-(3*x^3+2*x^2-6*x+7))
+</pre>
+<pre class="output">
+                          3      2
+                       5 x  - 5 x  + 11 x - 11
+
+</pre>
+<h2 class="comment">5. Perkalian Bentuk Aljabar, Sifat Distributif, dan Perkalian</h2>
+<p class="comment">Perkalian bentuk aljabar berlandaskan pada sifat distribusi perkalian
+terhadap penjumlahan maupun pengurangan, yaitu
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-003-large.png" srcset="images/TugasAplikom3Aulia25030630056-003-large.png 1x, images/TugasAplikom3Aulia25030630056-003-large.png 3x" width="150" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-004-large.png" srcset="images/TugasAplikom3Aulia25030630056-004-large.png 1x, images/TugasAplikom3Aulia25030630056-004-large.png 3x" width="118" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />selain itu, perkalian variabel dengan basis yang sama mengikuti aturan
+penjumlahan eksponen
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-005-large.png" srcset="images/TugasAplikom3Aulia25030630056-005-large.png 1x, images/TugasAplikom3Aulia25030630056-005-large.png 3x" width="102" height="13" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment">selain perkalian binomial dan polinom, terdapat identitas perkalian
+khusus dan pemangkatan binomial:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-006-large.png" srcset="images/TugasAplikom3Aulia25030630056-006-large.png 1x, images/TugasAplikom3Aulia25030630056-006-large.png 3x" width="156" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-007-large.png" srcset="images/TugasAplikom3Aulia25030630056-007-large.png 1x, images/TugasAplikom3Aulia25030630056-007-large.png 3x" width="153" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;:: expand(4*x*(3*x+7))
+</pre>
+<pre class="output">
+                                 2
+                             12 x  + 28 x
+
+</pre>
+<pre class="prompt">&gt;:: expand(-5*(3*x-6))
+</pre>
+<pre class="output">
+                              30 - 15 x
+
+</pre>
+<pre class="prompt">&gt;:: expand(3*p*(5*p^2-2*p+4))
+</pre>
+<pre class="output">
+                             3      2
+                         15 p  - 6 p  + 12 p
+
+</pre>
+<pre class="prompt">&gt;:: expand((x+5)*(x+4))
+</pre>
+<pre class="output">
+                             2
+                            x  + 9 x + 20
+
+</pre>
+<pre class="prompt">&gt;:: expand((3*x+4)*(2*x-5))
+</pre>
+<pre class="output">
+                              2
+                           6 x  - 7 x - 20
+
+</pre>
+<pre class="prompt">&gt;:: expand((3*x^2-2*x+5)*(x^2+4*x-1))
+</pre>
+<pre class="output">
+                       4       3      2
+                    3 x  + 10 x  - 6 x  + 22 x - 5
+
+</pre>
+<h2 class="comment">6. Perkalian Bentuk Khusus dan Pemangkatan Binomial</h2>
+<p class="comment"><br />Beberapa perkalian dan perpangkatan aljabar memiliki pola identitas
+khusus yang sering digunakan dalam manipulasi aljabar:
+<br />- Kuadrat jumlah dua suku:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-008-large.png" srcset="images/TugasAplikom3Aulia25030630056-008-large.png 1x, images/TugasAplikom3Aulia25030630056-008-large.png 3x" width="156" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Kuadrat selisih dua suku:
+  (a - b)^2 = a^2 - 2ab + b^2
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-009-large.png" srcset="images/TugasAplikom3Aulia25030630056-009-large.png 1x, images/TugasAplikom3Aulia25030630056-009-large.png 3x" width="156" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Selisih dua kuadrat:
+  (a + b)(a - b) = a^2 - b^2
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-010-large.png" srcset="images/TugasAplikom3Aulia25030630056-010-large.png 1x, images/TugasAplikom3Aulia25030630056-010-large.png 3x" width="153" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Perpangkatan binomial derajat lebih tinggi:
+  (a \pm b)^n
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-011-large.png" srcset="images/TugasAplikom3Aulia25030630056-011-large.png 1x, images/TugasAplikom3Aulia25030630056-011-large.png 3x" width="51" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />yang koefisiennya mengikuti segitiga Pascal / teorema binomial.
+<br />Perlu diingat bahwa
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-012-large.png" srcset="images/TugasAplikom3Aulia25030630056-012-large.png 1x, images/TugasAplikom3Aulia25030630056-012-large.png 3x" width="50" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />tidak sama dengan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-013-large.png" srcset="images/TugasAplikom3Aulia25030630056-013-large.png 1x, images/TugasAplikom3Aulia25030630056-013-large.png 3x" width="48" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />melainkan memiliki suku tengah 8x sehingga hasilnya
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-014-large.png" srcset="images/TugasAplikom3Aulia25030630056-014-large.png 1x, images/TugasAplikom3Aulia25030630056-014-large.png 3x" width="86" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;:: expand((x+4)^2)
+</pre>
+<pre class="output">
+                             2
+                            x  + 8 x + 16
+
+</pre>
+<pre class="prompt">&gt;:: expand((2*p-5*q)^2)
+</pre>
+<pre class="output">
+                            2               2
+                        25 q  - 20 p q + 4 p
+
+</pre>
+<pre class="prompt">&gt;:: expand((x+8)*(x-8))
+</pre>
+<pre class="output">
+                                2
+                               x  - 64
+
+</pre>
+<h2 class="comment">7. Pembagian Bentuk Aljabar dan Pembagian Polinom</h2>
+<p class="comment"><br />pembagian suku tunggal aljabar dilakukan dengan membagi koefisien dan
+mengurangkan pangkat variabel yang memiliki basis sama, yaitu
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-015-large.png" srcset="images/TugasAplikom3Aulia25030630056-015-large.png 1x, images/TugasAplikom3Aulia25030630056-015-large.png 3x" width="123" height="18" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />untuk x tidak sama dengan 0.
+<br />Untuk pembagian dua polinom, proses pembagian bersusun menghasilkan
+pasangan hasil bagi dan sisa pembagian. Jika sisa pembagian bernilai
+0, polinom pembagi merupakan faktor dari polinom yang dibagi. Di EMT,
+fungsi Maxima divide(pembilang, penyebut, variabel) mengembalikan
+daftar [hasil_bagi, sisa].
+</p>
+<pre class="prompt">&gt;:: ratsimp((24*x^6)/(6*x^2))
+</pre>
+<pre class="output">
+                                    4
+                                 4 x
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp((36*p^5*q^4)/(9*p^2*q))
+</pre>
+<pre class="output">
+                                  3  3
+                               4 p  q
+
+</pre>
+<pre class="prompt">&gt;:: divide(x^2+9*x+20,x+4,x)
+</pre>
+<pre class="output">
+                              [x + 5, 0]
+
+</pre>
+<pre class="prompt">&gt;:: divide(x^3+8,x+2,x)
+</pre>
+<pre class="output">
+                            2
+                          [x  - 2 x + 4, 0]
+
+</pre>
+<pre class="prompt">&gt;:: divide(2*x^3+5*x^2-x+3,x+3,x)
+</pre>
+<pre class="output">
+                             2
+                         [2 x  - x + 2, - 3]
+
+</pre>
+<h2 class="comment">8. Operasi dan Penyederhanaan Pecahan Aljabar</h2>
+<p class="comment"><br />Pecahan aljabar adalah bentuk pecahan yang pembilang maupun
+penyebutnya memuat bentuk aljabar. Aturan operasinya meliputi:
+</p>
+<ul class="comment">
+<li>
+Penyederhanaan: memfaktorkan pembilang dan penyebut, lalu mencoret
+faktor persekutuan yang sama dengan syarat faktor tersebut tidak
+bernilai nol.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Penjumlahan dan Pengurangan: menyamakan penyebut terlebih dahulu
+(menggunakan kelipatan persekutuan penyebut), kemudian menjumlahkan
+atau mengurangkan pembilangnya tanpa mengubah penyebut.
+</li>
+<li>
+
+Perkalian dan Pembagian: perkalian dilakukan antar-pembilang dan
+antar-penyebut, sedangkan pembagian dilakukan dengan mengalikan
+pecahan pertama dengan kebalikan pecahan kedua.
+</li>
+</ul>
+<p class="comment">Perintah ratsimp di EMT digunakan untuk menyederhanakan dan
+menggabungkan operasi pecahan aljabar secara otomatis.
+</p>
+<pre class="prompt">&gt;:: ratsimp((x^2-25)/(x-5))
+</pre>
+<pre class="output">
+                                x + 5
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp((x^2+9*x+20)/(x+4))
+</pre>
+<pre class="output">
+                                x + 5
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp(4/x+7/x)
+</pre>
+<pre class="output">
+                                  11
+                                  --
+                                  x
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp(3/(x+2)+4/(x+3))
+</pre>
+<pre class="output">
+                               7 x + 17
+                             ------------
+                              2
+                             x  + 5 x + 6
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp(5/(x+2)-2/(x+3))
+</pre>
+<pre class="output">
+                               3 x + 11
+                             ------------
+                              2
+                             x  + 5 x + 6
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp((3*x/4)*(16/(9*x)))
+</pre>
+<pre class="output">
+                                  4
+                                  -
+                                  3
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp(((x^2-9)/(x+2))/((x-3)/(x+2)))
+</pre>
+<pre class="output">
+                                x + 3
+
+</pre>
+<h2 class="comment">9. Pemfaktoran Bentuk Aljabar</h2>
+<p class="comment"><br />Pemfaktoran adalah kebalikan dari penjabaran (expand), yaitu
+menguraikan bentuk penjumlahan/pengurangan menjadi hasil kali
+faktor-faktor aljabar menggunakan perintah factor. Terdapat lima
+teknik pemfaktoran utama yang sering digunakan:
+<br />1. Faktor Persekutuan Terbesar (FPB): mengeluarkan faktor sekutu dari
+setiap suku.
+<br />2. Selisih Dua Kuadrat:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-016-large.png" srcset="images/TugasAplikom3Aulia25030630056-016-large.png 1x, images/TugasAplikom3Aulia25030630056-016-large.png 3x" width="159" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />3. Trinomial Kuadrat: memfaktorkan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-017-large.png" srcset="images/TugasAplikom3Aulia25030630056-017-large.png 1x, images/TugasAplikom3Aulia25030630056-017-large.png 3x" width="82" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />menjadi hasil kali dua faktor linear.
+<br />4. Bentuk Kuadrat Sempurna:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-018-large.png" srcset="images/TugasAplikom3Aulia25030630056-018-large.png 1x, images/TugasAplikom3Aulia25030630056-018-large.png 3x" width="161" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />5. Polinom Derajat Tiga serta Jumlah/Selisih Dua Kubus:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-019-large.png" srcset="images/TugasAplikom3Aulia25030630056-019-large.png 1x, images/TugasAplikom3Aulia25030630056-019-large.png 3x" width="200" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />dan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-020-large.png" srcset="images/TugasAplikom3Aulia25030630056-020-large.png 1x, images/TugasAplikom3Aulia25030630056-020-large.png 3x" width="205" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;:: factor(8*x^2+12*x)
+</pre>
+<pre class="output">
+                            4 x (2 x + 3)
+
+</pre>
+<pre class="prompt">&gt;:: factor(x^2-49)
+</pre>
+<pre class="output">
+                           (x - 7) (x + 7)
+
+</pre>
+<pre class="prompt">&gt;:: factor(16*p^2-9*q^2)
+</pre>
+<pre class="output">
+                      - (3 q - 4 p) (3 q + 4 p)
+
+</pre>
+<pre class="prompt">&gt;:: factor(x^2+9*x+20)
+</pre>
+<pre class="output">
+                           (x + 4) (x + 5)
+
+</pre>
+<pre class="prompt">&gt;:: factor(18*p^3*q+24*p^2*q^2)
+</pre>
+<pre class="output">
+                             2
+                          6 p  q (4 q + 3 p)
+
+</pre>
+<pre class="prompt">&gt;:: factor(16*p^2-9*q^2)
+</pre>
+<pre class="output">
+                      - (3 q - 4 p) (3 q + 4 p)
+
+</pre>
+<pre class="prompt">&gt;:: factor(x^3-64)
+</pre>
+<pre class="output">
+                                 2
+                       (x - 4) (x  + 4 x + 16)
+
+</pre>
+<pre class="prompt">&gt;:: factor(9*x^2+24*x+16)
+</pre>
+<pre class="output">
+                                       2
+                              (3 x + 4)
+
+</pre>
+<pre class="prompt">&gt;:: factor(x^3-4*x^2+x+6)
+</pre>
+<pre class="output">
+                       (x - 3) (x - 2) (x + 1)
+
+</pre>
+<h2 class="comment">10. Substitusi Nilai ke Dalam Bentuk Aljabar</h2>
+<p class="comment"><br />Substitusi adalah proses mengganti satu atau beberapa variabel pada
+ekspresi aljabar dengan bilangan tertentu (atau bentuk aljabar lain)
+untuk menghitung nilai ekspresi tersebut. Di Maxima, perintah
+subst(variabel=nilai, ekspresi) melakukan substitusi secara langsung.
+</p>
+<pre class="prompt">&gt;:: subst(x=3,3*x^2-4*x+2)
+</pre>
+<pre class="output">
+                                  17
+
+</pre>
+<pre class="prompt">&gt;:: subst([x=4,y=1],2*x^2-3*x*y+5*y^2)
+</pre>
+<pre class="output">
+                                  25
+
+</pre>
+<h2 class="comment">11. Penyelesaian Persamaan dan Sistem Persamaan Aljabar</h2>
+<p class="comment"><br />Perintah solve pada Maxima digunakan untuk menentukan himpunan
+penyelesaian (akar-akar) dari persamaan aljabar secara eksak:
+<br />- Persamaan Linear Satu Variabel
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-021-large.png" srcset="images/TugasAplikom3Aulia25030630056-021-large.png 1x, images/TugasAplikom3Aulia25030630056-021-large.png 3x" width="83" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />termasuk persamaan linear yang memuat pecahan.
+<br />- Persamaan Kuadrat
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-022-large.png" srcset="images/TugasAplikom3Aulia25030630056-022-large.png 1x, images/TugasAplikom3Aulia25030630056-022-large.png 3x" width="123" height="17" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />baik yang memiliki akar rasional, akar kembar, maupun akar kompleks
+bergantung pada nilai diskriminan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-023-large.png" srcset="images/TugasAplikom3Aulia25030630056-023-large.png 1x, images/TugasAplikom3Aulia25030630056-023-large.png 3x" width="89" height="14" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Sistem Persamaan Linear Dua Variabel (SPLDV) dan Tiga Variabel
+(SPLTV) dengan memasukkan daftar persamaan dan daftar variabelnya.
+</li>
+</ul>
+<pre class="prompt">&gt;:: solve(4*(x-3)=3*x+2,x)
+</pre>
+<pre class="output">
+                               [x = 14]
+
+</pre>
+<pre class="prompt">&gt;:: solve((x-2)/3+(x+1)/4=3,x)
+</pre>
+<pre class="output">
+                                    41
+                               [x = --]
+                                    7
+
+</pre>
+<pre class="prompt">&gt;:: solve(3*x^2-11*x+6=0,x)
+</pre>
+<pre class="output">
+                                        2
+                            [x = 3, x = -]
+                                        3
+
+</pre>
+<pre class="prompt">&gt;:: solve(x^2+4*x+8=0,x)
+</pre>
+<pre class="output">
+                     [x = - 2 I - 2, x = 2 I - 2]
+
+</pre>
+<pre class="prompt">&gt;:: solve([2*x+y=11, x-y=1],[x,y])
+</pre>
+<pre class="output">
+                           [[x = 4, y = 3]]
+
+</pre>
+<h2 class="comment">12. Latihan Terpadu</h2>
+<p class="comment"><br />1. Sederhanakan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-024-large.png" srcset="images/TugasAplikom3Aulia25030630056-024-large.png 1x, images/TugasAplikom3Aulia25030630056-024-large.png 3x" width="148" height="11" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />2. Sederhanakan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-025-large.png" srcset="images/TugasAplikom3Aulia25030630056-025-large.png 1x, images/TugasAplikom3Aulia25030630056-025-large.png 3x" width="144" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />3. Kembangkan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-026-large.png" srcset="images/TugasAplikom3Aulia25030630056-026-large.png 1x, images/TugasAplikom3Aulia25030630056-026-large.png 3x" width="105" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />4. Faktorkan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-027-large.png" srcset="images/TugasAplikom3Aulia25030630056-027-large.png 1x, images/TugasAplikom3Aulia25030630056-027-large.png 3x" width="82" height="14" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />5. Sederhanakan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-028-large.png" srcset="images/TugasAplikom3Aulia25030630056-028-large.png 1x, images/TugasAplikom3Aulia25030630056-028-large.png 3x" width="90" height="34" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-029-large.png" srcset="images/TugasAplikom3Aulia25030630056-029-large.png 1x, images/TugasAplikom3Aulia25030630056-029-large.png 3x" width="50" height="14" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />6. Sederhanakan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-030-large.png" srcset="images/TugasAplikom3Aulia25030630056-030-large.png 1x, images/TugasAplikom3Aulia25030630056-030-large.png 3x" width="132" height="32" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-031-large.png" srcset="images/TugasAplikom3Aulia25030630056-031-large.png 1x, images/TugasAplikom3Aulia25030630056-031-large.png 3x" width="50" height="14" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />7. Tentukan nilai
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-032-large.png" srcset="images/TugasAplikom3Aulia25030630056-032-large.png 1x, images/TugasAplikom3Aulia25030630056-032-large.png 3x" width="123" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-033-large.png" srcset="images/TugasAplikom3Aulia25030630056-033-large.png 1x, images/TugasAplikom3Aulia25030630056-033-large.png 3x" width="47" height="10" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />8. Selesaikan persamaan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-034-large.png" srcset="images/TugasAplikom3Aulia25030630056-034-large.png 1x, images/TugasAplikom3Aulia25030630056-034-large.png 3x" width="119" height="11" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />9. Selesaikan persamaan kuadrat
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-035-large.png" srcset="images/TugasAplikom3Aulia25030630056-035-large.png 1x, images/TugasAplikom3Aulia25030630056-035-large.png 3x" width="110" height="15" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="comment"><br />10. Selesaikan sistem persamaan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-036-large.png" srcset="images/TugasAplikom3Aulia25030630056-036-large.png 1x, images/TugasAplikom3Aulia25030630056-036-large.png 3x" width="95" height="14" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom3Aulia25030630056-037-large.png" srcset="images/TugasAplikom3Aulia25030630056-037-large.png 1x, images/TugasAplikom3Aulia25030630056-037-large.png 3x" width="92" height="13" alt="TugasAplikom3Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;:: ratsimp((x+4)*(x+5)-(x^2+9*x+20))
+</pre>
+<pre class="output">
+                                  0
+
+</pre>
+<pre class="prompt">&gt;:: expand(6*x+9*x-4*x+12-7)
+</pre>
+<pre class="output">
+                               11 x + 5
+
+</pre>
+<pre class="prompt">&gt;:: expand(5*(3*x-2)-4*(2*x-3))
+</pre>
+<pre class="output">
+                               7 x + 2
+
+</pre>
+<pre class="prompt">&gt;:: expand((3*x+2)*(2*x-5))
+</pre>
+<pre class="output">
+                              2
+                           6 x  - 11 x - 10
+
+</pre>
+<pre class="prompt">&gt;:: factor(x^2-3*x-28)
+</pre>
+<pre class="output">
+                           (x - 7) (x + 4)
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp((x^2-36)/(x+6))
+</pre>
+<pre class="output">
+                                x - 6
+
+</pre>
+<pre class="prompt">&gt;:: ratsimp(4/(x+3)+5/(x+3))
+</pre>
+<pre class="output">
+                                  9
+                                -----
+                                x + 3
+
+</pre>
+<pre class="prompt">&gt;:: subst(x=-3,3*x^2-5*x+4)
+</pre>
+<pre class="output">
+                                  46
+
+</pre>
+<pre class="prompt">&gt;:: solve(7*x-11=3*x+13,x)
+</pre>
+<pre class="output">
+                               [x = 6]
+
+</pre>
+<pre class="prompt">&gt;:: solve(x^2-9*x+18=0,x)
+</pre>
+<pre class="output">
+                            [x = 6, x = 3]
+
+</pre>
+<pre class="prompt">&gt;:: solve([x+y=45, 3*x+5*y=175],[x,y])
+</pre>
+<pre class="output">
+                          [[x = 25, y = 20]]
+
+</pre>
+<h2 class="comment">13. Kesimpulan </h2>
+<p class="comment"><br />Operasi bentuk aljabar merupakan fondasi penting bagi cabang
+matematika lanjutan yang mencakup pengenalan unsur aljabar,
+penggabungan suku sejenis, penjumlahan, pengurangan, perkalian,
+perpangkatan, pembagian polinom, pecahan aljabar, pemfaktoran,
+substitusi, hingga penyelesaian persamaan dan sistem persamaan linear.
+</p>
+<p class="comment">Melalui komputasi simbolik Maxima yang terintegrasi dalam Euler Math
+Toolbox (EMT), berbagai perintah seperti expand, factor, ratsimp,
+divide, coeff, subst, dan solve memungkinkan pengerjaan serta
+verifikasi operasi aljabar secara cepat dan eksak. Meskipun demikian,
+ketelitian dalam memasukkan tanda operasi, tanda kurung, syarat domain
+penyebut tidak nol, serta pemahaman konsep matematis tetap menjadi
+kunci utama agar setiap hasil komputasi dapat ditafsirkan dengan
+tepat.
+</p>
+</body>
+</html>

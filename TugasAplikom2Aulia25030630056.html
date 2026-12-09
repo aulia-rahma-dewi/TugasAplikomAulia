@@ -1,0 +1,492 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>PENGENALAN PENGGUNAAN SOFTWARE EULER MATH TOOLBOX (EMT)</title>
+<style type="text/css">
+body { width : 700px; font-family: arial, sans-serif; font-size: 10pt; margin: 20px; margin-left: auto; margin-right: auto; }
+pre { font-family : "Courier New", monospace; background: #EEE; padding: 10px; margin-left: 15%; }
+pre.output { color: #000; background:none; margin-left: 5%; }
+pre.udf { color : #006; margin-left: 0; }
+pre.prompt { color : #700; margin-left: 0; }
+pre.comment { color : #040; background: none; margin-left: 7%; }
+p.comment { color : #040; margin-left: 5%; margin-right: 5%; }
+p.indentedcomment { color : #040; margin-left: 10%; }
+h1.title { font-family : arial, sans-serif; text-align : right; font-size : 24pt; padding-bottom: 5pt; }
+h1.comment, h1.comment a { font-family : arial, sans-serif; text-align : right; font-size : 16pt; color : #000; }
+h1.comment, h2.comment a { font-family : arial, sans-serif; text-align : right; font-size : 12pt; color : #000; }
+h1.title, h1.comment, h2.comment { border-bottom: 2px solid #e9b06e; }
+ul.comment { font-family : arial, sans-serif; font-size : 10pt; color : #040; margin-left: 10%; margin-right: 10%; padding-left:0; }
+img.euler { }
+p.image { text-align:center; margin-left:50px; }
+a:link { color:#448; font-weight:bolder; text-decoration:none; }
+a:visited { color:#446; font-weight:bolder; text-decoration:none; }
+</style>
+</head>
+
+<body>
+<h1 class="title">PENGENALAN PENGGUNAAN SOFTWARE EULER MATH TOOLBOX (EMT)</h1>
+<p class="comment">Nama: Aulia Rahma Dewi Kusuma Wardani | NIM: 25030630056
+</p>
+<h1 class="comment"><a name="1._Pengertian_EMT">1. Pengertian EMT</a></h1>
+<p class="comment">Euler Math Toolbox (EMT) adalah perangkat lunak komputasi matematika
+sumber terbuka (open-source) yang menggabungkan perhitungan numerik
+cepat dengan pengolahan aljabar simbolik. EMT memadukan dua mesin
+utama:
+<br />- Kernel Numerik Euler: melakukan perhitungan berpresisi ganda (double
+precision), operasi vektor dan matriks, penyelesaian persamaan
+numerik, pemrograman, serta grafik 2D dan 3D.
+<br />- Sistem Aljabar Komputer Maxima: melakukan komputasi simbolik atau
+aljabar eksak dengan mempertahankan variabel sebagai simbol, seperti
+menyederhanakan ekspresi, memfaktorkan, menghitung turunan dan
+integral umum, serta menyelesaikan persamaan secara eksak.
+</p>
+<h1 class="comment"><a name="2._Fungsi_Utama_EMT">2. Fungsi Utama EMT</a></h1>
+<p class="comment">Kalkulator ilmiah lanjut: aritmetika, perpangkatan, akar, logaritma,
+eksponensial, trigonometri, dan bilangan kompleks.
+</p>
+<p class="comment">Pengolahan vektor dan matriks: penjumlahan, pengurangan, perkalian
+skalar dan matriks, transpos, determinan, invers, nilai eigen, serta
+sistem persamaan linear.
+</p>
+<p class="comment">Komputasi simbolik lewat Maxima: ekspansi, pemfaktoran, penyederhanaan
+pecahan/trigonometri, turunan, integral, serta persamaan dan
+pertidaksamaan eksak.
+</p>
+<p class="comment">Visualisasi grafik 2D dan 3D: kurva fungsi satu variabel, grafik
+majemuk, serta permukaan dan kontur tiga dimensi.
+</p>
+<p class="comment">Pemrograman matematika: mendefinisikan fungsi buatan sendiri,
+percabangan, perulangan, dan otomatisasi perhitungan.
+</p>
+<p class="comment">Dokumentasi dalam Notebook (.en): menyatukan komentar, rumus, kode,
+hasil, dan grafik dalam satu berkas yang dapat diekspor ke HTML.
+</p>
+<h1 class="comment"><a name="3._Keunggulan_EMT_Dibandingkan_Perangkat_Lunak_Lain">3. Keunggulan EMT Dibandingkan Perangkat Lunak Lain</a></h1>
+<ul class="comment">
+<li>
+Gratis dan open-source tanpa biaya lisensi.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Menggabungkan komputasi numerik dan simbolik (Maxima) dalam satu
+lingkungan kerja, tidak terpisah.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Memiliki bahasa matriks yang ringkas dan otomatis menerapkan fungsi
+ke seluruh elemen vektor/matriks.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Berbasis Notebook interaktif yang menyatukan komentar, perintah,
+hasil, dan grafik secara runtut dalam satu dokumen.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Ukuran instalasi relatif ringan, berjalan lancar di laptop/komputer
+standar, dilengkapi bantuan F1 serta tutorial, dan bisa diekspor ke
+HTML.
+</li>
+</ul>
+<h1 class="comment"><a name="4._Cara_Menggunakan_EMT">4. Cara Menggunakan EMT</a></h1>
+<ul class="comment">
+<li>
+Lingkungan kerja terdiri atas jendela Notebook (utama), jendela
+grafik, dan jendela bantuan (Help).
+</li>
+</ul>
+<ul class="comment">
+<li>
+Perintah diketik setelah tanda prompt &gt; (umumnya berwarna merah)
+lalu tekan Enter untuk menjalankan.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Hasil muncul di bawah perintah; tanda titik koma (;) di akhir baris
+menyembunyikan tampilan output di layar.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Komentar disunting dengan menekan F5 (gunakan * untuk judul, **
+untuk subjudul, --- untuk pemisah, dan latex: untuk rumus LaTeX jika
+tersedia).
+</li>
+</ul>
+<ul class="comment">
+<li>
+Pintasan keyboard penting: Enter (jalankan perintah), F1 (bantuan),
+F5 (edit komentar), F9/F10 (editor), Ctrl+S (simpan .en), Ctrl+O (buka
+berkas).
+</li>
+</ul>
+<ul class="comment">
+<li>
+Langkah kerja yang baik: pahami tujuan masalah, susun komentar dan
+definisikan variabel terlebih dahulu, jalankan perintah secara
+bertahap, periksa tanda kurung/operator/domain/satuan sudut secara
+kritis, lalu simpan berkala.
+</li>
+</ul>
+<h1 class="comment"><a name="5._Dasar-Dasar_EMT_dan_Contoh_Perintah_Dasar">5. Dasar-Dasar EMT dan Contoh Perintah Dasar</a></h1>
+<h2 class="comment">5.1 Operasi Aritmetika dan Urutan Operasi</h2>
+<p class="comment"><br />EMT menggunakan operator aritmetika standar: + (penjumlahan), -
+(pengurangan), * (perkalian), / (pembagian), dan ^ (perpangkatan).
+Urutan pengerjaan mengikuti aturan prioritas matematika: tanda kurung
+(...) dikerjakan paling awal, diikuti perpangkatan ^,
+perkalian/pembagian (*, /), lalu penjumlahan/pengurangan (+, -). Tanda
+% digunakan untuk memanggil hasil perhitungan terakhir.
+</p>
+<pre class="prompt">&gt;125+375
+</pre>
+<pre class="output">500
+</pre>
+<pre class="prompt">&gt;1500-485
+</pre>
+<pre class="output">1015
+</pre>
+<pre class="prompt">&gt;24*15
+</pre>
+<pre class="output">360
+</pre>
+<pre class="prompt">&gt;144/12
+</pre>
+<pre class="output">12
+</pre>
+<pre class="prompt">&gt;2^5
+</pre>
+<pre class="output">32
+</pre>
+<pre class="prompt">&gt;8+3*4
+</pre>
+<pre class="output">20
+</pre>
+<pre class="prompt">&gt;(8+3)*4
+</pre>
+<pre class="output">44
+</pre>
+<pre class="prompt">&gt;%+50
+</pre>
+<pre class="output">99
+</pre>
+<p class="comment">Pada 8 + 3 * 4, perkalian dikerjakan lebih dahulu sehingga
+menghasilkan 20. Dengan tanda kurung (8 + 3) * 4, penjumlahan
+didahulukan sehingga hasilnya 44. Perintah % + 50 mengambil hasil
+terakhir (44) lalu menambahkannya dengan 99.
+</p>
+<h2 class="comment">5.2 Variabel, Konstanta, dan Penulisan Ekspresi</h2>
+<p class="comment"><br />Variabel digunakan untuk menyimpan nilai agar dapat dipakai ulang
+dalam berbagai rumus. Pemberian nilai variabel dilakukan menggunakan
+operator := atau =. Penulisan variabel bersifat case-sensitive
+(membedakan huruf kapital dan huruf kecil). EMT juga menyediakan
+konstanta bawaan seperti pi dan E atau e. Dalam penulisan ekspresi
+aljabar, tanda perkalia (*) harus ditulis secara eksplisit (misalnya
+5*x, bukan 5x).
+</p>
+<pre class="prompt">&gt; panjang := 15
+</pre>
+<pre class="output">15
+</pre>
+<pre class="prompt">&gt;lebar := 10
+</pre>
+<pre class="output">10
+</pre>
+<pre class="prompt">&gt;luas := panjang * lebar
+</pre>
+<pre class="output">150
+</pre>
+<pre class="prompt">&gt;keliling := 2 * (panjang + lebar)
+</pre>
+<pre class="output">50
+</pre>
+<pre class="prompt">&gt;x := 3
+</pre>
+<pre class="output">3
+</pre>
+<pre class="prompt">&gt;3*x^2 - 4*x + 5
+</pre>
+<pre class="output">20
+</pre>
+<p class="comment">Variabel panjang dan lebar menyimpan ukuran persegi panjang sehingga
+luas dan keliling dapat dihitung secara otomatis. Jika nilai panjang
+diubah, ekspresi luas cukup dijalankan ulang tanpa mengetik rumus dari
+awal.
+</p>
+<h2 class="comment">5.3 Fungsi Matematika Bawaan</h2>
+<p class="comment"><br />EMT menyediakan berbagai fungsi matematika siap pakai, antara lain:
+<br />- sqrt(x): akar kuadrat dari (x).
+<br />- abs(x): nilai mutlak |x|.
+<br />- exp(x): fungsi eksponensial e^x
+<br />- log(x): logaritma natural ln(x) (basis e).
+<br />- log10(x): logaritma umum log10(x) (basis 10).
+<br />- round(x), floor(x), ceil(x): pembulatan ke bilangan bulat terdekat,
+pembulatan ke bawah, dan pembulatan ke atas.
+</p>
+<pre class="prompt">&gt;sqrt(625)
+</pre>
+<pre class="output">25
+</pre>
+<pre class="prompt">&gt;abs(-15)
+</pre>
+<pre class="output">15
+</pre>
+<pre class="prompt">&gt;exp(2)
+</pre>
+<pre class="output">7.38905609893
+</pre>
+<pre class="prompt">&gt;log(E^2)
+</pre>
+<pre class="output">2
+</pre>
+<pre class="prompt">&gt;log10(1000)
+</pre>
+<pre class="output">3
+</pre>
+<pre class="prompt">&gt;round(3.746)
+</pre>
+<pre class="output">4
+</pre>
+<pre class="prompt">&gt;floor(3.746)
+</pre>
+<pre class="output">3
+</pre>
+<pre class="prompt">&gt;ceil(3.146)
+</pre>
+<pre class="output">4
+</pre>
+<p class="comment">Pengguna perlu memperhatikan domain setiap fungsi, misalnya sqrt(x)
+pada bilangan real hanya terdefinisi untuk x lebih dari sama dengan 0
+dan log(x) hanya terdefinisi untuk x lebih besar dari 0. 
+</p>
+<h2 class="comment">5.4 Fungsi Trigonometri dan Satuan Sudut</h2>
+<p class="comment"><br />Fungsi dasar trigonometri dalam EMT meliputi sin(x), cos(x), dan
+tan(x). Secara bawaan, EMT menggunakan satuan radian untuk masukan
+fungsi trigonometri. Jika sudut diketahui dalam derajat, konversi
+dapat dilakukan dengan mengalikan pi/180 atau menggunakan fungsi
+rad(derajat).
+</p>
+<pre class="prompt">&gt;sin(pi/2)
+</pre>
+<pre class="output">1
+</pre>
+<pre class="prompt">&gt;cos(pi)
+</pre>
+<pre class="output">-1
+</pre>
+<pre class="prompt">&gt;tan(pi/4)
+</pre>
+<pre class="output">1
+</pre>
+<pre class="prompt">&gt;sin(rad(30))
+</pre>
+<pre class="output">0.5
+</pre>
+<pre class="prompt">&gt;cos(rad(60))
+</pre>
+<pre class="output">0.5
+</pre>
+<pre class="prompt">&gt;tan(rad(45))
+</pre>
+<pre class="output">1
+</pre>
+<h2 class="comment">5.5 Bilangan Kompleks</h2>
+<p class="comment"><br />Selain bilangan real, EMT mendukung operasi bilangan kompleks
+berbentuk a+bi, dengan i menyatakan suatu imajiner ( akar negatif 1)
+yang ditulis sebagai 1i atau i. Fungsi dasar bilangan kompleks
+meliputi re(z) ( bagian real), im(z) (bagian imajiner), abs(z)
+(modulus), dan conj(z) (konjugat).
+</p>
+<pre class="prompt">&gt;z1 := 3 + 4i
+</pre>
+<pre class="output">3+4i
+</pre>
+<pre class="prompt">&gt;z2 := 1 - 2i
+</pre>
+<pre class="output">1-2i
+</pre>
+<pre class="prompt">&gt;z1 + z2
+</pre>
+<pre class="output">4+2i
+</pre>
+<pre class="prompt">&gt;z1 * z2
+</pre>
+<pre class="output">11-2i
+</pre>
+<pre class="prompt">&gt;re(z1)
+</pre>
+<pre class="output">3
+</pre>
+<pre class="prompt">&gt;im(z2)
+</pre>
+<pre class="output">-2
+</pre>
+<pre class="prompt">&gt;abs(z1)
+</pre>
+<pre class="output">5
+</pre>
+<h2 class="comment">5.6 Vektor dan Barisan Bilangan</h2>
+<p class="comment"><br />Vektor di EMT ditulis di dalam tanda kurung siku [...] dengan elemen
+dipisahkan oleh tanda koma ,. Barisan bilangan berjarak sama dapat
+dibuat cepat menggunakan operator titik dua awal:akhir atau
+awal:langkah:akhir. Operasi +, -, *, / pada vektor berlaku elemen demi
+elemen.
+</p>
+<pre class="prompt">&gt;v := [1, 2, 3]
+</pre>
+<pre class="output">[1,  2,  3]
+</pre>
+<pre class="prompt">&gt;w := [4, 5, 6]
+</pre>
+<pre class="output">[4,  5,  6]
+</pre>
+<pre class="prompt">&gt;v + w
+</pre>
+<pre class="output">[5,  7,  9]
+</pre>
+<pre class="prompt">&gt;3 * v
+</pre>
+<pre class="output">[3,  6,  9]
+</pre>
+<pre class="prompt">&gt;1:5
+</pre>
+<pre class="output">[1,  2,  3,  4,  5]
+</pre>
+<pre class="prompt">&gt;0:0.5:2
+</pre>
+<pre class="output">[0,  0.5,  1,  1.5,  2]
+</pre>
+<pre class="prompt">&gt;v[2]
+</pre>
+<pre class="output">2
+</pre>
+<p class="comment">Indeks elemen vektor di EMT dimulai dari 1, sehingga v[2] mengambil
+elemen kedua dari vektor v, yaitu 2.
+</p>
+<h2 class="comment">5.7 Matriks dan Operasi Matriks</h2>
+<p class="comment"><br />Matriks ditulis di dalam tanda kurung siku [...] dengan pemisah
+antar-kolom berupa koma (,) dan pemisah antar-baris berupa titik
+koma(;). Hal penting yang membedakan operator di EMT adalah:
+<br />- A*B adalah perkalian elemen per elemen
+<br />- A.B adalah perkalian matriks sesuai aturan aljabar linear
+<br />- A' menghasilkan transpose matriks
+<br />- det(A) menghitung determinan matriks persegi
+</p>
+<pre class="prompt">&gt;A := [1, 2; 3, 4]
+</pre>
+<pre class="output">            1             2 
+            3             4 
+</pre>
+<pre class="prompt">&gt;B := [5, 6; 7, 8]
+</pre>
+<pre class="output">            5             6 
+            7             8 
+</pre>
+<pre class="prompt">&gt;A.B
+</pre>
+<pre class="output">           19            22 
+           43            50 
+</pre>
+<pre class="prompt">&gt;A*B
+</pre>
+<pre class="output">            5            12 
+           21            32 
+</pre>
+<pre class="prompt">&gt;A'
+</pre>
+<pre class="output">            1             3 
+            2             4 
+</pre>
+<pre class="prompt">&gt;det(A)
+</pre>
+<pre class="output">-2
+</pre>
+<h2 class="comment">5.8 Fungsi Buatan Pengguna </h2>
+<p class="comment"><br />Pengguna dapat membuat fungsi matematika sendiri menggunakan kata
+kunci function diikuti nama fungsi dan operator :=.
+</p>
+<pre class="prompt">&gt;function f(x) := x^2 - 4*x + 3
+&gt;f(7)
+</pre>
+<pre class="output">24
+</pre>
+<pre class="prompt">&gt;f([1, 2, 3, 4])
+</pre>
+<pre class="output">[0,  -1,  0,  3]
+</pre>
+<p class="comment">setelah fungsi didefinisikan, fungs tersebut dapat dievalusai untuk
+satu titik seperti f(7) maupun sekaligus untuk sekumpulan vektor.
+</p>
+<h2 class="comment">5.9 Pengenalan Komputasi Simbolik Dengan maksima</h2>
+<p class="comment"><br />Untuk melakukan manipulasi aljabar eksak (seperti pemfaktoran,
+ekspansi, turunan, dan integral simbolik), EMT memanggil sistem Maxima
+menggunakan awalan &amp; atau ::.   
+</p>
+<pre class="prompt">&gt;&amp;factor(x^2 - 5*x + 6)
+</pre>
+<pre class="output">
+                           (x - 3) (x - 2)
+
+</pre>
+<pre class="prompt">&gt;&amp;expand((x + 2)^3)
+</pre>
+<pre class="output">
+                          3      2
+                         x  + 6 x  + 12 x + 8
+
+</pre>
+<pre class="prompt">&gt;&amp;diff(x^4 + 3*x^2 - 2*x, x)
+</pre>
+<pre class="output">
+                               3
+                            4 x  + 6 x - 2
+
+</pre>
+<pre class="prompt">&gt;&amp;integrate(3*x^2 + 2, x)
+</pre>
+<pre class="output">
+                                3
+                               x  + 2 x
+
+</pre>
+<pre class="prompt">&gt;&amp;solve(x^2 - 9 = 0, x)
+</pre>
+<pre class="output">
+                           [x = - 3, x = 3]
+
+</pre>
+<p class="comment">Perintah &amp;diff menghasilkan fungsi turunan dalam variabel x, sedangkan
+&amp;integrate menghasilkan antiturunan (integral tak tentu) tanpa
+konstanta integrasi C.
+</p>
+<h2 class="comment">5.10 Pengenalan Grafik 2D dan 3D Sederhana</h2>
+<p class="comment"><br />EMT menyediakan perintah plot2d untuk menggambar kurva fungsi dua
+dimensi dan plot3d untuk menggambar permukaan tiga dimensi.
+</p>
+<pre class="prompt">&gt;plot2d("x^2 - 4", -3, 3)
+&gt;plot2d(["sin(x)", "cos(x)"], 0, 2*pi)
+&gt;plot3d("x^2 + y^2", -2, 2, -2, 2)
+</pre>
+<h1 class="comment"><a name="6._Kesimpulan">6. Kesimpulan</a></h1>
+<p class="comment">Euler Math Toolbox (EMT) adalah perangkat lunak komputasi matematika
+terpadu yang menggabungkan kemampuan perhitungan numerik cepat dari
+kernel Euler dan pengolahan aljabar simbolik dari Maxima dalam
+antarmuka berbasis Notebook. EMT berfungsi membantu penyelesaian
+berbagai persoalan matematika—mulai dari aritmetika, fungsi,
+trigonometri, bilangan kompleks, aljabar linear (vektor dan matriks),
+kalkulus simbolik, hingga visualisasi grafik 2D dan 3D. 
+<br />Keunggulan utama EMT terletak pada sifatnya yang gratis dan
+open-source, ringan, memadukan numerik dan simbolik secara langsung,
+serta memiliki format Notebook yang mendokumentasikan perintah,
+keluaran, komentar, dan grafik secara terstruktur. Meskipun demikian,
+ketepatan hasil komputasi tetap bergantung pada ketelitian pengguna
+dalam menuliskan sintaks, tanda kurung, satuan sudut, serta pemahaman
+konsep matematika untuk menafsirkan setiap hasil yang diperoleh.
+</p>
+</body>
+</html>

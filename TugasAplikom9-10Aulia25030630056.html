@@ -1,0 +1,921 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>KOMPUTASI KALKULUS DENGAN MENGGUNAKAN SOFTWARE EMT</title>
+<style type="text/css">
+body { width : 700px; font-family: arial, sans-serif; font-size: 10pt; margin: 20px; margin-left: auto; margin-right: auto; }
+pre { font-family : "Courier New", monospace; background: #EEE; padding: 10px; margin-left: 15%; }
+pre.output { color: #000; background:none; margin-left: 5%; }
+pre.udf { color : #006; margin-left: 0; }
+pre.prompt { color : #700; margin-left: 0; }
+pre.comment { color : #040; background: none; margin-left: 7%; }
+p.comment { color : #040; margin-left: 5%; margin-right: 5%; }
+p.indentedcomment { color : #040; margin-left: 10%; }
+h1.title { font-family : arial, sans-serif; text-align : right; font-size : 24pt; padding-bottom: 5pt; }
+h1.comment, h1.comment a { font-family : arial, sans-serif; text-align : right; font-size : 16pt; color : #000; }
+h1.comment, h2.comment a { font-family : arial, sans-serif; text-align : right; font-size : 12pt; color : #000; }
+h1.title, h1.comment, h2.comment { border-bottom: 2px solid #e9b06e; }
+ul.comment { font-family : arial, sans-serif; font-size : 10pt; color : #040; margin-left: 10%; margin-right: 10%; padding-left:0; }
+img.euler { }
+p.image { text-align:center; margin-left:50px; }
+a:link { color:#448; font-weight:bolder; text-decoration:none; }
+a:visited { color:#446; font-weight:bolder; text-decoration:none; }
+</style>
+</head>
+
+<body>
+<h1 class="title">KOMPUTASI KALKULUS DENGAN MENGGUNAKAN SOFTWARE EMT</h1>
+<p class="comment"><br />NIM: 25030630056
+</p>
+<h2 class="comment">Pendahuluan</h2>
+<p class="comment"><br />Dalam mempelajari kalkulus diferensial dan integral, perhitungan
+aljabar simbolik maupun aproksimasi numerik sering kali melibatkan
+ekspresi yang panjang dan rumit. Euler Math Toolbox (EMT) menyediakan
+lingkungan terpadu untuk melakukan komputasi kalkulus secara simbolik
+(melalui integrasi sistem aljabar komputer Maxima dengan awalan tanda
+&amp;) maupun secara numerik (melalui fungsi-fungsi inti Euler).
+</p>
+<p class="comment">Dengan memadukan komputasi simbolik dan numerik, kita dapat melakukan
+manipulasi aljabar pada fungsi, menghitung limit (dua arah maupun satu
+arah), menurunkan turunan fungsi langsung dari definisi limitnya
+maupun dengan aturan diferensiasi, menghitung integral tak tentu dan
+integral tentu, hingga menyelesaikan aplikasi integral tentu seperti
+menghitung luas daerah di bawah/antara kurva serta volume benda putar
+beserta visualisasi grafiknya.
+</p>
+<h2 class="comment">1. Manipulasi Fungsi (Simbolik dan Numerik)</h2>
+<p class="comment"><br />Sebelum masuk ke operasi limit, turunan, dan integral, suatu fungsi
+matematika perlu didefinisikan, disederhanakan, difaktorkan,
+diuraikan, atau disubstitusikan nilainya dengan tepat. Di EMT,
+manipulasi ekspresi simbolik dilakukan dengan awalan tanda &amp;
+(memanggil Maxima) atau mendefinisikan fungsi simbolik menggunakan
+tanda &amp;=.
+</p>
+<p class="comment">Panduan Sintaks &amp; Variasi:
+<br />- mendefinisikan fungsi numerik biasa di EMT: gunakan function f(x) :=
+ekspresi (pakai operator titik .^, .*, ./ bila akan dipakai pada
+vektor/grafik).
+</p>
+<ul class="comment">
+<li>
+mendefinisikan fungsi simbolik Maxima: gunakan f(x) &amp;= ekspresi
+sehingga f(x) dapat dimanipulasi secara aljabar.
+</li>
+</ul>
+<ul class="comment">
+<li>
+menyederhanakan ekspresi aljabar / rasional: gunakan
+&amp;ratsimp(ekspresi) atau &amp;fullratsimp(ekspresi).
+</li>
+</ul>
+<ul class="comment">
+<li>
+menjabarkan perkalian / perpangkatan polinomial: gunakan
+&amp;expand(ekspresi).
+</li>
+</ul>
+<ul class="comment">
+<li>
+memfaktorkan polinomial: gunakan &amp;factor(ekspresi).
+</li>
+</ul>
+<ul class="comment">
+<li>
+menyederhanakan bentuk trigonometri: gunakan &amp;trigsimp(ekspresi)
+atau menjabarkan sudut majemuk dengan &amp;trigexpand(ekspresi).
+</li>
+</ul>
+<ul class="comment">
+<li>
+mensubstitusikan nilai atau ekspresi tertentu: gunakan &amp;subst(nilai,
+variabel, ekspresi) atau mengevaluasi fungsi simbolik langsung
+f(nilai).
+</li>
+</ul>
+<pre class="prompt">&gt;function f1(x) &amp;= (x^2 - 9)/(x^2 - 5*x + 6)
+</pre>
+<pre class="output">
+                                 2
+                                x  - 9
+                             ------------
+                              2
+                             x  - 5 x + 6
+
+</pre>
+<pre class="prompt">&gt;&amp;expand((x + 2)^3)
+</pre>
+<pre class="output">
+                          3      2
+                         x  + 6 x  + 12 x + 8
+
+</pre>
+<pre class="prompt">&gt;&amp;factor(x^3 - 8)
+</pre>
+<pre class="output">
+                                  2
+                        (x - 2) (x  + 2 x + 4)
+
+</pre>
+<pre class="prompt">&gt;&amp;ratsimp(f(x))
+</pre>
+<pre class="output">
+                                 f(x)
+
+</pre>
+<pre class="prompt">&gt;&amp;trigsimp(sin(x)^2 + cos(x)^2 + tan(x)^2)
+</pre>
+<pre class="output">
+                                  1
+                               -------
+                                  2
+                               cos (x)
+
+</pre>
+<pre class="prompt">&gt;&amp;subst(4, x, ratsimp(f(x)))
+</pre>
+<pre class="output">
+                                 f(4)
+
+</pre>
+<ul class="comment">
+<li>
+expand((x + 2)^3) menjabarkan kubik binomial menjadi
+  x^3 + 6x^2 + 12x + 8.
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-001-large.png" srcset="images/TugasAplikom9Aulia25030630056-001-large.png 1x, images/TugasAplikom9Aulia25030630056-001-large.png 3x" width="127" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+factor(x^3 - 8) memfaktorkan selisih dua kubik menjadi
+  (x - 2)(x^2 + 2x + 4).
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-002-large.png" srcset="images/TugasAplikom9Aulia25030630056-002-large.png 1x, images/TugasAplikom9Aulia25030630056-002-large.png 3x" width="136" height="17" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+ratsimp((x^2 - 9)/(x^2 - 5*x + 6)) menyederhanakan pecahan aljabar
+dengan mencoret faktor persekutuan (x - 3) menjadi
+  \frac{x + 3}{x - 2}.
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-003-large.png" srcset="images/TugasAplikom9Aulia25030630056-003-large.png 1x, images/TugasAplikom9Aulia25030630056-003-large.png 3x" width="39" height="31" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+trigsimp(sin(x)^2 + cos(x)^2 + tan(x)^2) menggunakan identitas
+Pythagoras trigonometri untuk menyederhanakan ekspresi menjadi
+  \frac{1}{\cos^2 x} .
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-004-large.png" srcset="images/TugasAplikom9Aulia25030630056-004-large.png 1x, images/TugasAplikom9Aulia25030630056-004-large.png 3x" width="42" height="31" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<h2 class="comment">2. Jenis-Jenis Fungsi, Komposisi Fungsi, dan Grafiknya</h2>
+<p class="comment"><br />Selain definisi fungsi numerik (:=) dan simbolik (&amp;=), di EMT juga
+dikenal &amp;&amp;= (fungsi simbolik murni) serta evaluasi berbagai keluarga
+fungsi seperti polinomial/aljabar, trigonometri (sin, cos, tan),
+eksponensial (exp, konstanta E atau %e), logaritma natural (log),
+serta komposisi fungsi f(g(x)) dan g(f(x)).
+<br />Panduan Sintaks &amp; Variasi:
+<br />- 
+<br />mengevaluasi fungsi pada beberapa nilai sekaligus: tulis f(a), f(b),
+f(c) atau masukkan vektor nilai.
+</p>
+<ul class="comment">
+<li>
+menyusun komposisi fungsi: definisikan function p(x) := ... dan
+function q(x) := ..., lalu panggil p(q(x)) dan q(p(x)) (atau
+definisikan langsung pq(x) &amp;= p(q(x))).
+</li>
+</ul>
+<ul class="comment">
+<li>
+menggambar grafik fungsi 2D: gunakan plot2d("ekspresi", batas_bawah,
+batas_atas):.
+</li>
+</ul>
+<pre class="prompt">&gt;function p(x) := x^2 - 2*x + 4
+&gt;function q(x) := 2*x - 1
+&gt;p(1), p(2), p(3)
+</pre>
+<pre class="output">3
+4
+7
+</pre>
+<pre class="prompt">&gt;p(q(3)), q(p(3))
+</pre>
+<pre class="output">19
+13
+</pre>
+<pre class="prompt">&gt;plot2d("sin(x) - cos(x)", -2*pi, 2*pi):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-005.png" width="448" height="448" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot2d("exp(-0.5*x)", -2, 4):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-006.png" width="448" height="448" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;log(1), log(E), log(E^3)
+</pre>
+<pre class="output">0
+1
+3
+</pre>
+<pre class="prompt">&gt;plot2d("log(x)", 0.1, 6):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-007.png" width="448" height="448" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Fungsi aljabar &amp; komposisi: Untuk
+  p(x) = x^2 - 2x + 4
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-008-large.png" srcset="images/TugasAplikom9Aulia25030630056-008-large.png 1x, images/TugasAplikom9Aulia25030630056-008-large.png 3x" width="124" height="17" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />dan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-009-large.png" srcset="images/TugasAplikom9Aulia25030630056-009-large.png 1x, images/TugasAplikom9Aulia25030630056-009-large.png 3x" width="93" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />komposisi p(q(3)) mengevaluasi q(3) = 5 lalu menghitung p(5) = 19,
+sedangkan q(p(3)) menghitung p(3) = 7 lalu q(7) = 13.
+<br />- Fungsi trigonometri, eksponensial, dan logaritma: Grafik
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-010-large.png" srcset="images/TugasAplikom9Aulia25030630056-010-large.png 1x, images/TugasAplikom9Aulia25030630056-010-large.png 3x" width="96" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />memperlihatkan gelombang periodik berosilasi;
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-011-large.png" srcset="images/TugasAplikom9Aulia25030630056-011-large.png 1x, images/TugasAplikom9Aulia25030630056-011-large.png 3x" width="73" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />meluruh eksponensial saat x membesar; dan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-012-large.png" srcset="images/TugasAplikom9Aulia25030630056-012-large.png 1x, images/TugasAplikom9Aulia25030630056-012-large.png 3x" width="38" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />terdefinisi untuk x &gt; 0 dengan nilai
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-013-large.png" srcset="images/TugasAplikom9Aulia25030630056-013-large.png 1x, images/TugasAplikom9Aulia25030630056-013-large.png 3x" width="66" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />dan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-014-large.png" srcset="images/TugasAplikom9Aulia25030630056-014-large.png 1x, images/TugasAplikom9Aulia25030630056-014-large.png 3x" width="74" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<h2 class="comment">3. Limit Fungsi</h2>
+<p class="comment"><br />Perhitungan limit secara simbolik di EMT dilakukan menggunakan
+perintah Maxima &amp;limit(ekspresi, variabel, titik_tuju). EMT juga mampu
+menghitung limit satu arah (limit kiri dan limit kanan) serta limit di
+tak hingga (inf dan minf).
+<br />Panduan Sintaks &amp; Variasi:
+<br />- menghitung limit dua arah
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-015-large.png" srcset="images/TugasAplikom9Aulia25030630056-015-large.png 1x, images/TugasAplikom9Aulia25030630056-015-large.png 3x" width="55" height="20" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />: gunakan &amp;limit(f(x), x, a).
+<br />- menghitung limit kanan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-016-large.png" srcset="images/TugasAplikom9Aulia25030630056-016-large.png 1x, images/TugasAplikom9Aulia25030630056-016-large.png 3x" width="63" height="22" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />: tambahkan argumen keempat plus -&gt; &amp;limit(f(x), x, a, plus).
+<br />- menghitung limit kiri
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-017-large.png" srcset="images/TugasAplikom9Aulia25030630056-017-large.png 1x, images/TugasAplikom9Aulia25030630056-017-large.png 3x" width="64" height="22" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />: tambahkan argumen keempat minus -&gt; &amp;limit(f(x), x, a, minus).
+<br />- menghitung limit menuju tak hingga
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-018-large.png" srcset="images/TugasAplikom9Aulia25030630056-018-large.png 1x, images/TugasAplikom9Aulia25030630056-018-large.png 3x" width="60" height="20" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />atau
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-019-large.png" srcset="images/TugasAplikom9Aulia25030630056-019-large.png 1x, images/TugasAplikom9Aulia25030630056-019-large.png 3x" width="70" height="21" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />: gunakan inf untuk
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-020-large.png" srcset="images/TugasAplikom9Aulia25030630056-020-large.png 1x, images/TugasAplikom9Aulia25030630056-020-large.png 3x" width="25" height="10" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />dan minf untuk
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-021-large.png" srcset="images/TugasAplikom9Aulia25030630056-021-large.png 1x, images/TugasAplikom9Aulia25030630056-021-large.png 3x" width="29" height="9" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />misalnya &amp;limit(f(x), x, inf).
+</p>
+<pre class="prompt">&gt;&amp;limit((x^2 - 9)/(x - 3), x, 3)
+</pre>
+<pre class="output">
+                                  6
+
+</pre>
+<pre class="prompt">&gt;&amp;limit(sin(5*x)/(2*x), x, 0)
+</pre>
+<pre class="output">
+                                  5
+                                  -
+                                  2
+
+</pre>
+<pre class="prompt">&gt;&amp;limit((4*x^2 + 3*x - 1)/(2*x^2 - 5), x, inf)
+</pre>
+<pre class="output">
+                                  2
+
+</pre>
+<pre class="prompt">&gt;&amp;limit(1/(x - 2), x, 2, plus)
+</pre>
+<pre class="output">
+                                 inf
+
+</pre>
+<pre class="prompt">&gt;&amp;limit(1/(x - 2), x, 2, minus)
+</pre>
+<pre class="output">
+                                 minf
+
+</pre>
+<ul class="comment">
+<li>
+Limit bentuk tak tentu
+  \frac{0}{0}
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-022-large.png" srcset="images/TugasAplikom9Aulia25030630056-022-large.png 1x, images/TugasAplikom9Aulia25030630056-022-large.png 3x" width="7" height="31" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />: Pada
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-023-large.png" srcset="images/TugasAplikom9Aulia25030630056-023-large.png 1x, images/TugasAplikom9Aulia25030630056-023-large.png 3x" width="74" height="33" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />pemfaktoran menghilangkan pembuat nol sehingga menghasilkan nilai
+eksak 6.
+<br />- Limit trigonometri dasar: Pada
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-024-large.png" srcset="images/TugasAplikom9Aulia25030630056-024-large.png 1x, images/TugasAplikom9Aulia25030630056-024-large.png 3x" width="79" height="32" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />hasilnya adalah
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-025-large.png" srcset="images/TugasAplikom9Aulia25030630056-025-large.png 1x, images/TugasAplikom9Aulia25030630056-025-large.png 3x" width="12" height="31" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Limit tak hingga: Pada
+  \lim_{x \to \infty} \frac{4x^2 + 3x - 1}{2x^2 - 5},
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-026-large.png" srcset="images/TugasAplikom9Aulia25030630056-026-large.png 1x, images/TugasAplikom9Aulia25030630056-026-large.png 3x" width="122" height="33" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />perbandingan koefisien pangkat tertinggi menghasilkan 2.
+<br />- Limit satu arah pada fungsi rasional: Pada
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-027-large.png" srcset="images/TugasAplikom9Aulia25030630056-027-large.png 1x, images/TugasAplikom9Aulia25030630056-027-large.png 3x" width="90" height="31" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />limit kanan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-028-large.png" srcset="images/TugasAplikom9Aulia25030630056-028-large.png 1x, images/TugasAplikom9Aulia25030630056-028-large.png 3x" width="59" height="16" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />menghasilkan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-029-large.png" srcset="images/TugasAplikom9Aulia25030630056-029-large.png 1x, images/TugasAplikom9Aulia25030630056-029-large.png 3x" width="64" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />sedangkan limit kiri
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-030-large.png" srcset="images/TugasAplikom9Aulia25030630056-030-large.png 1x, images/TugasAplikom9Aulia25030630056-030-large.png 3x" width="59" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />menghasilkan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-031-large.png" srcset="images/TugasAplikom9Aulia25030630056-031-large.png 1x, images/TugasAplikom9Aulia25030630056-031-large.png 3x" width="77" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />menandakan adanya asimtot tegak di x = 2.
+</p>
+<h2 class="comment">4. Turunan Fungsi Menggunakan Definisi Limit dan Aturan</h2>
+<p class="comment">Diferensiasi
+<br />Secara matematis, turunan pertama suatu fungsi f(x) didefinisikan
+melalui limit hasil bagi beda (difference quotient):
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-032-large.png" srcset="images/TugasAplikom9Aulia25030630056-032-large.png 1x, images/TugasAplikom9Aulia25030630056-032-large.png 3x" width="186" height="32" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />Di EMT, kita dapat membuktikan rumus turunan langsung dari definisi
+limit tersebut menggunakan kombinasi fungsi simbolik dan &amp;limit(...,
+h, 0), lalu membandingkannya dengan perintah diferensiasi langsung
+&amp;diff
+<br />(ekspresi, variabel).
+<br />Panduan Sintaks &amp; Variasi:
+<br />- menghitung turunan langsung dari definisi limit: definisikan f(x) &amp;=
+..., susun hasil bagi beda (f(x + h) - f(x))/h, lalu ambil &amp;limit((f(x
++ h) - f(x))/h, h, 0).
+<br />- mengecek hasil turunan memakai aturan diferensiasi langsung: gunakan
+&amp;diff(f(x), x).
+<br />- menghitung turunan tingkat tinggi (turunan ke-n): gunakan
+&amp;diff(f(x), x, n) (misalnya n = 2 untuk turunan kedua f''(x).
+<br />- menghitung nilai turunan di titik tertentu x = a: gunakan &amp;subst(a,
+x, diff(f(x), x)) atau turunan numerik dif(f, a).
+</p>
+<pre class="prompt">&gt;function f(x) &amp;= x^3 - 4*x
+</pre>
+<pre class="output">
+                                3
+                               x  - 4 x
+
+</pre>
+<pre class="prompt">&gt;dq &amp;= ratsimp((f(x + h) - f(x))/h)
+</pre>
+<pre class="output">
+                           2            2
+                        3 x  + 3 h x + h  - 4
+
+</pre>
+<pre class="prompt">&gt;&amp;limit(dq, h, 0)
+</pre>
+<pre class="output">
+                                  2
+                               3 x  - 4
+
+</pre>
+<pre class="prompt">&gt;&amp;diff(f(x), x)
+</pre>
+<pre class="output">
+                                  2
+                               3 x  - 4
+
+</pre>
+<pre class="prompt">&gt;&amp;diff(f(x), x, 2)
+</pre>
+<pre class="output">
+                                 6 x
+
+</pre>
+<pre class="prompt">&gt;function g(x) &amp;= sqrt(2*x + 1)
+</pre>
+<pre class="output">
+                            sqrt(2 x + 1)
+
+</pre>
+<pre class="prompt">&gt;&amp;limit((g(x + h) - g(x))/h, h, 0)
+</pre>
+<pre class="output">
+                                  1
+                            -------------
+                            sqrt(2 x + 1)
+
+</pre>
+<ul class="comment">
+<li>
+Untuk
+  f(x) = x^3 - 4x,
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-033-large.png" srcset="images/TugasAplikom9Aulia25030630056-033-large.png 1x, images/TugasAplikom9Aulia25030630056-033-large.png 3x" width="102" height="17" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />ekspresi hasil bagi beda
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-034-large.png" srcset="images/TugasAplikom9Aulia25030630056-034-large.png 1x, images/TugasAplikom9Aulia25030630056-034-large.png 3x" width="220" height="33" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />setelah disederhanakan menjadi
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-035-large.png" srcset="images/TugasAplikom9Aulia25030630056-035-large.png 1x, images/TugasAplikom9Aulia25030630056-035-large.png 3x" width="129" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />Saat h-&gt;0, limitnya tepat menghasilkan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-036-large.png" srcset="images/TugasAplikom9Aulia25030630056-036-large.png 1x, images/TugasAplikom9Aulia25030630056-036-large.png 3x" width="52" height="16" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />yang identik dengan keluaran &amp;diff(f(x), x).
+<br />- Untuk
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-037-large.png" srcset="images/TugasAplikom9Aulia25030630056-037-large.png 1x, images/TugasAplikom9Aulia25030630056-037-large.png 3x" width="106" height="17" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />definisi limit
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-038-large.png" srcset="images/TugasAplikom9Aulia25030630056-038-large.png 1x, images/TugasAplikom9Aulia25030630056-038-large.png 3x" width="198" height="35" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />merasionalkan pembilang secara otomatis dan menghasilkan
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-039-large.png" srcset="images/TugasAplikom9Aulia25030630056-039-large.png 1x, images/TugasAplikom9Aulia25030630056-039-large.png 3x" width="59" height="34" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Turunan kedua f''(x) diperoleh melalui &amp;diff(f(x), x, 2) yang
+menghasilkan 6x.
+</li>
+</ul>
+<h2 class="comment">5. Integral Tak Tentu dan Integral Tentu</h2>
+<p class="comment"><br />EMT mendukung perhitungan integral tak tentu (antiturunan) maupun
+integral tentu secara simbolik melalui Maxima menggunakan perintah
+&amp;integrate(...), serta integrasi numerik menggunakan fungsi
+integrate(...) (tanpa awalan &amp;).
+<br />Panduan Sintaks &amp; Variasi:
+<br />- menghitung integral tak tentu 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-040-large.png" srcset="images/TugasAplikom9Aulia25030630056-040-large.png 1x, images/TugasAplikom9Aulia25030630056-040-large.png 3x" width="65" height="33" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />: gunakan &amp;integrate(ekspresi, x) (catatan: Maxima tidak menuliskan
+konstanta integrasi +C secara eksplisit, sehingga perlu ditambahkan
+secara matematis saat menuliskan hasil akhir).
+<br />- menghitung integral tentu 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-041-large.png" srcset="images/TugasAplikom9Aulia25030630056-041-large.png 1x, images/TugasAplikom9Aulia25030630056-041-large.png 3x" width="71" height="37" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />secara simbolik: gunakan &amp;integrate(ekspresi, x, a, b).
+<br />- menghitung integral tentu secara numerik (aproksimasi presisi
+tinggi): gunakan integrate("ekspresi", a, b) atau
+integrate("nama_fungsi", a, b) (tanpa tanda &amp;).
+</p>
+<pre class="prompt">&gt;&amp;kill(x, df, f)
+</pre>
+<pre class="output">
+                                 done
+
+</pre>
+<pre class="prompt">&gt;&amp;integrate(3*x^2 - 4*x + 5, x)
+</pre>
+<pre class="output">
+                            3      2
+                           x  - 2 x  + 5 x
+
+</pre>
+<pre class="prompt">&gt;&amp;integrate(sin(2*x), x)
+</pre>
+<pre class="output">
+                                cos(2 x)
+                              - --------
+                                   2
+
+</pre>
+<pre class="prompt">&gt;&amp;integrate(x^2 + 1, x, 0, 2)
+</pre>
+<pre class="output">
+                                  14
+                                  --
+                                  3
+
+</pre>
+<pre class="prompt">&gt;integrate("exp(-x^2)", 0, 1)
+</pre>
+<pre class="output">0.746824132812
+</pre>
+<ul class="comment">
+<li>
+Integral tak tentu polinomial: 
+  \int (3x^2 - 4x + 5)\,dx = x^3 - 2x^2 + 5x + C.
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-042-large.png" srcset="images/TugasAplikom9Aulia25030630056-042-large.png 1x, images/TugasAplikom9Aulia25030630056-042-large.png 3x" width="273" height="33" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Integral tak tentu trigonometri: 
+  \int \sin(2x)\,dx = -\frac{1}{2}\cos(2x) + C.
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-043-large.png" srcset="images/TugasAplikom9Aulia25030630056-043-large.png 1x, images/TugasAplikom9Aulia25030630056-043-large.png 3x" width="209" height="33" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Integral tentu eksak: 
+  \int_0^2 (x^2 + 1)\,dx = \left[\frac{1}{3}x^3 + x\right]_0^2 = \frac{8}{3} + 2 = \frac{14}{3}.
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-044-large.png" srcset="images/TugasAplikom9Aulia25030630056-044-large.png 1x, images/TugasAplikom9Aulia25030630056-044-large.png 3x" width="288" height="40" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Integral tentu fungsi khusus / non-elementer: Untuk fungsi seperti 
+  e^{-x^2} 
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-045-large.png" srcset="images/TugasAplikom9Aulia25030630056-045-large.png 1x, images/TugasAplikom9Aulia25030630056-045-large.png 3x" width="26" height="16" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />pada [0, 1] yang antiturunannya tidak berbentuk fungsi elementer
+sederhana, perintah numerik integrate("exp(-x^2)", 0, 1) langsung
+memberikan hampiran desimal = 0.746824$.
+</p>
+<h2 class="comment">6. Aplikasi Integral Tentu</h2>
+<p class="comment"><br />Integral tentu digunakan secara luas dalam geometri dan analisis untuk
+menghitung luas daerah bidang datar maupun volume benda putar.
+</p>
+<h2 class="comment">6.1 Luas Daerah di Bawah Kurva dan di Antara Dua Kurva</h2>
+<p class="comment"><br />Jika 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-046-large.png" srcset="images/TugasAplikom9Aulia25030630056-046-large.png 1x, images/TugasAplikom9Aulia25030630056-046-large.png 3x" width="56" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />pada [a, b], luas daerah di bawah kurva 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-047-large.png" srcset="images/TugasAplikom9Aulia25030630056-047-large.png 1x, images/TugasAplikom9Aulia25030630056-047-large.png 3x" width="248" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-048-large.png" srcset="images/TugasAplikom9Aulia25030630056-048-large.png 1x, images/TugasAplikom9Aulia25030630056-048-large.png 3x" width="101" height="37" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Jika 
+  f(x) \ge g(x) 
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-049-large.png" srcset="images/TugasAplikom9Aulia25030630056-049-large.png 1x, images/TugasAplikom9Aulia25030630056-049-large.png 3x" width="76" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />pada [a, b], luas daerah yang dibatasi oleh kurva atas 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-050-large.png" srcset="images/TugasAplikom9Aulia25030630056-050-large.png 1x, images/TugasAplikom9Aulia25030630056-050-large.png 3x" width="56" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />dan kurva bawah 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-051-large.png" srcset="images/TugasAplikom9Aulia25030630056-051-large.png 1x, images/TugasAplikom9Aulia25030630056-051-large.png 3x" width="55" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />dari x = a sampai x = b adalah:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-052-large.png" srcset="images/TugasAplikom9Aulia25030630056-052-large.png 1x, images/TugasAplikom9Aulia25030630056-052-large.png 3x" width="162" height="37" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />Panduan Sintaks &amp; Visualisasi di EMT:
+</p>
+<ul class="comment">
+<li>
+Cari titik potong kedua kurva menggunakan &amp;solve(f(x) = g(x), x).
+</li>
+</ul>
+<pre class="comment"> Hitung luas eksaknya menggunakan &amp;integrate(f(x) - g(x), x, a, b).
+</pre><pre class="comment"> Gambarkan kedua kurva beserta arsiran daerah di antaranya menggunakan
+</pre><p class="comment">plot2d (opsi &gt;add dan filled=1 atau grid=0)
+</p>
+<pre class="prompt">&gt;function fluas(x) &amp;= 4-x^2
+</pre>
+<pre class="output">
+                                     2
+                                4 - x
+
+</pre>
+<pre class="prompt">&gt;function gluas(x) &amp;= x+2
+</pre>
+<pre class="output">
+                                x + 2
+
+</pre>
+<pre class="prompt">&gt;Luas &amp;= integrate(f(x) - g(x), x, -2, 1)
+</pre>
+<pre class="output">
+                     1
+                    /
+                    [
+                    I    (f(x) - sqrt(2 x + 1)) dx
+                    ]
+                    /
+                     - 2
+
+</pre>
+<pre class="prompt">&gt;plot2d("4 - x^2", -3, 2, color=blue):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-053.png" width="448" height="448" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot2d("x + 2", -3, 2, color=red, &gt;add):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-054.png" width="448" height="448" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<ul class="comment">
+<li>
+Misalkan daerah dibatasi oleh parabola
+   y = 4 - x^2$ dan garis $y = x + 2
+Persamaan
+  4 - x^2 = x + 2 \iff x^2 + x - 2 = 0 
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-055-large.png" srcset="images/TugasAplikom9Aulia25030630056-055-large.png 1x, images/TugasAplikom9Aulia25030630056-055-large.png 3x" width="236" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />menghasilkan titik potong x = -2 dan x = 1.
+<br />- Pada selang [-2, 1], parabola 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-056-large.png" srcset="images/TugasAplikom9Aulia25030630056-056-large.png 1x, images/TugasAplikom9Aulia25030630056-056-large.png 3x" width="40" height="14" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />berada di atas garis x + 2, sehingga luas daerahnya adalah 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-057-large.png" srcset="images/TugasAplikom9Aulia25030630056-057-large.png 1x, images/TugasAplikom9Aulia25030630056-057-large.png 3x" width="247" height="37" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />satuan luas.
+</p>
+<h2 class="comment">7.2 Volume Benda Putar</h2>
+<p class="comment"><br />Jika daerah di bawah kurva y = f(x) pada selang [a, b] diputar
+mengelilingi sumbu-x sejauh 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-058-large.png" srcset="images/TugasAplikom9Aulia25030630056-058-large.png 1x, images/TugasAplikom9Aulia25030630056-058-large.png 3x" width="106" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />maka volume benda putar yang terbentuk adalah:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-059-large.png" srcset="images/TugasAplikom9Aulia25030630056-059-large.png 1x, images/TugasAplikom9Aulia25030630056-059-large.png 3x" width="134" height="37" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />Sedangkan jika daerah di antara kurva luar y = f(x) dan kurva dalam y
+= g(x) (f(x) &gt;= g(x) &gt;= 0) diputar mengelilingi sumbu-x, volumenya
+adalah:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-060-large.png" srcset="images/TugasAplikom9Aulia25030630056-060-large.png 1x, images/TugasAplikom9Aulia25030630056-060-large.png 3x" width="218" height="37" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;Vol &amp;= %pi * integrate((sqrt(x))^2, x, 0, 4)
+</pre>
+<pre class="output">
+                                 8 pi
+
+</pre>
+<p class="comment">Daerah di bawah kurva
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-061-large.png" srcset="images/TugasAplikom9Aulia25030630056-061-large.png 1x, images/TugasAplikom9Aulia25030630056-061-large.png 3x" width="49" height="15" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />pada selang [0, 4] yang diputar mengelilingi sumbu-x membentuk
+paraboloida putar dengan volume
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-062-large.png" srcset="images/TugasAplikom9Aulia25030630056-062-large.png 1x, images/TugasAplikom9Aulia25030630056-062-large.png 3x" width="343" height="37" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<h2 class="comment">7.3 Visualisasi Integral Tentu, Benda Putar 3D, dan Panjang Kurva</h2>
+<p class="comment"><br />Untuk memperkaya aplikasi integral tentu, kita dapat menampilkan
+arsiran luas/balok hampiran di plot2d (&gt;bar, &gt;filled, fillcolor=...),
+menampilkan permukaan putar 3D di plot3d (&gt;rotate), serta menghitung
+panjang kurva y = f(x) pada selang [a, b] menggunakan rumus:
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-063-large.png" srcset="images/TugasAplikom9Aulia25030630056-063-large.png 1x, images/TugasAplikom9Aulia25030630056-063-large.png 3x" width="162" height="37" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />Panduan Sintaks &amp; Variasi:
+</p>
+<ul class="comment">
+<li>
+menampilkan arsiran / balok hampiran integral pada plot2d: gunakan
+opsi &gt;bar, &gt;filled, fillcolor=..., dan gabungkan dengan kurva memakai
+&gt;add.
+</li>
+</ul>
+<ul class="comment">
+<li>
+menggambar permukaan benda putar 3D: gunakan plot3d("ekspresi", a,
+b, -r, r, &gt;rotate, ...).
+</li>
+</ul>
+<ul class="comment">
+<li>
+menghitung panjang kurva: turunkan dulu ds(x) &amp;= diff(s_fun(x), x),
+lalu hitung &amp;integrate(sqrt(1 + (ds(x))^2), x, a, b)
+</li>
+</ul>
+<pre class="prompt">&gt;function m(x) &amp;= 0.5*x^2 + 1
+</pre>
+<pre class="output">
+                                   2
+                              0.5 x  + 1
+
+</pre>
+<pre class="prompt">&gt;&amp;integrate(%pi*(m(x))^2, x, 0, 3)
+</pre>
+<pre class="output">
+                                483 pi
+                                ------
+                                  20
+
+</pre>
+<pre class="prompt">&gt;plot2d("m(x)", 0, 3, 0, 6, &gt;filled, fillcolor=green):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-064.png" width="448" height="448" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<pre class="prompt">&gt;plot3d("m(x)", 0, 3, -1, 1, &gt;rotate, &gt;hue, angle=0.5, height=0.2):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-065.png" width="448" height="448" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<h2 class="comment">8. Barisan dan Deret</h2>
+<p class="comment"><br />Barisan adalah urutan bilangan dengan pola tertentu, sedangkan deret
+adalah penjumlahan dari suku-suku suatu barisan. Di EMT, barisan dapat
+dibentuk menggunakan operator titik dua (awal:langkah:akhir),
+sementara jumlah suku, jumlah kumulatif, selisih antar-suku, maupun
+deret tak hingga dihitung menggunakan fungsi bawaan dan Maxima.
+</p>
+<p class="comment">Panduan Sintaks &amp; Variasi:
+</p>
+<ul class="comment">
+<li>
+membuat barisan bilangan: gunakan a:b (selangkah 1) atau a:s:b
+(dengan langkah s).
+</li>
+</ul>
+<ul class="comment">
+<li>
+menghitung jumlah elemen, jumlah kumulatif, dan selisih
+antar-elemen: gunakan sum(v), cumsum(v), dan differences(v).
+</li>
+</ul>
+<ul class="comment">
+<li>
+menghitung deret tak hingga simbolik: gunakan &amp;sum(suku_ke_k, k,
+batas_bawah, inf).
+</li>
+</ul>
+<pre class="prompt">&gt;1:2:15
+</pre>
+<pre class="output">[1,  3,  5,  7,  9,  11,  13,  15]
+</pre>
+<pre class="prompt">&gt;sum(1:2:15)
+</pre>
+<pre class="output">64
+</pre>
+<pre class="prompt">&gt;v = 2:2:10;
+&gt;sum(v)
+</pre>
+<pre class="output">30
+</pre>
+<pre class="prompt">&gt;cumsum(v)
+</pre>
+<pre class="output">[2,  6,  12,  20,  30]
+</pre>
+<pre class="prompt">&gt;differences(v)
+</pre>
+<pre class="output">[2,  2,  2,  2]
+</pre>
+<pre class="prompt">&gt;&amp;sum(3*(1/2)^k, k, 0, inf)
+</pre>
+<pre class="output">
+                                inf
+                                ====
+                                \     1
+                              3  &gt;    --
+                                /      k
+                                ====  2
+                                k = 0
+
+</pre>
+<ul class="comment">
+<li>
+Barisan ganjil 1:2:15 menghasilkan [1, 3, 5, 7, 9, 11, 13, 15], dan
+sum(1:2:15) menjumlahkan seluruh sukunya menjadi 64.
+</li>
+<li>
+Untuk vektor v = 2:2:10 ([2, 4, 6, 8, 10]), cumsum(v) memberi jumlah
+kumulatif [2, 6, 12, 20, 30] dan differences(v) memberi selisih
+antar-suku [2, 2, 2, 2].
+</li>
+<li>
+Deret geometri tak hingga 
+  \sum_{k=0}^{\infty} 3\left(\frac{1}{2}\right)^k 
+</li>
+</ul>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-066-large.png" srcset="images/TugasAplikom9Aulia25030630056-066-large.png 1x, images/TugasAplikom9Aulia25030630056-066-large.png 3x" width="73" height="43" alt="TugasAplikom9Aulia25030630056" />
+</p>
+<p class="comment"><br />konvergen ke 
+</p>
+<p class="image">
+<img class="euler" src="images/TugasAplikom9Aulia25030630056-067-large.png" srcset="images/TugasAplikom9Aulia25030630056-067-large.png 1x, images/TugasAplikom9Aulia25030630056-067-large.png 3x" width="81" height="34" alt="TugasAplikom9Aulia25030630056" />
+</p>
+</body>
+</html>
